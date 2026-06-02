@@ -1,29 +1,163 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, Download, MapPin, Wrench, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { MapCard } from "@/components/MapCard";
+import { TipCard } from "@/components/TipCard";
+import { maps } from "@/data/maps";
+import { tips } from "@/data/tips";
+import heroImg from "@/assets/hero.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "GPS Rotas Dicas Atualizações — Mapas para download e tutoriais" },
+      {
+        name: "description",
+        content:
+          "Baixe mapas Garmin atualizados para América do Sul, Central, Norte e Europa. Tutoriais, dicas e suporte para Navigator V, VI, Zumo XT e mais.",
+      },
+      { property: "og:title", content: "GPS Rotas Dicas Atualizações" },
+      {
+        property: "og:description",
+        content: "Mapas atualizados e tutoriais práticos para o seu GPS.",
+      },
+      { property: "og:url", content: "/" },
+    ],
+    links: [{ rel: "canonical", href: "/" }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "GPS Rotas Dicas Atualizações",
+          description: "Mapas e suporte para GPS Garmin.",
+        }),
+      },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      {/* HERO */}
+      <section className="relative isolate overflow-hidden">
+        <div className="absolute inset-0 -z-10">
+          <img src={heroImg} alt="" width={1920} height={1080} className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-[image:var(--gradient-hero)]" />
+        </div>
+        <div className="container mx-auto px-4 py-24 md:py-36">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              Mapas Garmin 2027 disponíveis
+            </span>
+            <h1 className="mt-5 text-4xl font-extrabold leading-tight text-white md:text-6xl">
+              GPS Rotas Dicas Atualizações
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg text-white/85 md:text-xl">
+              Baixe mapas atualizados e aprenda a manter seu GPS sempre em dia — América, Europa e
+              tutoriais práticos em um só lugar.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-[var(--shadow-glow)]">
+                <Link to="/mapas">
+                  Explorar Mapas <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white">
+                <Link to="/dicas">Ver Tutoriais</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* HIGHLIGHTS */}
+      <section className="border-y border-border bg-secondary/30">
+        <div className="container mx-auto grid gap-6 px-4 py-10 md:grid-cols-3">
+          {[
+            { icon: Download, title: "Downloads gratuitos", text: "Mapas atualizados para baixar quando quiser." },
+            { icon: Wrench, title: "Tutoriais práticos", text: "Resolva problemas comuns e atualize sem dor de cabeça." },
+            { icon: ShieldCheck, title: "Compatível com Garmin", text: "Navigator V, VI, Zumo XT, Drive e mais." },
+          ].map((b) => (
+            <div key={b.title} className="flex items-start gap-4">
+              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <b.icon className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="font-semibold text-foreground">{b.title}</p>
+                <p className="text-sm text-muted-foreground">{b.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* MAPS PREVIEW */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wider text-accent">Mapas em destaque</p>
+            <h2 className="mt-1 text-3xl font-bold md:text-4xl">Baixe o mapa da sua região</h2>
+            <p className="mt-2 max-w-xl text-muted-foreground">
+              Cobertura completa para América do Sul, Central, Norte e Europa. Sempre na versão mais recente.
+            </p>
+          </div>
+          <Button asChild variant="ghost" className="text-primary">
+            <Link to="/mapas">Ver todos <ArrowRight className="ml-2 h-4 w-4" /></Link>
+          </Button>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {maps.slice(0, 4).map((m) => <MapCard key={m.id} map={m} />)}
+        </div>
+      </section>
+
+      {/* TIPS PREVIEW */}
+      <section className="bg-secondary/30 py-20">
+        <div className="container mx-auto px-4">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-wider text-accent">Dicas & Tutoriais</p>
+              <h2 className="mt-1 text-3xl font-bold md:text-4xl">Aprenda com quem entende</h2>
+              <p className="mt-2 max-w-xl text-muted-foreground">
+                Guias práticos sobre atualização, manutenção e resolução de problemas comuns.
+              </p>
+            </div>
+            <Button asChild variant="ghost" className="text-primary">
+              <Link to="/dicas">Ver todos <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {tips.slice(0, 6).map((t) => <TipCard key={t.id} tip={t} />)}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="overflow-hidden rounded-2xl bg-[image:var(--gradient-primary)] p-10 text-primary-foreground shadow-[var(--shadow-elegant)] md:p-16">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div className="max-w-xl">
+              <MapPin className="mb-4 h-10 w-10" />
+              <h2 className="text-2xl font-bold md:text-3xl">Não sabe por onde começar?</h2>
+              <p className="mt-2 text-primary-foreground/85">
+                Veja os modelos compatíveis ou fale com a gente — respondemos rápido.
+              </p>
+            </div>
+            <div className="flex gap-3">
+              <Button asChild size="lg" variant="secondary">
+                <Link to="/modelos">Ver modelos</Link>
+              </Button>
+              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                <Link to="/contato">Falar com suporte</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
