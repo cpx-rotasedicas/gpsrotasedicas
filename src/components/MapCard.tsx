@@ -1,10 +1,22 @@
-import { Download, MapPin, Calendar, HardDrive } from "lucide-react";
-import { toast } from "sonner";
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+import { Info, MapPin, Calendar, HardDrive, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import type { MapRegion } from "@/data/maps";
 
 export function MapCard({ map }: { map: MapRegion }) {
+  const [open, setOpen] = useState(false);
+
   return (
     <article className="group flex flex-col rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-elegant)]">
       <div className="mb-4 flex items-start justify-between gap-3">
@@ -31,20 +43,71 @@ export function MapCard({ map }: { map: MapRegion }) {
       </div>
 
       <div className="mt-4 border-t border-border pt-4">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Compatibilidade</p>
+        <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          Compatibilidade
+        </p>
         <p className="mt-1 text-xs text-foreground">{map.compatibility.join(" · ")}</p>
       </div>
 
-      <Button
-        className="mt-5 w-full"
-        onClick={() =>
-          toast.success("Download em breve", {
-            description: `O download de ${map.name} estará disponível em breve.`,
-          })
-        }
-      >
-        <Download className="mr-2 h-4 w-4" /> Baixar Mapa
-      </Button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogTrigger asChild>
+          <Button className="mt-5 w-full">
+            <Info className="mr-2 h-4 w-4" /> Saiba mais
+          </Button>
+        </DialogTrigger>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <MapPin className="h-5 w-5 text-primary" /> {map.name}
+            </DialogTitle>
+            <DialogDescription>{map.version} · Atualizado em {map.updatedAt}</DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-4 text-sm">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Países incluídos
+              </p>
+              <p className="mt-1 text-foreground">{map.countries}</p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Tamanho
+                </p>
+                <p className="mt-1 text-foreground">{map.size}</p>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Versão
+                </p>
+                <p className="mt-1 text-foreground">{map.version}</p>
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Compatibilidade
+              </p>
+              <p className="mt-1 text-foreground">{map.compatibility.join(" · ")}</p>
+            </div>
+            <div className="rounded-lg border border-accent/30 bg-accent/10 p-3 text-xs text-foreground">
+              Este mapa é um <strong>produto pago</strong>. Entre em contato para consultar valores,
+              formas de pagamento e instalação.
+            </div>
+          </div>
+
+          <DialogFooter className="gap-2 sm:gap-2">
+            <Button variant="outline" onClick={() => setOpen(false)}>
+              Fechar
+            </Button>
+            <Button asChild>
+              <Link to="/contato" onClick={() => setOpen(false)}>
+                Falar no contato <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </article>
   );
 }
