@@ -27,10 +27,20 @@ function ContatoPage() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    toast.success("Mensagem registrada (demo)", {
-      description: "Em produção, esta mensagem será enviada para nossa equipe.",
-    });
-    (e.target as HTMLFormElement).reset();
+    const form = e.target as HTMLFormElement;
+    const formData = new FormData(form);
+    const nome = formData.get("nome") as string;
+    const email = formData.get("email") as string;
+    const assunto = formData.get("assunto") as string;
+    const mensagem = formData.get("mensagem") as string;
+    const modeloTexto = model
+      ? models.find((m) => m.id === model)?.name ?? model
+      : "Não informado";
+
+    const text = `Olá! Meu nome é ${nome}.\n\nE-mail: ${email}\nModelo do GPS: ${modeloTexto}\nAssunto: ${assunto}\n\nMensagem:\n${mensagem}`;
+    const encoded = encodeURIComponent(text);
+    window.open(`https://wa.me/5531992636979?text=${encoded}`, "_blank");
+    form.reset();
     setModel("");
   }
 
