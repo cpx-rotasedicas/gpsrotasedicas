@@ -80,13 +80,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GPS Rotas Dicas Atualizações — Mapas e suporte para seu GPS" },
+      { title: "GPS Rotas & Dicas" },
       {
         name: "description",
         content:
           "Baixe mapas atualizados para GPS Garmin (América do Sul, Central, Norte e Europa) e aprenda a manter seu aparelho sempre em dia.",
       },
-      { property: "og:title", content: "GPS Rotas Dicas Atualizações — Mapas e suporte para seu GPS" },
+      { property: "og:title", content: "GPS Rotas & Dicas" },
       {
         property: "og:description",
         content:
@@ -95,10 +95,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "GPS Rotas Dicas Atualizações" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "GPS Rotas Dicas Atualizações — Mapas e suporte para seu GPS" },
-      { name: "description", content: "GPS Routes & Maps is a website for downloading updated GPS maps and getting GPS update guidance." },
-      { property: "og:description", content: "GPS Routes & Maps is a website for downloading updated GPS maps and getting GPS update guidance." },
-      { name: "twitter:description", content: "GPS Routes & Maps is a website for downloading updated GPS maps and getting GPS update guidance." },
+      { name: "twitter:title", content: "GPS Rotas & Dicas" },
+      { name: "description", content: "GPS Rotas Dicas Atualizações — Mapas e suporte para seu GPS" },
+      { property: "og:description", content: "GPS Rotas Dicas Atualizações — Mapas e suporte para seu GPS" },
+      { name: "twitter:description", content: "GPS Rotas Dicas Atualizações — Mapas e suporte para seu GPS" },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/2TVjfBImiKZqfTb5NAklcCvlNrD3/social-images/social-1780418820905-logo_gps_rotas.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/2TVjfBImiKZqfTb5NAklcCvlNrD3/social-images/social-1780418820905-logo_gps_rotas.webp" },
     ],
