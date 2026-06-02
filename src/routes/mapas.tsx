@@ -39,10 +39,11 @@ function MapasPage() {
     <>
       <section className="border-b border-border bg-secondary/40">
         <div className="container mx-auto px-4 py-16">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent">Downloads</p>
-          <h1 className="mt-2 text-4xl font-bold md:text-5xl">Mapas para Download</h1>
+          <p className="text-sm font-semibold uppercase tracking-wider text-accent">Mapas</p>
+          <h1 className="mt-2 text-4xl font-bold md:text-5xl">Mapas Garmin</h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            Selecione sua região e baixe o mapa mais recente. Todos compatíveis com os principais modelos Garmin.
+            Selecione sua região e veja os detalhes. Todos compatíveis com os principais modelos
+            Garmin. Entre em contato para consultar valores e instalação.
           </p>
         </div>
       </section>

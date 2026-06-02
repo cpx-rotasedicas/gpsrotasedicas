@@ -13,9 +13,10 @@ import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ModelosRouteImport } from './routes/modelos'
 import { Route as MapasRouteImport } from './routes/mapas'
-import { Route as DicasRouteImport } from './routes/dicas'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DicasIndexRouteImport } from './routes/dicas.index'
+import { Route as DicasSlugRouteImport } from './routes/dicas.$slug'
 
 const SuporteRoute = SuporteRouteImport.update({
   id: '/suporte',
@@ -37,11 +38,6 @@ const MapasRoute = MapasRouteImport.update({
   path: '/mapas',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DicasRoute = DicasRouteImport.update({
-  id: '/dicas',
-  path: '/dicas',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
@@ -52,73 +48,90 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DicasIndexRoute = DicasIndexRouteImport.update({
+  id: '/dicas/',
+  path: '/dicas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DicasSlugRoute = DicasSlugRouteImport.update({
+  id: '/dicas/$slug',
+  path: '/dicas/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
-  '/dicas': typeof DicasRoute
   '/mapas': typeof MapasRoute
   '/modelos': typeof ModelosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
+  '/dicas/$slug': typeof DicasSlugRoute
+  '/dicas/': typeof DicasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
-  '/dicas': typeof DicasRoute
   '/mapas': typeof MapasRoute
   '/modelos': typeof ModelosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
+  '/dicas/$slug': typeof DicasSlugRoute
+  '/dicas': typeof DicasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
-  '/dicas': typeof DicasRoute
   '/mapas': typeof MapasRoute
   '/modelos': typeof ModelosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
+  '/dicas/$slug': typeof DicasSlugRoute
+  '/dicas/': typeof DicasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/contato'
-    | '/dicas'
     | '/mapas'
     | '/modelos'
     | '/sitemap.xml'
     | '/suporte'
+    | '/dicas/$slug'
+    | '/dicas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/contato'
-    | '/dicas'
     | '/mapas'
     | '/modelos'
     | '/sitemap.xml'
     | '/suporte'
+    | '/dicas/$slug'
+    | '/dicas'
   id:
     | '__root__'
     | '/'
     | '/contato'
-    | '/dicas'
     | '/mapas'
     | '/modelos'
     | '/sitemap.xml'
     | '/suporte'
+    | '/dicas/$slug'
+    | '/dicas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContatoRoute: typeof ContatoRoute
-  DicasRoute: typeof DicasRoute
   MapasRoute: typeof MapasRoute
   ModelosRoute: typeof ModelosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuporteRoute: typeof SuporteRoute
+  DicasSlugRoute: typeof DicasSlugRoute
+  DicasIndexRoute: typeof DicasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -151,13 +164,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MapasRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dicas': {
-      id: '/dicas'
-      path: '/dicas'
-      fullPath: '/dicas'
-      preLoaderRoute: typeof DicasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/contato': {
       id: '/contato'
       path: '/contato'
@@ -172,17 +178,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dicas/': {
+      id: '/dicas/'
+      path: '/dicas'
+      fullPath: '/dicas/'
+      preLoaderRoute: typeof DicasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dicas/$slug': {
+      id: '/dicas/$slug'
+      path: '/dicas/$slug'
+      fullPath: '/dicas/$slug'
+      preLoaderRoute: typeof DicasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContatoRoute: ContatoRoute,
-  DicasRoute: DicasRoute,
   MapasRoute: MapasRoute,
   ModelosRoute: ModelosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuporteRoute: SuporteRoute,
+  DicasSlugRoute: DicasSlugRoute,
+  DicasIndexRoute: DicasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

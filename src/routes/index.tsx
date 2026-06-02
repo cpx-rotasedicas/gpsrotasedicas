@@ -1,25 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Download, MapPin, Wrench, ShieldCheck } from "lucide-react";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MapCard } from "@/components/MapCard";
-import { TipCard } from "@/components/TipCard";
+import { PostCard } from "@/components/PostCard";
 import { maps } from "@/data/maps";
-import { tips } from "@/data/tips";
+import { posts } from "@/data/posts";
 import heroImg from "@/assets/hero.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "GPS Rotas Dicas Atualizações — Mapas para download e tutoriais" },
+      { title: "GPS Rotas Dicas Atualizações — Mapas Garmin e tutoriais" },
       {
         name: "description",
         content:
-          "Baixe mapas Garmin atualizados para América do Sul, Central, Norte e Europa. Tutoriais, dicas e suporte para Navigator V, VI, Zumo XT e mais.",
+          "Mapas Garmin atualizados para América do Sul, Central, Norte e Europa, blog com dicas e suporte para Navigator V, VI, Zumo XT e mais.",
       },
       { property: "og:title", content: "GPS Rotas Dicas Atualizações" },
       {
         property: "og:description",
-        content: "Mapas atualizados e tutoriais práticos para o seu GPS.",
+        content: "Mapas atualizados e tutoriais práticos para o seu GPS Garmin.",
       },
       { property: "og:url", content: "/" },
     ],
@@ -58,8 +58,8 @@ function Index() {
               GPS Rotas Dicas Atualizações
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-white/85 md:text-xl">
-              Baixe mapas atualizados e aprenda a manter seu GPS sempre em dia — América, Europa e
-              tutoriais práticos em um só lugar.
+              Mapas Garmin atualizados, tutoriais práticos e suporte para manter o seu GPS
+              sempre em dia — América, Europa e muito mais.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-[var(--shadow-glow)]">
@@ -79,7 +79,7 @@ function Index() {
       <section className="border-y border-border bg-secondary/30">
         <div className="container mx-auto grid gap-6 px-4 py-10 md:grid-cols-3">
           {[
-            { icon: Download, title: "Downloads gratuitos", text: "Mapas atualizados para baixar quando quiser." },
+            { icon: MapPin, title: "Mapas atualizados", text: "Cobertura para América e Europa, sempre na versão mais recente." },
             { icon: Wrench, title: "Tutoriais práticos", text: "Resolva problemas comuns e atualize sem dor de cabeça." },
             { icon: ShieldCheck, title: "Compatível com Garmin", text: "Navigator V, VI, Zumo XT, Drive e mais." },
           ].map((b) => (
@@ -101,7 +101,7 @@ function Index() {
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-accent">Mapas em destaque</p>
-            <h2 className="mt-1 text-3xl font-bold md:text-4xl">Baixe o mapa da sua região</h2>
+            <h2 className="mt-1 text-3xl font-bold md:text-4xl">Conheça o mapa da sua região</h2>
             <p className="mt-2 max-w-xl text-muted-foreground">
               Cobertura completa para América do Sul, Central, Norte e Europa. Sempre na versão mais recente.
             </p>
@@ -120,18 +120,18 @@ function Index() {
         <div className="container mx-auto px-4">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-accent">Dicas & Tutoriais</p>
-              <h2 className="mt-1 text-3xl font-bold md:text-4xl">Aprenda com quem entende</h2>
+              <p className="text-sm font-semibold uppercase tracking-wider text-accent">Blog</p>
+              <h2 className="mt-1 text-3xl font-bold md:text-4xl">Dicas & Tutoriais</h2>
               <p className="mt-2 max-w-xl text-muted-foreground">
-                Guias práticos sobre atualização, manutenção e resolução de problemas comuns.
+                Artigos completos sobre manutenção, viagens e resolução de problemas no seu Garmin.
               </p>
             </div>
             <Button asChild variant="ghost" className="text-primary">
-              <Link to="/dicas">Ver todos <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              <Link to="/dicas">Ver blog <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {tips.slice(0, 6).map((t) => <TipCard key={t.id} tip={t} />)}
+            {posts.slice(0, 6).map((p) => <PostCard key={p.slug} post={p} />)}
           </div>
         </div>
       </section>

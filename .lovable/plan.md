@@ -1,86 +1,50 @@
-## Visão geral
+## Ajustes no escopo
 
-Site moderno, responsivo, em português, com a paleta do logo (azul #0066CC + laranja #FF9500). Build totalmente em frontend (sem backend nesta fase). Logo enviada será usada no header e footer como asset.
+### 1. Mapas não são gratuitos
+- Remover qualquer menção a "gratuito" / "grátis" nos textos (home, página `/mapas`, meta description de `mapas.tsx`).
+- Em `MapCard.tsx`: adicionar um campo/área de preço ou badge "Pago" (sem valor fixo, apenas indicar que é um serviço pago — confirmar abaixo se prefere mostrar valor ou só "Consulte").
+- Atualizar o subtítulo da hero/CTA da home para não prometer downloads gratuitos.
 
-## Estrutura de rotas (TanStack Start)
+### 2. Página `/mapas` — botão "Saiba mais"
+- Em `MapCard.tsx`, trocar o botão **"Baixar Mapa"** (com ícone `Download`) por **"Saiba mais"** (ícone `ArrowRight` ou `Info`).
+- Ao clicar: por enquanto, abre um `Dialog` (modal) com detalhes do mapa (região, países, versão, compatibilidade, observação "Entre em contato para adquirir") + botão secundário "Falar no contato" que leva para `/contato`. Sem toast de "em breve".
 
-Cada seção vira uma rota própria — melhor SEO e cada página com `head()` próprio (title, description, og:*):
+### 3. Dicas & Tutoriais → Blog real
+Transformar `/dicas` em um blog de verdade, com páginas individuais e conteúdo já redigido.
 
+**Estrutura de rotas:**
 ```
-src/routes/
-  __root.tsx        → shell + header + footer
-  index.tsx         → Home (hero + destaques de mapas, dicas e CTA)
-  mapas.tsx         → Mapas para Download (grid completo + busca/filtros)
-  dicas.tsx         → Dicas & Tutoriais (cards, sem páginas internas)
-  modelos.tsx       → Modelos de GPS (cards comparativos)
-  suporte.tsx       → FAQ (accordion) + links externos
-  contato.tsx       → Formulário (apenas visual) + dados de contato
+src/routes/dicas.tsx           → listagem (cards do blog)
+src/routes/dicas.$slug.tsx     → página do post (artigo completo)
 ```
 
-Navegação via `<Link>` do TanStack Router, com estados ativos.
+**Mudanças no conteúdo (`src/data/tips.ts` → vira `posts.ts` com corpo do artigo):**
+- **Remover**: "Como atualizar seu GPS em 5 passos".
+- **Editar "Resolvendo o Ghost Touch"**: reescrever para orientar o usuário a **encaminhar o GPS para a Garmin** para troca da tela, explicando sintomas, riscos de tentar consertar por conta própria e como acionar o suporte oficial (link para `support.garmin.com`).
+- **Manter e expandir com texto completo (3–6 parágrafos cada)** os demais posts:
+  - Dicas para GPS em climas frios
+  - Manutenção preventiva do seu GPS
+  - Como instalar mapas customizados
+  - Configurações recomendadas para viagens
+- **Adicionar 1–2 posts novos** para o blog ficar mais robusto, ex.: "Diferença entre mapas originais e customizados" e "Cuidados ao usar GPS em viagens longas de moto".
 
-## Design system (src/styles.css)
+**Página do post (`dicas.$slug.tsx`):**
+- Hero com título, categoria, data, tempo de leitura.
+- Corpo do artigo em prosa (HTML semântico, `prose`/tipografia consistente com o design system).
+- CTA final: "Veja outros posts" e link para `/contato`.
+- `head()` próprio com title/description/og:* por post.
 
-Tokens semânticos em oklch:
-- `--primary` ≈ azul #0066CC
-- `--accent` ≈ laranja #FF9500
-- Gradientes sutis (`--gradient-hero`, `--gradient-primary`)
-- Sombras suaves (`--shadow-card`, `--shadow-elegant`)
-- Fonte: Inter (Google Fonts) via @import no styles.css
-- Radius médio, espaçamento generoso, hover suaves
+**Listagem (`dicas.tsx`):**
+- `TipCard` passa a ser `PostCard`: clicar leva para `/dicas/{slug}` (link real, não toast).
+- Manter o grid responsivo atual.
 
-Modo claro como padrão; suporte a dark mode via variáveis já existentes.
+### 4. Ajustes de SEO/coerência
+- Sitemap (`sitemap[.]xml.ts`): incluir cada post `/dicas/{slug}`.
+- Meta da home: remover "gratuito".
+- FAQ (`faq.ts`): manter — já está coerente.
 
-## Componentes
+## Pergunta antes de implementar
 
-Reaproveitar shadcn já instalado: Button, Card, Input, Textarea, Select, Accordion, Badge, Sheet (menu mobile). Ícones via `lucide-react` (MapPin, Download, Wrench, HelpCircle, Mail, etc.).
+- **Preço dos mapas**: prefere mostrar **valor fixo por região** (ex.: "R$ 49"), apenas um badge **"Pago"** sem valor, ou **"Consulte valores no contato"**?
 
-Componentes próprios:
-- `Header.tsx` — logo + nav desktop + Sheet hambúrguer mobile
-- `Footer.tsx` — logo, links rápidos, legais, copyright
-- `MapCard.tsx` — região, versão, data, tamanho, compatibilidade, botão "Baixar" (placeholder com toast "Em breve")
-- `TipCard.tsx` — ícone, título, descrição (sem link "Ler mais" ativo)
-- `ModelCard.tsx` — modelo, specs, mapas compatíveis
-- `Hero.tsx` — título, subtítulo, CTA, imagem de fundo gerada
-
-## Conteúdo (dados estáticos)
-
-Arrays TypeScript em `src/data/`:
-- `maps.ts` — América do Sul, Central, Norte, Europa (Mapa Garmin 2027, datas, tamanhos fictícios, compatibilidade)
-- `tips.ts` — 6 dicas listadas no brief
-- `models.ts` — Garmin Navigator V, VI, Zumo XT, +1
-- `faq.ts` — 6 perguntas do brief
-- Links externos: Suporte Garmin EUA, etc.
-
-## Funcionalidades
-
-- **Downloads**: botões "Baixar Mapa" → toast "Disponível em breve" (placeholder)
-- **Busca/filtros** em `/mapas`: campo de busca + Select por região (filtragem client-side)
-- **Formulário** em `/contato`: validação visual com react-hook-form + zod, ao submeter mostra toast "Mensagem registrada (demo)"
-- **FAQ**: Accordion shadcn
-- **Menu mobile**: Sheet com itens de nav
-- **Imagem hero**: gerada via imagegen (tema mapa/estrada/navegação)
-- **Logo**: salva como Lovable Asset a partir do upload
-
-## SEO
-
-- `head()` por rota com title/description/og em português
-- H1 único por página
-- Alt em todas as imagens
-- Sitemap (`sitemap[.]xml.ts`) + `robots.txt`
-- JSON-LD WebSite na home
-
-## Fora de escopo (fica para depois)
-
-- Arquivos reais de mapas / downloads funcionais
-- Backend do formulário (envio por email/DB)
-- Páginas individuais de artigos de dicas
-- Analytics
-- Autenticação / área de usuário
-
-## Detalhes técnicos
-
-- Stack: TanStack Start + React 19 + Tailwind v4 (já configurado)
-- Sem novas dependências além das já presentes (shadcn, lucide, react-hook-form, zod, sonner)
-- Logo embutida via `lovable-assets create` a partir de `/mnt/user-uploads/logo_gps_rotas.png`
-- Hero image gerada (1920x1080, estrada/mapa/GPS, tom azul)
+Posso seguir com "Consulte valores no contato" como padrão se não houver preferência.
