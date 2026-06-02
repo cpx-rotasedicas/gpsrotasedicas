@@ -29,10 +29,10 @@ export const models: GpsModel[] = [
     tip: "Ideal para motociclismo — ative o modo aventura para rotas alternativas.",
   },
   {
-    id: "drive-52",
-    name: "Garmin Drive 52",
-    specs: ["Tela 5\" alta resolução", "Alertas de direção", "Trip Advisor integrado", "Bateria 1h"],
-    compatibleMaps: "Mapas Garmin América do Norte e Europa",
-    tip: "Mantenha sempre conectado à fonte; bateria interna serve só como backup.",
+    id: "zumo-xt2",
+    name: "Garmin Zumo XT2",
+    specs: ["Tela 6\" multitoque com luvas", "IPX7 à prova d'água", "Wi-Fi e Bluetooth", "Câmera Group Ride opcional"],
+    compatibleMaps: "Mapas Garmin América do Sul, Norte, Central e Europa + trilhas",
+    tip: "Atualize via Wi-Fi e use o app Tread para planejar rotas off-road.",
   },
 ];
