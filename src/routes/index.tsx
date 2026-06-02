@@ -58,16 +58,25 @@ function Index() {
               GPS Rotas Dicas Atualizações
             </h1>
             <p className="mt-5 max-w-2xl text-lg text-white/85 md:text-xl">
-              Mapas Garmin atualizados, tutoriais práticos e suporte para manter o seu GPS
-              sempre em dia — América, Europa e muito mais.
+              Mapas Garmin atualizados, tutoriais práticos e suporte para manter o seu GPS sempre em dia — América,
+              Europa e muito mais.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-[var(--shadow-glow)]">
+              <Button
+                asChild
+                size="lg"
+                className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-[var(--shadow-glow)]"
+              >
                 <Link to="/mapas">
-                  Explorar Mapas <ArrowRight className="ml-2 h-4 w-4" />
+                  Atualizar meu GPS <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white">
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+              >
                 <Link to="/dicas">Ver Tutoriais</Link>
               </Button>
             </div>
@@ -79,9 +88,21 @@ function Index() {
       <section className="border-y border-border bg-secondary/30">
         <div className="container mx-auto grid gap-6 px-4 py-10 md:grid-cols-3">
           {[
-            { icon: MapPin, title: "Mapas atualizados", text: "Cobertura para América e Europa, sempre na versão mais recente." },
-            { icon: Wrench, title: "Tutoriais práticos", text: "Resolva problemas comuns e atualize sem dor de cabeça." },
-            { icon: ShieldCheck, title: "Atualização de Firmware", text: "Mantenha seu GPS Garmin sempre atualizado com a última versão do firmware." },
+            {
+              icon: MapPin,
+              title: "Mapas atualizados",
+              text: "Cobertura para América e Europa, sempre na versão mais recente.",
+            },
+            {
+              icon: Wrench,
+              title: "Tutoriais práticos",
+              text: "Resolva problemas comuns e atualize sem dor de cabeça.",
+            },
+            {
+              icon: ShieldCheck,
+              title: "Atualização de Firmware",
+              text: "Mantenha seu GPS Garmin sempre atualizado com a última versão do firmware.",
+            },
           ].map((b) => (
             <div key={b.title} className="flex items-start gap-4">
               <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -107,11 +128,15 @@ function Index() {
             </p>
           </div>
           <Button asChild variant="ghost" className="text-primary">
-            <Link to="/mapas">Ver todos <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            <Link to="/mapas">
+              Ver todos <ArrowRight className="ml-2 h-4 w-4" />
+            </Link>
           </Button>
         </div>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {maps.slice(0, 4).map((m) => <MapCard key={m.id} map={m} />)}
+          {maps.slice(0, 4).map((m) => (
+            <MapCard key={m.id} map={m} />
+          ))}
         </div>
       </section>
 
@@ -127,11 +152,15 @@ function Index() {
               </p>
             </div>
             <Button asChild variant="ghost" className="text-primary">
-              <Link to="/dicas">Ver blog <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              <Link to="/dicas">
+                Ver blog <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
             </Button>
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {posts.slice(0, 6).map((p) => <PostCard key={p.slug} post={p} />)}
+            {posts.slice(0, 6).map((p) => (
+              <PostCard key={p.slug} post={p} />
+            ))}
           </div>
         </div>
       </section>
