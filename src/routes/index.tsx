@@ -81,7 +81,7 @@ function Index() {
           {[
             { icon: MapPin, title: "Mapas atualizados", text: "Cobertura para América e Europa, sempre na versão mais recente." },
             { icon: Wrench, title: "Tutoriais práticos", text: "Resolva problemas comuns e atualize sem dor de cabeça." },
-            { icon: ShieldCheck, title: "Compatível com Garmin", text: "Navigator V, VI, Zumo XT, Drive e mais." },
+            { icon: ShieldCheck, title: "Atualização de Firmware", text: "Mantenha seu GPS Garmin sempre atualizado com a última versão do firmware." },
           ].map((b) => (
             <div key={b.title} className="flex items-start gap-4">
               <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
