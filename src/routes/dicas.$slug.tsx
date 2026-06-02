@@ -75,14 +75,7 @@ function PostPage() {
 
       <article className="container mx-auto max-w-3xl px-4 py-12">
         <div
-          className="prose prose-slate max-w-none dark:prose-invert
-            prose-headings:font-bold prose-headings:text-foreground
-            prose-h2:mt-10 prose-h2:text-2xl
-            prose-p:text-foreground/90 prose-p:leading-relaxed
-            prose-li:text-foreground/90
-            prose-strong:text-foreground
-            prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-            prose-code:rounded prose-code:bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm prose-code:before:content-none prose-code:after:content-none"
+          className="article-body"
           dangerouslySetInnerHTML={{ __html: post.body }}
         />
 
