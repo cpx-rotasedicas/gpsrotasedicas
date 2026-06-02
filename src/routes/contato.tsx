@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Mail, MessageSquare, MapPin } from "lucide-react";
-import { toast } from "sonner";
+import { MessageSquare, Phone, MapPin, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -28,10 +27,20 @@ function ContatoPage() {
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    toast.success("Mensagem registrada (demo)", {
-      description: "Em produção, esta mensagem será enviada para nossa equipe.",
-    });
-    (e.target as HTMLFormElement).reset();
+    const form = e.target as HTMLFormElement;
+    const formData = new FormData(form);
+    const nome = formData.get("nome") as string;
+    const email = formData.get("email") as string;
+    const assunto = formData.get("assunto") as string;
+    const mensagem = formData.get("mensagem") as string;
+    const modeloTexto = model
+      ? models.find((m) => m.id === model)?.name ?? model
+      : "Não informado";
+
+    const text = `Olá! Meu nome é ${nome}.\n\nE-mail: ${email}\nModelo do GPS: ${modeloTexto}\nAssunto: ${assunto}\n\nMensagem:\n${mensagem}`;
+    const encoded = encodeURIComponent(text);
+    window.open(`https://wa.me/5531992636979?text=${encoded}`, "_blank");
+    form.reset();
     setModel("");
   }
 
@@ -88,13 +97,21 @@ function ContatoPage() {
 
           <aside className="space-y-4">
             <div className="rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Mail className="h-5 w-5" />
+              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-green-600/15 text-green-600">
+                <Phone className="h-5 w-5" />
               </div>
-              <h3 className="font-bold">E-mail direto</h3>
-              <a href="mailto:contato@gpsrotas.com" className="mt-1 block text-sm text-primary hover:underline">
-                contato@gpsrotas.com
+              <h3 className="font-bold">WhatsApp</h3>
+              <a
+                href="https://wa.me/5531992636979"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 block text-sm text-primary hover:underline"
+              >
+                +55 31 99263-6979
               </a>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Todos os contatos são enviados diretamente pelo WhatsApp. Responderemos o mais breve possível.
+              </p>
             </div>
             <div className="rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
               <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-accent/15 text-accent">

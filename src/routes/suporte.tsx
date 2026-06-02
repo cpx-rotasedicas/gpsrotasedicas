@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ExternalLink, LifeBuoy, Mail } from "lucide-react";
+import { ExternalLink, LifeBuoy, Mail, MessageSquare } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { faq } from "@/data/faq";
@@ -71,8 +71,10 @@ function SuportePage() {
               <p className="mt-1 text-sm text-muted-foreground">
                 Nossa equipe responde dúvidas técnicas em até 24h.
               </p>
-              <Button asChild className="mt-4 w-full">
-                <Link to="/contato"><Mail className="mr-2 h-4 w-4" /> Abrir chamado</Link>
+              <Button asChild className="mt-4 w-full bg-green-600 text-white hover:bg-green-700">
+                <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">
+                  <MessageSquare className="mr-2 h-4 w-4" /> Falar no WhatsApp
+                </a>
               </Button>
             </div>
 

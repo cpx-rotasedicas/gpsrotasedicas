@@ -100,10 +100,10 @@ export function MapCard({ map }: { map: MapRegion }) {
             <Button variant="outline" onClick={() => setOpen(false)}>
               Fechar
             </Button>
-            <Button asChild>
-              <Link to="/contato" onClick={() => setOpen(false)}>
-                Falar no contato <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
+            <Button asChild className="bg-green-600 text-white hover:bg-green-700">
+              <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">
+                Falar no WhatsApp <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
             </Button>
           </DialogFooter>
         </DialogContent>

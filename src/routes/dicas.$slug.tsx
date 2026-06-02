@@ -84,8 +84,10 @@ function PostPage() {
           <p className="mt-2 text-primary-foreground/90">
             Fale com a gente — respondemos dúvidas sobre mapas, atualizações e suporte técnico.
           </p>
-          <Button asChild variant="secondary" className="mt-4">
-            <Link to="/contato">Falar com suporte <ArrowRight className="ml-2 h-4 w-4" /></Link>
+          <Button asChild variant="secondary" className="mt-4 bg-green-600 text-white hover:bg-green-700">
+            <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">
+              Falar no WhatsApp <ArrowRight className="ml-2 h-4 w-4" />
+            </a>
           </Button>
         </div>
       </article>
