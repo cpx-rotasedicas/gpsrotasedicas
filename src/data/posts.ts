@@ -41,7 +41,7 @@ export const posts: Post[] = [
       <h2>O caminho correto: encaminhe para nossa equipe</h2>
       <p>O procedimento recomendado é <strong>encaminhar o seu GPS para a nossa equipe</strong> para uma avaliação completa. Analisamos o aparelho, confirmamos a origem do defeito e, em seguida, verificamos junto à <strong>Garmin Internacional</strong> a possibilidade de troca da tela com peça original e a cobertura da garantia.</p>
 
-      <p>Entre em contato conosco pela página de <a href="/contato">contato</a> e descreva os sintomas do seu aparelho (de preferência com vídeo curto do toque fantasma). Passaremos as instruções de envio e o prazo estimado para retorno. Em média, o processo completo — da avaliação à resposta da Garmin — gira em torno de 15 a 25 dias úteis, dependendo da disponibilidade da peça e do modelo.</p>
+      <p>Entre em contato conosco pelo <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">WhatsApp</a> e descreva os sintomas do seu aparelho (de preferência com vídeo curto do toque fantasma). Passaremos as instruções de envio e o prazo estimado para retorno. Em média, o processo completo — da avaliação à resposta da Garmin — gira em torno de 15 a 25 dias úteis, dependendo da disponibilidade da peça e do modelo.</p>
 
       <h2>Enquanto o aparelho está na assistência</h2>
       <p>Se a viagem está marcada e você não pode ficar sem navegação, use um app de celular como solução temporária — mas lembre-se que a robustez de um Garmin (à prova d'água, suporte a luvas, montagem firme na moto) dificilmente é igualada.</p>
