@@ -151,8 +151,10 @@ function Index() {
               <Button asChild size="lg" variant="secondary">
                 <Link to="/modelos">Ver modelos</Link>
               </Button>
-              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                <Link to="/contato">Falar com suporte</Link>
+              <Button asChild size="lg" className="bg-green-600 text-white hover:bg-green-700">
+                <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">
+                  Falar no WhatsApp
+                </a>
               </Button>
             </div>
           </div>
