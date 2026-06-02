@@ -8,7 +8,7 @@ export const Route = createFileRoute("/modelos")({
       { title: "Modelos de GPS — GPS Rotas" },
       {
         name: "description",
-        content: "Comparativo dos principais GPS Garmin: Navigator V, VI, Zumo XT e Drive 52. Specs, dicas e mapas compatíveis.",
+        content: "Comparativo dos principais GPS Garmin: Navigator V, VI, Zumo XT e Zumo XT2. Specs, dicas e mapas compatíveis.",
       },
       { property: "og:title", content: "Modelos de GPS — GPS Rotas" },
       { property: "og:description", content: "Tudo sobre os principais modelos Garmin." },
