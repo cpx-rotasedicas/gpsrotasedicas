@@ -38,7 +38,7 @@ export const maps: MapRegion[] = [
     version: "Mapa Garmin 2027",
     updatedAt: "Janeiro/2027",
     size: "7.2 GB",
-    compatibility: ["Navigator V", "Navigator VI", "Zumo XT", "Drive 52"],
+    compatibility: ["Navigator V", "Navigator VI", "Zumo XT", "Zumo XT2"],
   },
   {
     id: "europe",
