@@ -1,15 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { posts } from "@/data/posts";
 
 const BASE_URL = "";
 
-const paths = ["/", "/mapas", "/dicas", "/modelos", "/suporte", "/contato"];
+const staticPaths = ["/", "/mapas", "/dicas", "/modelos", "/suporte", "/contato"];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const urls = paths
+        const allPaths = [...staticPaths, ...posts.map((p) => `/dicas/${p.slug}`)];
+        const urls = allPaths
           .map(
             (p) =>
               `  <url>\n    <loc>${BASE_URL}${p}</loc>\n    <changefreq>weekly</changefreq>\n  </url>`,
