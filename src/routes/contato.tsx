@@ -97,13 +97,21 @@ function ContatoPage() {
 
           <aside className="space-y-4">
             <div className="rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
-              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Mail className="h-5 w-5" />
+              <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-green-600/15 text-green-600">
+                <Phone className="h-5 w-5" />
               </div>
-              <h3 className="font-bold">E-mail direto</h3>
-              <a href="mailto:contato@gpsrotas.com" className="mt-1 block text-sm text-primary hover:underline">
-                contato@gpsrotas.com
+              <h3 className="font-bold">WhatsApp</h3>
+              <a
+                href="https://wa.me/5531992636979"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 block text-sm text-primary hover:underline"
+              >
+                +55 31 99263-6979
               </a>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Todos os contatos são enviados diretamente pelo WhatsApp. Responderemos o mais breve possível.
+              </p>
             </div>
             <div className="rounded-xl border border-border bg-card p-6 shadow-[var(--shadow-card)]">
               <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-accent/15 text-accent">
