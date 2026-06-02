@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PostCard } from "@/components/PostCard";
 import { posts } from "@/data/posts";
 
-export const Route = createFileRoute("/dicas")({
+export const Route = createFileRoute("/dicas/")({
   head: () => ({
     meta: [
       { title: "Blog — Dicas & Tutoriais para GPS Garmin" },
