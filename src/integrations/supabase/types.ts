@@ -14,7 +14,80 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      route_comments: {
+        Row: {
+          author_name: string
+          content: string
+          created_at: string
+          id: string
+          route_id: string
+        }
+        Insert: {
+          author_name: string
+          content: string
+          created_at?: string
+          id?: string
+          route_id: string
+        }
+        Update: {
+          author_name?: string
+          content?: string
+          created_at?: string
+          id?: string
+          route_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "route_comments_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      routes: {
+        Row: {
+          author_name: string
+          created_at: string
+          description: string | null
+          difficulty: string | null
+          distance_km: number | null
+          elevation_m: number | null
+          gpx_path: string
+          id: string
+          region: string | null
+          slug: string
+          title: string
+        }
+        Insert: {
+          author_name: string
+          created_at?: string
+          description?: string | null
+          difficulty?: string | null
+          distance_km?: number | null
+          elevation_m?: number | null
+          gpx_path: string
+          id?: string
+          region?: string | null
+          slug: string
+          title: string
+        }
+        Update: {
+          author_name?: string
+          created_at?: string
+          description?: string | null
+          difficulty?: string | null
+          distance_km?: number | null
+          elevation_m?: number | null
+          gpx_path?: string
+          id?: string
+          region?: string | null
+          slug?: string
+          title?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
