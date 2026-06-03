@@ -6,6 +6,7 @@ import { PostCard } from "@/components/PostCard";
 import { maps } from "@/data/maps";
 import { posts } from "@/data/posts";
 import heroImg from "@/assets/hero.jpg";
+import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
