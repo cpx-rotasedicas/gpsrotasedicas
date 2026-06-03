@@ -8,6 +8,7 @@ import logo from "@/assets/logo.png.asset.json";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/mapas", label: "Mapas" },
+  { to: "/rotas", label: "Rotas GPX" },
   { to: "/dicas", label: "Dicas & Tutoriais" },
   { to: "/modelos", label: "Modelos de GPS" },
   { to: "/suporte", label: "Suporte" },

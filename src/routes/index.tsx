@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, ShieldCheck, BookOpen } from "lucide-react";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, BookOpen, Route as RouteIcon, Download, Upload, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MapCard } from "@/components/MapCard";
 import { PostCard } from "@/components/PostCard";
@@ -174,8 +174,58 @@ function Index() {
         </div>
       </section>
 
+      {/* GPX ROUTES SECTION */}
+      <section className="container mx-auto px-4 py-20">
+        <div className="grid items-center gap-10 md:grid-cols-2">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wider text-accent">Comunidade</p>
+            <h2 className="mt-1 text-3xl font-bold md:text-4xl">Rotas GPX para o seu GPS</h2>
+            <p className="mt-3 text-muted-foreground md:text-lg">
+              Uma plataforma colaborativa inspirada no <strong>Wikiloc</strong> e no <strong>Strava</strong>:
+              baixe rotas no formato <code>.gpx</code> para o seu Garmin, envie seus próprios trajetos
+              e comente os roteiros da comunidade. Tudo direto pelo navegador, sem cadastro.
+            </p>
+            <ul className="mt-6 space-y-3 text-sm">
+              <li className="flex items-start gap-3">
+                <Download className="mt-0.5 h-5 w-5 text-primary" />
+                <span><strong>Baixe</strong> arquivos .gpx prontos para Zumo, Navigator e outros GPS.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <Upload className="mt-0.5 h-5 w-5 text-primary" />
+                <span><strong>Envie</strong> suas rotas e compartilhe com outros viajantes.</span>
+              </li>
+              <li className="flex items-start gap-3">
+                <MessageSquare className="mt-0.5 h-5 w-5 text-primary" />
+                <span><strong>Comente</strong> e troque experiências sobre cada roteiro.</span>
+              </li>
+            </ul>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                <Link to="/rotas">
+                  Explorar rotas <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/rotas">
+                  <Upload className="mr-2 h-4 w-4" /> Enviar minha rota
+                </Link>
+              </Button>
+            </div>
+          </div>
+          <div className="relative overflow-hidden rounded-2xl border border-border bg-[image:var(--gradient-primary)] p-8 text-primary-foreground shadow-[var(--shadow-elegant)] md:p-10">
+            <RouteIcon className="h-12 w-12" />
+            <p className="mt-4 text-2xl font-bold">Compartilhe sua aventura</p>
+            <p className="mt-2 text-primary-foreground/85">
+              Cada rota pode receber comentários, ser baixada por outros usuários
+              e compartilhada por link direto. Simples assim.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="container mx-auto px-4 py-20">
+
         <div className="overflow-hidden rounded-2xl bg-[image:var(--gradient-primary)] p-10 text-primary-foreground shadow-[var(--shadow-elegant)] md:p-16">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
