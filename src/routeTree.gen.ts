@@ -15,7 +15,9 @@ import { Route as ModelosRouteImport } from './routes/modelos'
 import { Route as MapasRouteImport } from './routes/mapas'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as RotasIndexRouteImport } from './routes/rotas.index'
 import { Route as DicasIndexRouteImport } from './routes/dicas.index'
+import { Route as RotasSlugRouteImport } from './routes/rotas.$slug'
 import { Route as DicasSlugRouteImport } from './routes/dicas.$slug'
 
 const SuporteRoute = SuporteRouteImport.update({
@@ -48,9 +50,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RotasIndexRoute = RotasIndexRouteImport.update({
+  id: '/rotas/',
+  path: '/rotas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DicasIndexRoute = DicasIndexRouteImport.update({
   id: '/dicas/',
   path: '/dicas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RotasSlugRoute = RotasSlugRouteImport.update({
+  id: '/rotas/$slug',
+  path: '/rotas/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DicasSlugRoute = DicasSlugRouteImport.update({
@@ -67,7 +79,9 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/dicas/$slug': typeof DicasSlugRoute
+  '/rotas/$slug': typeof RotasSlugRoute
   '/dicas/': typeof DicasIndexRoute
+  '/rotas/': typeof RotasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -77,7 +91,9 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/dicas/$slug': typeof DicasSlugRoute
+  '/rotas/$slug': typeof RotasSlugRoute
   '/dicas': typeof DicasIndexRoute
+  '/rotas': typeof RotasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -88,7 +104,9 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/dicas/$slug': typeof DicasSlugRoute
+  '/rotas/$slug': typeof RotasSlugRoute
   '/dicas/': typeof DicasIndexRoute
+  '/rotas/': typeof RotasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -100,7 +118,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/suporte'
     | '/dicas/$slug'
+    | '/rotas/$slug'
     | '/dicas/'
+    | '/rotas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -110,7 +130,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/suporte'
     | '/dicas/$slug'
+    | '/rotas/$slug'
     | '/dicas'
+    | '/rotas'
   id:
     | '__root__'
     | '/'
@@ -120,7 +142,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/suporte'
     | '/dicas/$slug'
+    | '/rotas/$slug'
     | '/dicas/'
+    | '/rotas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -131,7 +155,9 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuporteRoute: typeof SuporteRoute
   DicasSlugRoute: typeof DicasSlugRoute
+  RotasSlugRoute: typeof RotasSlugRoute
   DicasIndexRoute: typeof DicasIndexRoute
+  RotasIndexRoute: typeof RotasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -178,11 +204,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rotas/': {
+      id: '/rotas/'
+      path: '/rotas'
+      fullPath: '/rotas/'
+      preLoaderRoute: typeof RotasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dicas/': {
       id: '/dicas/'
       path: '/dicas'
       fullPath: '/dicas/'
       preLoaderRoute: typeof DicasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rotas/$slug': {
+      id: '/rotas/$slug'
+      path: '/rotas/$slug'
+      fullPath: '/rotas/$slug'
+      preLoaderRoute: typeof RotasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dicas/$slug': {
@@ -203,7 +243,9 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuporteRoute: SuporteRoute,
   DicasSlugRoute: DicasSlugRoute,
+  RotasSlugRoute: RotasSlugRoute,
   DicasIndexRoute: DicasIndexRoute,
+  RotasIndexRoute: RotasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
