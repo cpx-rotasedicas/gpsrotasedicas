@@ -6,6 +6,7 @@ import { PostCard } from "@/components/PostCard";
 import { maps } from "@/data/maps";
 import { posts } from "@/data/posts";
 import heroImg from "@/assets/hero.jpg";
+import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -45,7 +46,15 @@ function Index() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <img src={heroImg} alt="" width={1920} height={1080} className="h-full w-full object-cover" />
+          <video
+            src={heroVideo.url}
+            poster={heroImg}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="h-full w-full object-cover"
+          />
           <div className="absolute inset-0 bg-[image:var(--gradient-hero)]" />
         </div>
         <div className="container mx-auto px-4 py-24 md:py-36">
