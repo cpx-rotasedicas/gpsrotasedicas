@@ -50,7 +50,7 @@ export const Route = createFileRoute("/rotas/")({
 });
 
 function RotasPage() {
-  const [routes, setRoutes] = useState<RouteRow[]>([]);
+  const [routes, setRoutes] = useState<RouteWithImage[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [openUpload, setOpenUpload] = useState(false);
@@ -64,7 +64,20 @@ function RotasPage() {
     if (error) {
       toast.error("Erro ao carregar rotas");
     } else {
-      setRoutes(data ?? []);
+      const rows = (data ?? []) as RouteRow[];
+      const withImgs = await Promise.all(
+        rows.map(async (r) => {
+          let image_url: string | null = null;
+          if (r.image_path) {
+            const { data: signed } = await supabase.storage
+              .from("gpx-files")
+              .createSignedUrl(r.image_path, 60 * 60);
+            image_url = signed?.signedUrl ?? null;
+          }
+          return { ...r, image_url };
+        }),
+      );
+      setRoutes(withImgs);
     }
     setLoading(false);
   }
