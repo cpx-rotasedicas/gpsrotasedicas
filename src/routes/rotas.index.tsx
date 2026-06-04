@@ -432,6 +432,18 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
           />
           <p className="mt-1 text-xs text-muted-foreground">Máx. 10MB</p>
         </div>
+        <div>
+          <Label htmlFor="photo">Foto da rota</Label>
+          <Input
+            id="photo"
+            type="file"
+            accept="image/*"
+            onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
+          />
+          <p className="mt-1 text-xs text-muted-foreground">
+            Aparecerá no card da rota. JPG ou PNG, máx. 5MB.
+          </p>
+        </div>
         <DialogFooter>
           <Button type="submit" disabled={submitting} className="bg-accent text-accent-foreground hover:bg-accent/90">
             {submitting ? "Enviando..." : "Publicar rota"}
