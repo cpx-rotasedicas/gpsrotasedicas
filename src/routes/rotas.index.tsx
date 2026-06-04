@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { MapPin, Upload, Mountain, Route as RouteIcon, Search } from "lucide-react";
+import { MapPin, Upload, Mountain, Route as RouteIcon, Search, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -21,6 +21,7 @@ type RouteRow = {
   difficulty: string | null;
   distance_km: number | null;
   elevation_m: number | null;
+  gpx_path: string;
   author_name: string;
   created_at: string;
 };
