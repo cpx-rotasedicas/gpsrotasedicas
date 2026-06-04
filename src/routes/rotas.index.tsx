@@ -177,7 +177,21 @@ function RotasPage() {
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((r) => (
-              <Card key={r.id} className="flex flex-col transition-shadow hover:shadow-lg">
+              <Card key={r.id} className="flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
+                {r.image_url ? (
+                  <Link to="/rotas/$slug" params={{ slug: r.slug }} className="block">
+                    <img
+                      src={r.image_url}
+                      alt={`Foto da rota ${r.title}`}
+                      loading="lazy"
+                      className="h-44 w-full object-cover"
+                    />
+                  </Link>
+                ) : (
+                  <div className="flex h-44 w-full items-center justify-center bg-secondary/50 text-muted-foreground">
+                    <RouteIcon className="h-10 w-10 opacity-40" />
+                  </div>
+                )}
                 <CardHeader>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     {r.region && (
