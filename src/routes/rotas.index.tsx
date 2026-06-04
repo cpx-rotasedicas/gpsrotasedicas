@@ -281,6 +281,17 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
       return;
     }
 
+    if (photo) {
+      if (!photo.type.startsWith("image/")) {
+        toast.error("A foto precisa ser uma imagem");
+        return;
+      }
+      if (photo.size > 5 * 1024 * 1024) {
+        toast.error("Foto muito grande (máx. 5MB)");
+        return;
+      }
+    }
+
     setSubmitting(true);
     try {
       const slug = uniqueSlug(form.title);
@@ -289,6 +300,17 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         .from("gpx-files")
         .upload(path, file, { contentType: "application/gpx+xml" });
       if (upErr) throw upErr;
+
+      let image_path: string | null = null;
+      if (photo) {
+        const ext = (photo.name.split(".").pop() || "jpg").toLowerCase();
+        const imgPath = `photos/${slug}.${ext}`;
+        const { error: imgErr } = await supabase.storage
+          .from("gpx-files")
+          .upload(imgPath, photo, { contentType: photo.type, upsert: true });
+        if (imgErr) throw imgErr;
+        image_path = imgPath;
+      }
 
       const { error: insErr } = await supabase.from("routes").insert({
         slug,
@@ -299,6 +321,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         distance_km: form.distance_km ? Number(form.distance_km) : null,
         elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
         gpx_path: path,
+        image_path,
         author_name: form.author_name.trim().slice(0, 80),
       });
       if (insErr) throw insErr;
