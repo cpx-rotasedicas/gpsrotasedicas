@@ -256,6 +256,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     author_name: "",
   });
   const [file, setFile] = useState<File | null>(null);
+  const [photo, setPhoto] = useState<File | null>(null);
 
   function update<K extends keyof typeof form>(k: K, v: string) {
     setForm((f) => ({ ...f, [k]: v }));
