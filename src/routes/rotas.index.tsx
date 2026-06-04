@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { MapPin, Upload, Mountain, Route as RouteIcon, Search } from "lucide-react";
+import { MapPin, Upload, Mountain, Route as RouteIcon, Search, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -21,6 +21,7 @@ type RouteRow = {
   difficulty: string | null;
   distance_km: number | null;
   elevation_m: number | null;
+  gpx_path: string;
   author_name: string;
   created_at: string;
 };
@@ -78,6 +79,22 @@ function RotasPage() {
       (r.description ?? "").toLowerCase().includes(q)
     );
   });
+
+  async function downloadGpx(path: string, slug: string) {
+    const { data, error } = await supabase.storage
+      .from("gpx-files")
+      .createSignedUrl(path, 60);
+    if (error || !data) {
+      toast.error("Não foi possível gerar o link de download");
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = data.signedUrl;
+    a.download = `${slug}.gpx`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
 
   return (
     <>
@@ -176,7 +193,17 @@ function RotasPage() {
                       </span>
                     )}
                   </div>
-                  <span className="text-xs text-muted-foreground">por {r.author_name}</span>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => downloadGpx(r.gpx_path, r.slug)}
+                      title="Baixar .gpx"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                    </Button>
+                    <span className="text-xs text-muted-foreground">por {r.author_name}</span>
+                  </div>
                 </CardContent>
               </Card>
             ))}
