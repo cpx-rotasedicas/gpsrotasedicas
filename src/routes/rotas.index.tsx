@@ -22,9 +22,12 @@ type RouteRow = {
   distance_km: number | null;
   elevation_m: number | null;
   gpx_path: string;
+  image_path: string | null;
   author_name: string;
   created_at: string;
 };
+
+type RouteWithImage = RouteRow & { image_url: string | null };
 
 export const Route = createFileRoute("/rotas/")({
   head: () => ({
@@ -47,7 +50,7 @@ export const Route = createFileRoute("/rotas/")({
 });
 
 function RotasPage() {
-  const [routes, setRoutes] = useState<RouteRow[]>([]);
+  const [routes, setRoutes] = useState<RouteWithImage[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [openUpload, setOpenUpload] = useState(false);
@@ -61,7 +64,20 @@ function RotasPage() {
     if (error) {
       toast.error("Erro ao carregar rotas");
     } else {
-      setRoutes(data ?? []);
+      const rows = (data ?? []) as RouteRow[];
+      const withImgs = await Promise.all(
+        rows.map(async (r) => {
+          let image_url: string | null = null;
+          if (r.image_path) {
+            const { data: signed } = await supabase.storage
+              .from("gpx-files")
+              .createSignedUrl(r.image_path, 60 * 60);
+            image_url = signed?.signedUrl ?? null;
+          }
+          return { ...r, image_url };
+        }),
+      );
+      setRoutes(withImgs);
     }
     setLoading(false);
   }
@@ -161,7 +177,21 @@ function RotasPage() {
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((r) => (
-              <Card key={r.id} className="flex flex-col transition-shadow hover:shadow-lg">
+              <Card key={r.id} className="flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
+                {r.image_url ? (
+                  <Link to="/rotas/$slug" params={{ slug: r.slug }} className="block">
+                    <img
+                      src={r.image_url}
+                      alt={`Foto da rota ${r.title}`}
+                      loading="lazy"
+                      className="h-44 w-full object-cover"
+                    />
+                  </Link>
+                ) : (
+                  <div className="flex h-44 w-full items-center justify-center bg-secondary/50 text-muted-foreground">
+                    <RouteIcon className="h-10 w-10 opacity-40" />
+                  </div>
+                )}
                 <CardHeader>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     {r.region && (
@@ -226,6 +256,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     author_name: "",
   });
   const [file, setFile] = useState<File | null>(null);
+  const [photo, setPhoto] = useState<File | null>(null);
 
   function update<K extends keyof typeof form>(k: K, v: string) {
     setForm((f) => ({ ...f, [k]: v }));
@@ -250,6 +281,17 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
       return;
     }
 
+    if (photo) {
+      if (!photo.type.startsWith("image/")) {
+        toast.error("A foto precisa ser uma imagem");
+        return;
+      }
+      if (photo.size > 5 * 1024 * 1024) {
+        toast.error("Foto muito grande (máx. 5MB)");
+        return;
+      }
+    }
+
     setSubmitting(true);
     try {
       const slug = uniqueSlug(form.title);
@@ -258,6 +300,17 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         .from("gpx-files")
         .upload(path, file, { contentType: "application/gpx+xml" });
       if (upErr) throw upErr;
+
+      let image_path: string | null = null;
+      if (photo) {
+        const ext = (photo.name.split(".").pop() || "jpg").toLowerCase();
+        const imgPath = `photos/${slug}.${ext}`;
+        const { error: imgErr } = await supabase.storage
+          .from("gpx-files")
+          .upload(imgPath, photo, { contentType: photo.type, upsert: true });
+        if (imgErr) throw imgErr;
+        image_path = imgPath;
+      }
 
       const { error: insErr } = await supabase.from("routes").insert({
         slug,
@@ -268,6 +321,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         distance_km: form.distance_km ? Number(form.distance_km) : null,
         elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
         gpx_path: path,
+        image_path,
         author_name: form.author_name.trim().slice(0, 80),
       });
       if (insErr) throw insErr;
@@ -377,6 +431,18 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
             required
           />
           <p className="mt-1 text-xs text-muted-foreground">Máx. 10MB</p>
+        </div>
+        <div>
+          <Label htmlFor="photo">Foto da rota</Label>
+          <Input
+            id="photo"
+            type="file"
+            accept="image/*"
+            onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
+          />
+          <p className="mt-1 text-xs text-muted-foreground">
+            Aparecerá no card da rota. JPG ou PNG, máx. 5MB.
+          </p>
         </div>
         <DialogFooter>
           <Button type="submit" disabled={submitting} className="bg-accent text-accent-foreground hover:bg-accent/90">

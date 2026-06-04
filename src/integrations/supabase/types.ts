@@ -56,6 +56,7 @@ export type Database = {
           elevation_m: number | null
           gpx_path: string
           id: string
+          image_path: string | null
           region: string | null
           slug: string
           title: string
@@ -69,6 +70,7 @@ export type Database = {
           elevation_m?: number | null
           gpx_path: string
           id?: string
+          image_path?: string | null
           region?: string | null
           slug: string
           title: string
@@ -82,6 +84,7 @@ export type Database = {
           elevation_m?: number | null
           gpx_path?: string
           id?: string
+          image_path?: string | null
           region?: string | null
           slug?: string
           title?: string
