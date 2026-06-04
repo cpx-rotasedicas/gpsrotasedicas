@@ -80,6 +80,22 @@ function RotasPage() {
     );
   });
 
+  async function downloadGpx(path: string, slug: string) {
+    const { data, error } = await supabase.storage
+      .from("gpx-files")
+      .createSignedUrl(path, 60);
+    if (error || !data) {
+      toast.error("Não foi possível gerar o link de download");
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = data.signedUrl;
+    a.download = `${slug}.gpx`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
   return (
     <>
       {/* HERO */}
@@ -177,7 +193,17 @@ function RotasPage() {
                       </span>
                     )}
                   </div>
-                  <span className="text-xs text-muted-foreground">por {r.author_name}</span>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => downloadGpx(r.gpx_path, r.slug)}
+                      title="Baixar .gpx"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                    </Button>
+                    <span className="text-xs text-muted-foreground">por {r.author_name}</span>
+                  </div>
                 </CardContent>
               </Card>
             ))}
