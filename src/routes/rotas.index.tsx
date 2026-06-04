@@ -22,9 +22,12 @@ type RouteRow = {
   distance_km: number | null;
   elevation_m: number | null;
   gpx_path: string;
+  image_path: string | null;
   author_name: string;
   created_at: string;
 };
+
+type RouteWithImage = RouteRow & { image_url: string | null };
 
 export const Route = createFileRoute("/rotas/")({
   head: () => ({
