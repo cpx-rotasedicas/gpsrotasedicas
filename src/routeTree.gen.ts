@@ -14,6 +14,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ModelosRouteImport } from './routes/modelos'
 import { Route as MapasRouteImport } from './routes/mapas'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as RotasIndexRouteImport } from './routes/rotas.index'
@@ -45,6 +46,11 @@ const MapasRoute = MapasRouteImport.update({
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComunidadeRoute = ComunidadeRouteImport.update({
+  id: '/comunidade',
+  path: '/comunidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -86,6 +92,7 @@ const ApiExtractRouteRoute = ApiExtractRouteRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/comunidade': typeof ComunidadeRoute
   '/contato': typeof ContatoRoute
   '/mapas': typeof MapasRoute
   '/modelos': typeof ModelosRoute
@@ -100,6 +107,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/comunidade': typeof ComunidadeRoute
   '/contato': typeof ContatoRoute
   '/mapas': typeof MapasRoute
   '/modelos': typeof ModelosRoute
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/comunidade': typeof ComunidadeRoute
   '/contato': typeof ContatoRoute
   '/mapas': typeof MapasRoute
   '/modelos': typeof ModelosRoute
@@ -131,6 +140,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/comunidade'
     | '/contato'
     | '/mapas'
     | '/modelos'
@@ -145,6 +155,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/comunidade'
     | '/contato'
     | '/mapas'
     | '/modelos'
@@ -159,6 +170,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/auth'
+    | '/comunidade'
     | '/contato'
     | '/mapas'
     | '/modelos'
@@ -174,6 +186,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
+  ComunidadeRoute: typeof ComunidadeRoute
   ContatoRoute: typeof ContatoRoute
   MapasRoute: typeof MapasRoute
   ModelosRoute: typeof ModelosRoute
@@ -221,6 +234,13 @@ declare module '@tanstack/react-router' {
       path: '/contato'
       fullPath: '/contato'
       preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comunidade': {
+      id: '/comunidade'
+      path: '/comunidade'
+      fullPath: '/comunidade'
+      preLoaderRoute: typeof ComunidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -278,6 +298,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
+  ComunidadeRoute: ComunidadeRoute,
   ContatoRoute: ContatoRoute,
   MapasRoute: MapasRoute,
   ModelosRoute: ModelosRoute,
