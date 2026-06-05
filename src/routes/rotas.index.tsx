@@ -1,16 +1,29 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { MapPin, Upload, Mountain, Route as RouteIcon, Search, Download } from "lucide-react";
+import {
+  MapPin,
+  Upload,
+  Mountain,
+  Route as RouteIcon,
+  Search,
+  Download,
+  MessageSquare,
+  Sparkles,
+  LogIn,
+  X,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { uniqueSlug } from "@/lib/slug";
+import { useAuth } from "@/lib/useAuth";
+import { parseGpx, downsample, encodePolyline } from "@/lib/gpx";
 
 type RouteRow = {
   id: string;
@@ -24,10 +37,12 @@ type RouteRow = {
   gpx_path: string;
   image_path: string | null;
   author_name: string;
+  user_id: string | null;
   created_at: string;
+  route_comments: { count: number }[];
 };
 
-type RouteWithImage = RouteRow & { image_url: string | null };
+type RouteWithImage = RouteRow & { image_url: string | null; comment_count: number };
 
 export const Route = createFileRoute("/rotas/")({
   head: () => ({
@@ -38,11 +53,6 @@ export const Route = createFileRoute("/rotas/")({
         content:
           "Comunidade de rotas GPX para motociclistas e viajantes. Baixe arquivos para o seu Garmin, envie suas próprias rotas e deixe comentários.",
       },
-      { property: "og:title", content: "Rotas GPX — GPS Rotas Dicas Atualizações" },
-      {
-        property: "og:description",
-        content: "Baixe, envie e comente rotas GPX. Inspirado no Wikiloc e Strava.",
-      },
     ],
     links: [{ rel: "canonical", href: "/rotas" }],
   }),
@@ -50,21 +60,24 @@ export const Route = createFileRoute("/rotas/")({
 });
 
 function RotasPage() {
+  const navigate = useNavigate();
+  const { user, signInGoogle } = useAuth();
   const [routes, setRoutes] = useState<RouteWithImage[]>([]);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
   const [openUpload, setOpenUpload] = useState(false);
+  const [lightbox, setLightbox] = useState<{ url: string; title: string } | null>(null);
 
   async function load() {
     setLoading(true);
     const { data, error } = await supabase
       .from("routes")
-      .select("*")
+      .select("*, route_comments(count)")
       .order("created_at", { ascending: false });
     if (error) {
       toast.error("Erro ao carregar rotas");
     } else {
-      const rows = (data ?? []) as RouteRow[];
+      const rows = (data ?? []) as unknown as RouteRow[];
       const withImgs = await Promise.all(
         rows.map(async (r) => {
           let image_url: string | null = null;
@@ -74,7 +87,11 @@ function RotasPage() {
               .createSignedUrl(r.image_path, 60 * 60);
             image_url = signed?.signedUrl ?? null;
           }
-          return { ...r, image_url };
+          return {
+            ...r,
+            image_url,
+            comment_count: r.route_comments?.[0]?.count ?? 0,
+          };
         }),
       );
       setRoutes(withImgs);
@@ -96,10 +113,17 @@ function RotasPage() {
     );
   });
 
+  function requireAuth(action: string): boolean {
+    if (user) return true;
+    toast.info(`Entre com sua conta Google para ${action}`, {
+      action: { label: "Entrar", onClick: () => void signInGoogle() },
+    });
+    return false;
+  }
+
   async function downloadGpx(path: string, slug: string) {
-    const { data, error } = await supabase.storage
-      .from("gpx-files")
-      .createSignedUrl(path, 60);
+    if (!requireAuth("baixar rotas")) return;
+    const { data, error } = await supabase.storage.from("gpx-files").createSignedUrl(path, 60);
     if (error || !data) {
       toast.error("Não foi possível gerar o link de download");
       return;
@@ -110,6 +134,11 @@ function RotasPage() {
     document.body.appendChild(a);
     a.click();
     a.remove();
+  }
+
+  function openUploadIfAuth() {
+    if (!requireAuth("enviar uma rota")) return;
+    setOpenUpload(true);
   }
 
   return (
@@ -123,25 +152,28 @@ function RotasPage() {
               <h1 className="mt-2 text-3xl font-bold md:text-5xl">Rotas GPX</h1>
               <p className="mt-3 text-muted-foreground md:text-lg">
                 Baixe rotas no formato <strong>.gpx</strong> para o seu GPS, envie seus próprios trajetos
-                e comente os roteiros da comunidade. Inspirado no Wikiloc e no Strava.
+                e comente os roteiros da comunidade. Login com Google para participar.
               </p>
             </div>
-            <Dialog open={openUpload} onOpenChange={setOpenUpload}>
-              <DialogTrigger asChild>
-                <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
-                  <Upload className="mr-2 h-4 w-4" /> Enviar rota
-                </Button>
-              </DialogTrigger>
-              <UploadDialog
-                onSuccess={() => {
-                  setOpenUpload(false);
-                  void load();
-                }}
-              />
-            </Dialog>
+            <Button
+              size="lg"
+              className="bg-accent text-accent-foreground hover:bg-accent/90"
+              onClick={openUploadIfAuth}
+            >
+              <Upload className="mr-2 h-4 w-4" /> Enviar rota
+            </Button>
           </div>
         </div>
       </section>
+
+      <Dialog open={openUpload} onOpenChange={setOpenUpload}>
+        <UploadDialog
+          onSuccess={() => {
+            setOpenUpload(false);
+            void load();
+          }}
+        />
+      </Dialog>
 
       {/* LIST */}
       <section className="container mx-auto px-4 py-12">
@@ -169,7 +201,7 @@ function RotasPage() {
             </p>
             <Button
               className="mt-4 bg-accent text-accent-foreground hover:bg-accent/90"
-              onClick={() => setOpenUpload(true)}
+              onClick={openUploadIfAuth}
             >
               <Upload className="mr-2 h-4 w-4" /> Enviar a primeira rota
             </Button>
@@ -179,14 +211,18 @@ function RotasPage() {
             {filtered.map((r) => (
               <Card key={r.id} className="flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
                 {r.image_url ? (
-                  <Link to="/rotas/$slug" params={{ slug: r.slug }} className="block">
+                  <button
+                    type="button"
+                    onClick={() => setLightbox({ url: r.image_url!, title: r.title })}
+                    className="block focus:outline-none"
+                  >
                     <img
                       src={r.image_url}
                       alt={`Foto da rota ${r.title}`}
                       loading="lazy"
-                      className="h-44 w-full object-cover"
+                      className="h-44 w-full cursor-zoom-in object-cover transition-opacity hover:opacity-90"
                     />
-                  </Link>
+                  </button>
                 ) : (
                   <div className="flex h-44 w-full items-center justify-center bg-secondary/50 text-muted-foreground">
                     <RouteIcon className="h-10 w-10 opacity-40" />
@@ -210,8 +246,8 @@ function RotasPage() {
                     <CardDescription className="line-clamp-2">{r.description}</CardDescription>
                   )}
                 </CardHeader>
-                <CardContent className="mt-auto flex items-center justify-between text-sm">
-                  <div className="flex gap-4 text-muted-foreground">
+                <CardContent className="mt-auto space-y-3 text-sm">
+                  <div className="flex flex-wrap gap-4 text-muted-foreground">
                     {r.distance_km != null && (
                       <span className="inline-flex items-center gap-1">
                         <RouteIcon className="h-3.5 w-3.5" /> {r.distance_km} km
@@ -222,17 +258,25 @@ function RotasPage() {
                         <Mountain className="h-3.5 w-3.5" /> {r.elevation_m} m
                       </span>
                     )}
+                    <button
+                      type="button"
+                      onClick={() => void navigate({ to: "/rotas/$slug", params: { slug: r.slug }, hash: "comentarios" })}
+                      className="inline-flex items-center gap-1 hover:text-primary"
+                      title="Ver comentários"
+                    >
+                      <MessageSquare className="h-3.5 w-3.5" /> {r.comment_count}
+                    </button>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-muted-foreground">por {r.author_name}</span>
                     <Button
                       size="sm"
                       variant="outline"
-                      onClick={() => downloadGpx(r.gpx_path, r.slug)}
+                      onClick={() => void downloadGpx(r.gpx_path, r.slug)}
                       title="Baixar .gpx"
                     >
-                      <Download className="h-3.5 w-3.5" />
+                      <Download className="mr-1 h-3.5 w-3.5" /> .gpx
                     </Button>
-                    <span className="text-xs text-muted-foreground">por {r.author_name}</span>
                   </div>
                 </CardContent>
               </Card>
@@ -240,12 +284,41 @@ function RotasPage() {
           </div>
         )}
       </section>
+
+      {/* LIGHTBOX */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4"
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightbox(null);
+            }}
+            aria-label="Fechar"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <img
+            src={lightbox.url}
+            alt={lightbox.title}
+            className="max-h-[90vh] max-w-[95vw] rounded-lg object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </>
   );
 }
 
 function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
+  const { user } = useAuth();
   const [submitting, setSubmitting] = useState(false);
+  const [extracting, setExtracting] = useState(false);
+  const [autoImagePath, setAutoImagePath] = useState<string | null>(null);
+  const [places, setPlaces] = useState<string[]>([]);
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -262,34 +335,95 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     setForm((f) => ({ ...f, [k]: v }));
   }
 
-  async function onSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!file) {
-      toast.error("Selecione um arquivo .gpx");
+  async function handleFile(f: File | null) {
+    setFile(f);
+    setAutoImagePath(null);
+    setPlaces([]);
+    if (!f) return;
+    if (!f.name.toLowerCase().endsWith(".gpx")) {
+      toast.error("O arquivo precisa ter extensão .gpx");
       return;
     }
-    if (!file.name.toLowerCase().endsWith(".gpx")) {
-      toast.error("O arquivo precisa ter extensão .gpx");
+    setExtracting(true);
+    try {
+      const xml = await f.text();
+      const stats = parseGpx(xml);
+      if (!stats) {
+        toast.error("Não foi possível ler os pontos do .gpx");
+        return;
+      }
+      // Pre-fill numeric stats from client-side parsing
+      setForm((s) => ({
+        ...s,
+        distance_km: String(stats.distance_km),
+        elevation_m: String(stats.elevation_m),
+        title: s.title || (f.name.replace(/\.gpx$/i, "").slice(0, 80)),
+      }));
+
+      // Call AI extraction (map image + places + summary)
+      const sample = downsample(stats.points, 80);
+      const encoded = encodePolyline(downsample(stats.points, 300));
+      const slug = uniqueSlug(form.title || f.name.replace(/\.gpx$/i, ""));
+      const res = await fetch("/api/extract-route", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          slug,
+          encodedPolyline: encoded,
+          samplePoints: sample.map((p) => ({ lat: p.lat, lon: p.lon })),
+        }),
+      });
+      if (res.ok) {
+        const j = (await res.json()) as {
+          imagePath?: string;
+          places?: string[];
+          region?: string | null;
+          summary?: string;
+        };
+        if (j.imagePath) setAutoImagePath(j.imagePath);
+        if (j.places) setPlaces(j.places);
+        setForm((s) => ({
+          ...s,
+          region: s.region || j.region || "",
+          description:
+            s.description ||
+            [j.summary, j.places && j.places.length ? `Locais: ${j.places.join(" → ")}` : ""]
+              .filter(Boolean)
+              .join("\n\n"),
+        }));
+        toast.success("Dados extraídos automaticamente ✨");
+      } else {
+        toast.warning("Distância e elevação calculadas. Não foi possível gerar o mapa automático.");
+      }
+    } catch (e) {
+      console.error(e);
+      toast.error("Erro ao analisar arquivo");
+    } finally {
+      setExtracting(false);
+    }
+  }
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!user) {
+      toast.error("Faça login com Google");
+      return;
+    }
+    if (!file) {
+      toast.error("Selecione um arquivo .gpx");
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
       toast.error("Arquivo muito grande (máx. 10MB)");
       return;
     }
-    if (!form.title.trim() || !form.author_name.trim()) {
-      toast.error("Preencha título e seu nome");
+    if (!form.title.trim()) {
+      toast.error("Preencha o título");
       return;
     }
-
-    if (photo) {
-      if (!photo.type.startsWith("image/")) {
-        toast.error("A foto precisa ser uma imagem");
-        return;
-      }
-      if (photo.size > 5 * 1024 * 1024) {
-        toast.error("Foto muito grande (máx. 5MB)");
-        return;
-      }
+    if (photo && photo.size > 5 * 1024 * 1024) {
+      toast.error("Foto muito grande (máx. 5MB)");
+      return;
     }
 
     setSubmitting(true);
@@ -301,7 +435,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         .upload(path, file, { contentType: "application/gpx+xml" });
       if (upErr) throw upErr;
 
-      let image_path: string | null = null;
+      let image_path: string | null = autoImagePath;
       if (photo) {
         const ext = (photo.name.split(".").pop() || "jpg").toLowerCase();
         const imgPath = `photos/${slug}.${ext}`;
@@ -311,6 +445,12 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         if (imgErr) throw imgErr;
         image_path = imgPath;
       }
+
+      const authorName =
+        form.author_name.trim() ||
+        (user.user_metadata?.full_name as string | undefined) ||
+        (user.user_metadata?.name as string | undefined) ||
+        (user.email ?? "Anônimo");
 
       const { error: insErr } = await supabase.from("routes").insert({
         slug,
@@ -322,7 +462,8 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
         gpx_path: path,
         image_path,
-        author_name: form.author_name.trim().slice(0, 80),
+        author_name: authorName.slice(0, 80),
+        user_id: user.id,
       });
       if (insErr) throw insErr;
 
@@ -337,11 +478,40 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
   }
 
   return (
-    <DialogContent className="max-w-lg">
+    <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto">
       <DialogHeader>
         <DialogTitle>Enviar uma rota GPX</DialogTitle>
       </DialogHeader>
       <form onSubmit={onSubmit} className="space-y-4">
+        <div>
+          <Label htmlFor="file">Arquivo .gpx *</Label>
+          <Input
+            id="file"
+            type="file"
+            accept=".gpx,application/gpx+xml"
+            onChange={(e) => void handleFile(e.target.files?.[0] ?? null)}
+            required
+          />
+          <p className="mt-1 text-xs text-muted-foreground">
+            {extracting ? (
+              <span className="inline-flex items-center gap-1 text-accent">
+                <Sparkles className="h-3 w-3 animate-pulse" /> Extraindo informações com IA...
+              </span>
+            ) : (
+              "Distância, elevação e mapa serão pré-preenchidos automaticamente. Máx. 10MB."
+            )}
+          </p>
+          {places.length > 0 && (
+            <div className="mt-2 flex flex-wrap gap-1">
+              {places.map((p) => (
+                <Badge key={p} variant="secondary" className="text-xs">
+                  {p}
+                </Badge>
+              ))}
+            </div>
+          )}
+        </div>
+
         <div>
           <Label htmlFor="title">Título *</Label>
           <Input
@@ -359,7 +529,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
             value={form.description}
             onChange={(e) => update("description", e.target.value)}
             maxLength={2000}
-            rows={3}
+            rows={4}
           />
         </div>
         <div className="grid grid-cols-2 gap-3">
@@ -412,28 +582,19 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
           </div>
         </div>
         <div>
-          <Label htmlFor="author">Seu nome *</Label>
+          <Label htmlFor="author">Nome de exibição</Label>
           <Input
             id="author"
             value={form.author_name}
             onChange={(e) => update("author_name", e.target.value)}
             maxLength={80}
-            required
+            placeholder={
+              (user?.user_metadata?.full_name as string | undefined) ?? user?.email ?? "Seu nome"
+            }
           />
         </div>
         <div>
-          <Label htmlFor="file">Arquivo .gpx *</Label>
-          <Input
-            id="file"
-            type="file"
-            accept=".gpx,application/gpx+xml"
-            onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-            required
-          />
-          <p className="mt-1 text-xs text-muted-foreground">Máx. 10MB</p>
-        </div>
-        <div>
-          <Label htmlFor="photo">Foto da rota</Label>
+          <Label htmlFor="photo">Foto da rota (opcional)</Label>
           <Input
             id="photo"
             type="file"
@@ -441,15 +602,26 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
             onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
           />
           <p className="mt-1 text-xs text-muted-foreground">
-            Aparecerá no card da rota. JPG ou PNG, máx. 5MB.
+            {autoImagePath
+              ? "Uma imagem do trajeto foi gerada automaticamente. Envie uma foto para substituí-la."
+              : "JPG ou PNG, máx. 5MB."}
           </p>
         </div>
         <DialogFooter>
-          <Button type="submit" disabled={submitting} className="bg-accent text-accent-foreground hover:bg-accent/90">
+          <Button
+            type="submit"
+            disabled={submitting || extracting}
+            className="bg-accent text-accent-foreground hover:bg-accent/90"
+          >
             {submitting ? "Enviando..." : "Publicar rota"}
           </Button>
         </DialogFooter>
       </form>
+      {!user && (
+        <div className="rounded-md border border-border bg-secondary/40 p-3 text-sm">
+          <LogIn className="mr-1 inline h-4 w-4" /> Você precisa estar logado para publicar.
+        </div>
+      )}
     </DialogContent>
   );
 }

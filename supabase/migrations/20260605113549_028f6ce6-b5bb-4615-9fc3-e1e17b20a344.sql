@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Anyone can upload gpx files" ON storage.objects;

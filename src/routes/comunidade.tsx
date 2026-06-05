@@ -1,0 +1,128 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Users, Route as RouteIcon, MessageSquare } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { supabase } from "@/integrations/supabase/client";
+
+type Member = {
+  id: string;
+  display_name: string | null;
+  avatar_url: string | null;
+  bio: string | null;
+  routes_count: number;
+  comments_count: number;
+};
+
+export const Route = createFileRoute("/comunidade")({
+  head: () => ({
+    meta: [
+      { title: "Comunidade GPS Rotas — Motociclistas e viajantes" },
+      {
+        name: "description",
+        content:
+          "Conheça os membros da comunidade GPS Rotas: motociclistas e viajantes compartilhando rotas, dicas e experiências.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "/comunidade" }],
+  }),
+  component: ComunidadePage,
+});
+
+function ComunidadePage() {
+  const [members, setMembers] = useState<Member[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    void (async () => {
+      const { data } = await supabase
+        .from("profiles")
+        .select("id, display_name, avatar_url, bio")
+        .order("created_at", { ascending: false });
+
+      const profiles = (data ?? []) as Array<{
+        id: string;
+        display_name: string | null;
+        avatar_url: string | null;
+        bio: string | null;
+      }>;
+
+      // Counts in parallel
+      const enriched = await Promise.all(
+        profiles.map(async (p) => {
+          const [r, c] = await Promise.all([
+            supabase.from("routes").select("id", { count: "exact", head: true }).eq("user_id", p.id),
+            supabase
+              .from("route_comments")
+              .select("id", { count: "exact", head: true })
+              .eq("user_id", p.id),
+          ]);
+          return {
+            ...p,
+            routes_count: r.count ?? 0,
+            comments_count: c.count ?? 0,
+          };
+        }),
+      );
+      // Sort by activity
+      enriched.sort((a, b) => b.routes_count + b.comments_count - (a.routes_count + a.comments_count));
+      setMembers(enriched);
+      setLoading(false);
+    })();
+  }, []);
+
+  return (
+    <div className="container mx-auto px-4 py-10">
+      <header className="mb-8 max-w-2xl">
+        <p className="text-sm font-semibold uppercase tracking-wider text-accent">Comunidade</p>
+        <h1 className="mt-2 text-3xl font-bold md:text-4xl">
+          <Users className="mr-2 inline h-7 w-7" /> Membros do GPS Rotas
+        </h1>
+        <p className="mt-2 text-muted-foreground">
+          Motociclistas e viajantes que compartilham rotas GPX, dicas e experiências de estrada.
+        </p>
+      </header>
+
+      {loading ? (
+        <p className="text-muted-foreground">Carregando comunidade...</p>
+      ) : members.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-border bg-secondary/30 p-10 text-center">
+          <Users className="mx-auto h-10 w-10 text-muted-foreground" />
+          <p className="mt-3 font-semibold">A comunidade está apenas começando</p>
+          <p className="text-sm text-muted-foreground">
+            <Link to="/auth" className="text-primary underline">Entre com Google</Link> e seja um dos primeiros membros.
+          </p>
+        </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {members.map((m) => {
+            const name = m.display_name || "Membro";
+            const initials = name.split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase();
+            return (
+              <Card key={m.id} className="transition-shadow hover:shadow-md">
+                <CardHeader className="flex flex-row items-center gap-3">
+                  <Avatar className="h-12 w-12">
+                    <AvatarImage src={m.avatar_url ?? undefined} alt={name} />
+                    <AvatarFallback>{initials}</AvatarFallback>
+                  </Avatar>
+                  <CardTitle className="text-base">{name}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-2 text-sm">
+                  {m.bio && <p className="line-clamp-2 text-muted-foreground">{m.bio}</p>}
+                  <div className="flex gap-4 text-muted-foreground">
+                    <span className="inline-flex items-center gap-1">
+                      <RouteIcon className="h-3.5 w-3.5" /> {m.routes_count} rota(s)
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <MessageSquare className="h-3.5 w-3.5" /> {m.comments_count}
+                    </span>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
