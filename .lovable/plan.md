@@ -1,50 +1,53 @@
-## Ajustes no escopo
+# Plano: Comunidade GPS Rotas com login Google, edição e IA
 
-### 1. Mapas não são gratuitos
-- Remover qualquer menção a "gratuito" / "grátis" nos textos (home, página `/mapas`, meta description de `mapas.tsx`).
-- Em `MapCard.tsx`: adicionar um campo/área de preço ou badge "Pago" (sem valor fixo, apenas indicar que é um serviço pago — confirmar abaixo se prefere mostrar valor ou só "Consulte").
-- Atualizar o subtítulo da hero/CTA da home para não prometer downloads gratuitos.
+Implementação em 4 blocos. Confirme antes de eu seguir.
 
-### 2. Página `/mapas` — botão "Saiba mais"
-- Em `MapCard.tsx`, trocar o botão **"Baixar Mapa"** (com ícone `Download`) por **"Saiba mais"** (ícone `ArrowRight` ou `Info`).
-- Ao clicar: por enquanto, abre um `Dialog` (modal) com detalhes do mapa (região, países, versão, compatibilidade, observação "Entre em contato para adquirir") + botão secundário "Falar no contato" que leva para `/contato`. Sem toast de "em breve".
+## 1. Autenticação Google + perfis de comunidade
 
-### 3. Dicas & Tutoriais → Blog real
-Transformar `/dicas` em um blog de verdade, com páginas individuais e conteúdo já redigido.
+- Ativar Sign in with Google (Lovable Cloud managed).
+- Criar tabela `profiles` (id = auth.users.id, display_name, avatar_url, bio) + trigger para auto-criar no signup.
+- Adicionar coluna `user_id uuid` em `routes` e `route_comments` (referência a auth.users) para identificar o autor.
+- RLS atualizada:
+  - `routes`: SELECT público; INSERT só autenticado (user_id = auth.uid()); UPDATE/DELETE só pelo dono.
+  - `route_comments`: SELECT público; INSERT só autenticado.
+  - `profiles`: SELECT público; UPDATE só pelo dono.
+- Página `/auth` com botão "Entrar com Google" + página `/comunidade` listando usuários (avatar, nome, nº de rotas, nº de comentários).
+- Header mostra avatar + menu (Meu perfil / Sair) quando logado.
 
-**Estrutura de rotas:**
-```
-src/routes/dicas.tsx           → listagem (cards do blog)
-src/routes/dicas.$slug.tsx     → página do post (artigo completo)
-```
+## 2. Upload protegido + extração via IA
 
-**Mudanças no conteúdo (`src/data/tips.ts` → vira `posts.ts` com corpo do artigo):**
-- **Remover**: "Como atualizar seu GPS em 5 passos".
-- **Editar "Resolvendo o Ghost Touch"**: reescrever para orientar o usuário a **encaminhar o GPS para a Garmin** para troca da tela, explicando sintomas, riscos de tentar consertar por conta própria e como acionar o suporte oficial (link para `support.garmin.com`).
-- **Manter e expandir com texto completo (3–6 parágrafos cada)** os demais posts:
-  - Dicas para GPS em climas frios
-  - Manutenção preventiva do seu GPS
-  - Como instalar mapas customizados
-  - Configurações recomendadas para viagens
-- **Adicionar 1–2 posts novos** para o blog ficar mais robusto, ex.: "Diferença entre mapas originais e customizados" e "Cuidados ao usar GPS em viagens longas de moto".
+- Botões "Enviar rota" e "Baixar .gpx" exigem login (caso contrário abrem modal "Entrar com Google").
+- No upload do `.gpx`:
+  1. Parse client-side do XML para extrair pontos (lat/lon/ele).
+  2. Calcular automaticamente:
+     - **Distância** (Haversine somando segmentos) → `distance_km`
+     - **Elevação** (ganho acumulado) → `elevation_m`
+     - **Bounding box** + ponto inicial/final
+  3. Gerar **imagem estática do trajeto** via **Google Static Maps API** desenhando o polyline da rota (requer `GOOGLE_MAPS_API_KEY` como secret — vou pedir depois de aprovar o plano). Salva em `gpx-files/photos/{slug}.png` e vira a foto da rota.
+  4. Chamar **Lovable AI** (`google/gemini-3-flash-preview`) passando coordenadas-chave + reverse geocoding para identificar **locais importantes** (cidades/POIs por onde a rota passa) → texto pré-preenchido em `description`.
+- Todos os campos ficam pré-preenchidos e editáveis no formulário antes de salvar.
+- Usuário ainda pode subir foto própria que substitui a gerada.
 
-**Página do post (`dicas.$slug.tsx`):**
-- Hero com título, categoria, data, tempo de leitura.
-- Corpo do artigo em prosa (HTML semântico, `prose`/tipografia consistente com o design system).
-- CTA final: "Veja outros posts" e link para `/contato`.
-- `head()` próprio com title/description/og:* por post.
+## 3. Edição da rota pelo autor
 
-**Listagem (`dicas.tsx`):**
-- `TipCard` passa a ser `PostCard`: clicar leva para `/dicas/{slug}` (link real, não toast).
-- Manter o grid responsivo atual.
+- Em `/rotas/$slug`: se `route.user_id === auth.user.id`, mostrar botão **Editar**.
+- Dialog de edição com title, description, region, difficulty, distance_km, elevation_m e troca de foto.
+- Server function `updateRoute` validando ownership (RLS reforça).
 
-### 4. Ajustes de SEO/coerência
-- Sitemap (`sitemap[.]xml.ts`): incluir cada post `/dicas/{slug}`.
-- Meta da home: remover "gratuito".
-- FAQ (`faq.ts`): manter — já está coerente.
+## 4. UX de fotos e comentários
 
-## Pergunta antes de implementar
+- Foto do card: clique abre **Dialog com imagem ampliada** (lightbox simples).
+- Em cada card e na página de detalhe: ícone `MessageSquare` com **contador de comentários** (subquery `count` no select).
+- Clique no ícone do card rola até / abre a seção de comentários da rota.
 
-- **Preço dos mapas**: prefere mostrar **valor fixo por região** (ex.: "R$ 49"), apenas um badge **"Pago"** sem valor, ou **"Consulte valores no contato"**?
+## Detalhes técnicos
 
-Posso seguir com "Consulte valores no contato" como padrão se não houver preferência.
+- Migração SQL única com: tabela `profiles`, colunas `user_id`, novas policies, trigger `handle_new_user`, GRANTs.
+- Cliente: `supabase.auth.signInWithOAuth({provider: 'google'})` via helper `lovable.auth` (Cloud managed).
+- Static Maps URL: `https://maps.googleapis.com/maps/api/staticmap?size=800x500&path=enc:{polyline}&key=...` — encode via algoritmo polyline padrão.
+- Lovable AI: prompt curto com lista de coordenadas amostradas (max ~10 pontos) pedindo JSON `{places: string[], summary: string}`.
+- Rotas existentes (sem `user_id`) ficam visíveis mas não editáveis.
+
+## Pergunta antes de começar
+
+Preciso do **Google Maps Static API key** (para gerar a imagem do trajeto). Posso seguir e te peço a key na hora certa, OK? Ou prefere pular a imagem automática e deixar só foto enviada pelo usuário?
