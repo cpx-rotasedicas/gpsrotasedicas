@@ -1,14 +1,26 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Download, MapPin, Mountain, Route as RouteIcon, Share2, MessageSquare } from "lucide-react";
+import {
+  ArrowLeft,
+  Download,
+  MapPin,
+  Mountain,
+  Route as RouteIcon,
+  Share2,
+  MessageSquare,
+  Pencil,
+  X,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/useAuth";
 
 type RouteRow = {
   id: string;
@@ -20,7 +32,9 @@ type RouteRow = {
   distance_km: number | null;
   elevation_m: number | null;
   gpx_path: string;
+  image_path: string | null;
   author_name: string;
+  user_id: string | null;
   created_at: string;
 };
 
@@ -43,10 +57,14 @@ export const Route = createFileRoute("/rotas/$slug")({
 
 function RouteDetail() {
   const { slug } = Route.useParams();
+  const { user, signInGoogle } = useAuth();
   const [route, setRoute] = useState<RouteRow | null>(null);
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
   const [loading, setLoading] = useState(true);
   const [notFoundFlag, setNotFoundFlag] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
+  const [lightbox, setLightbox] = useState(false);
 
   async function load() {
     setLoading(true);
@@ -60,13 +78,19 @@ function RouteDetail() {
       setLoading(false);
       return;
     }
-    setRoute(r);
+    setRoute(r as RouteRow);
+    if ((r as RouteRow).image_path) {
+      const { data: signed } = await supabase.storage
+        .from("gpx-files")
+        .createSignedUrl((r as RouteRow).image_path!, 60 * 60);
+      setImageUrl(signed?.signedUrl ?? null);
+    }
     const { data: cs } = await supabase
       .from("route_comments")
       .select("*")
-      .eq("route_id", r.id)
+      .eq("route_id", (r as RouteRow).id)
       .order("created_at", { ascending: false });
-    setComments(cs ?? []);
+    setComments((cs as Comment[]) ?? []);
     setLoading(false);
   }
 
@@ -74,8 +98,17 @@ function RouteDetail() {
     void load();
   }, [slug]);
 
+  function requireAuth(action: string): boolean {
+    if (user) return true;
+    toast.info(`Entre com Google para ${action}`, {
+      action: { label: "Entrar", onClick: () => void signInGoogle() },
+    });
+    return false;
+  }
+
   async function downloadGpx() {
     if (!route) return;
+    if (!requireAuth("baixar a rota")) return;
     const { data, error } = await supabase.storage
       .from("gpx-files")
       .createSignedUrl(route.gpx_path, 60);
@@ -93,7 +126,7 @@ function RouteDetail() {
 
   async function share() {
     const url = typeof window !== "undefined" ? window.location.href : "";
-    if (navigator.share) {
+    if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({ title: route?.title, url });
         return;
@@ -117,6 +150,8 @@ function RouteDetail() {
     );
   }
 
+  const isOwner = !!user && route.user_id === user.id;
+
   return (
     <div className="container mx-auto px-4 py-10">
       <Button asChild variant="ghost" size="sm" className="mb-4">
@@ -125,11 +160,36 @@ function RouteDetail() {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
         <div>
+          {imageUrl && (
+            <button
+              type="button"
+              onClick={() => setLightbox(true)}
+              className="mb-6 block w-full overflow-hidden rounded-xl border border-border"
+            >
+              <img
+                src={imageUrl}
+                alt={route.title}
+                className="h-auto w-full cursor-zoom-in object-cover transition-opacity hover:opacity-90"
+              />
+            </button>
+          )}
+
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            {route.region && <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{route.region}</span>}
+            {route.region && (
+              <span className="inline-flex items-center gap-1">
+                <MapPin className="h-3.5 w-3.5" /> {route.region}
+              </span>
+            )}
             {route.difficulty && <Badge variant="secondary">{route.difficulty}</Badge>}
           </div>
-          <h1 className="mt-2 text-3xl font-bold md:text-4xl">{route.title}</h1>
+          <div className="mt-2 flex items-start justify-between gap-3">
+            <h1 className="text-3xl font-bold md:text-4xl">{route.title}</h1>
+            {isOwner && (
+              <Button size="sm" variant="outline" onClick={() => setEditOpen(true)}>
+                <Pencil className="mr-1 h-4 w-4" /> Editar
+              </Button>
+            )}
+          </div>
           <p className="mt-1 text-sm text-muted-foreground">
             Enviada por <strong>{route.author_name}</strong> em{" "}
             {new Date(route.created_at).toLocaleDateString("pt-BR")}
@@ -143,23 +203,45 @@ function RouteDetail() {
             {route.distance_km != null && (
               <div>
                 <p className="text-xs uppercase text-muted-foreground">Distância</p>
-                <p className="text-lg font-bold"><RouteIcon className="mr-1 inline h-4 w-4" />{route.distance_km} km</p>
+                <p className="text-lg font-bold">
+                  <RouteIcon className="mr-1 inline h-4 w-4" />
+                  {route.distance_km} km
+                </p>
               </div>
             )}
             {route.elevation_m != null && (
               <div>
                 <p className="text-xs uppercase text-muted-foreground">Elevação</p>
-                <p className="text-lg font-bold"><Mountain className="mr-1 inline h-4 w-4" />{route.elevation_m} m</p>
+                <p className="text-lg font-bold">
+                  <Mountain className="mr-1 inline h-4 w-4" />
+                  {route.elevation_m} m
+                </p>
               </div>
             )}
+            <div>
+              <p className="text-xs uppercase text-muted-foreground">Comentários</p>
+              <p className="text-lg font-bold">
+                <MessageSquare className="mr-1 inline h-4 w-4" />
+                {comments.length}
+              </p>
+            </div>
           </div>
 
           {/* Comments */}
-          <section className="mt-10">
+          <section id="comentarios" className="mt-10 scroll-mt-20">
             <h2 className="flex items-center gap-2 text-2xl font-bold">
               <MessageSquare className="h-5 w-5" /> Comentários ({comments.length})
             </h2>
-            <CommentForm routeId={route.id} onSent={load} />
+            {user ? (
+              <CommentForm routeId={route.id} onSent={load} />
+            ) : (
+              <div className="mt-4 rounded-md border border-border bg-secondary/40 p-4 text-sm">
+                <Button onClick={() => void signInGoogle()} size="sm">
+                  Entre com Google
+                </Button>{" "}
+                para comentar.
+              </div>
+            )}
             <div className="mt-6 space-y-4">
               {comments.length === 0 && (
                 <p className="text-sm text-muted-foreground">Seja o primeiro a comentar.</p>
@@ -198,26 +280,66 @@ function RouteDetail() {
           </Card>
         </aside>
       </div>
+
+      {/* Edit dialog */}
+      {isOwner && (
+        <Dialog open={editOpen} onOpenChange={setEditOpen}>
+          <EditDialog route={route} onSaved={() => { setEditOpen(false); void load(); }} />
+        </Dialog>
+      )}
+
+      {/* Lightbox */}
+      {lightbox && imageUrl && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4"
+          onClick={() => setLightbox(false)}
+        >
+          <button
+            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightbox(false);
+            }}
+            aria-label="Fechar"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <img
+            src={imageUrl}
+            alt={route.title}
+            className="max-h-[90vh] max-w-[95vw] rounded-lg object-contain"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
     </div>
   );
 }
 
 function CommentForm({ routeId, onSent }: { routeId: string; onSent: () => void }) {
-  const [name, setName] = useState("");
+  const { user, profile } = useAuth();
   const [content, setContent] = useState("");
   const [sending, setSending] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || !content.trim()) {
-      toast.error("Preencha nome e comentário");
+    if (!user) return;
+    if (!content.trim()) {
+      toast.error("Escreva um comentário");
       return;
     }
     setSending(true);
+    const name =
+      profile?.display_name ||
+      (user.user_metadata?.full_name as string | undefined) ||
+      (user.user_metadata?.name as string | undefined) ||
+      user.email ||
+      "Usuário";
     const { error } = await supabase.from("route_comments").insert({
       route_id: routeId,
-      author_name: name.trim().slice(0, 80),
+      author_name: name.slice(0, 80),
       content: content.trim().slice(0, 1000),
+      user_id: user.id,
     });
     setSending(false);
     if (error) {
@@ -232,16 +354,145 @@ function CommentForm({ routeId, onSent }: { routeId: string; onSent: () => void 
   return (
     <form onSubmit={submit} className="mt-4 space-y-3 rounded-lg border border-border bg-secondary/20 p-4">
       <div>
-        <Label htmlFor="name">Seu nome</Label>
-        <Input id="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
-      </div>
-      <div>
         <Label htmlFor="content">Comentário</Label>
-        <Textarea id="content" value={content} onChange={(e) => setContent(e.target.value)} maxLength={1000} rows={3} />
+        <Textarea
+          id="content"
+          value={content}
+          onChange={(e) => setContent(e.target.value)}
+          maxLength={1000}
+          rows={3}
+        />
       </div>
       <Button type="submit" disabled={sending}>
         {sending ? "Enviando..." : "Comentar"}
       </Button>
     </form>
+  );
+}
+
+function EditDialog({ route, onSaved }: { route: RouteRow; onSaved: () => void }) {
+  const [form, setForm] = useState({
+    title: route.title,
+    description: route.description ?? "",
+    region: route.region ?? "",
+    difficulty: route.difficulty ?? "Moderada",
+    distance_km: route.distance_km != null ? String(route.distance_km) : "",
+    elevation_m: route.elevation_m != null ? String(route.elevation_m) : "",
+  });
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [saving, setSaving] = useState(false);
+
+  function update<K extends keyof typeof form>(k: K, v: string) {
+    setForm((f) => ({ ...f, [k]: v }));
+  }
+
+  async function save(e: React.FormEvent) {
+    e.preventDefault();
+    if (!form.title.trim()) {
+      toast.error("Título obrigatório");
+      return;
+    }
+    setSaving(true);
+    try {
+      let image_path = route.image_path;
+      if (photo) {
+        if (photo.size > 5 * 1024 * 1024) {
+          toast.error("Foto muito grande (máx. 5MB)");
+          setSaving(false);
+          return;
+        }
+        const ext = (photo.name.split(".").pop() || "jpg").toLowerCase();
+        const imgPath = `photos/${route.slug}-edit-${Date.now()}.${ext}`;
+        const { error: imgErr } = await supabase.storage
+          .from("gpx-files")
+          .upload(imgPath, photo, { contentType: photo.type, upsert: true });
+        if (imgErr) throw imgErr;
+        image_path = imgPath;
+      }
+
+      const { error } = await supabase
+        .from("routes")
+        .update({
+          title: form.title.trim().slice(0, 200),
+          description: form.description.trim().slice(0, 2000) || null,
+          region: form.region.trim().slice(0, 120) || null,
+          difficulty: form.difficulty || null,
+          distance_km: form.distance_km ? Number(form.distance_km) : null,
+          elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
+          image_path,
+        })
+        .eq("id", route.id);
+      if (error) throw error;
+      toast.success("Rota atualizada!");
+      onSaved();
+    } catch (err) {
+      console.error(err);
+      toast.error("Não foi possível salvar");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto">
+      <DialogHeader>
+        <DialogTitle>Editar rota</DialogTitle>
+      </DialogHeader>
+      <form onSubmit={save} className="space-y-4">
+        <div>
+          <Label htmlFor="e-title">Título</Label>
+          <Input id="e-title" value={form.title} onChange={(e) => update("title", e.target.value)} maxLength={200} />
+        </div>
+        <div>
+          <Label htmlFor="e-desc">Descrição</Label>
+          <Textarea
+            id="e-desc"
+            value={form.description}
+            onChange={(e) => update("description", e.target.value)}
+            maxLength={2000}
+            rows={4}
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <Label htmlFor="e-region">Região</Label>
+            <Input id="e-region" value={form.region} onChange={(e) => update("region", e.target.value)} />
+          </div>
+          <div>
+            <Label htmlFor="e-diff">Dificuldade</Label>
+            <select
+              id="e-diff"
+              value={form.difficulty}
+              onChange={(e) => update("difficulty", e.target.value)}
+              className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm"
+            >
+              <option>Fácil</option>
+              <option>Moderada</option>
+              <option>Difícil</option>
+              <option>Extrema</option>
+            </select>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <Label htmlFor="e-dist">Distância (km)</Label>
+            <Input id="e-dist" type="number" step="0.1" value={form.distance_km} onChange={(e) => update("distance_km", e.target.value)} />
+          </div>
+          <div>
+            <Label htmlFor="e-elev">Elevação (m)</Label>
+            <Input id="e-elev" type="number" step="1" value={form.elevation_m} onChange={(e) => update("elevation_m", e.target.value)} />
+          </div>
+        </div>
+        <div>
+          <Label htmlFor="e-photo">Trocar foto</Label>
+          <Input id="e-photo" type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
+        </div>
+        <DialogFooter>
+          <Button type="submit" disabled={saving}>
+            {saving ? "Salvando..." : "Salvar alterações"}
+          </Button>
+        </DialogFooter>
+      </form>
+    </DialogContent>
   );
 }
