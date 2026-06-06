@@ -23,7 +23,14 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { uniqueSlug } from "@/lib/slug";
 import { useAuth } from "@/lib/useAuth";
-import { parseGpx, downsample, encodePolyline } from "@/lib/gpx";
+import { parseRouteFile, downsample, encodePolyline } from "@/lib/gpx";
+import { downloadRouteAs } from "@/lib/routeDownload";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 type RouteRow = {
   id: string;
@@ -121,19 +128,9 @@ function RotasPage() {
     return false;
   }
 
-  async function downloadGpx(path: string, slug: string) {
+  async function download(path: string, slug: string, fmt: "gpx" | "kml") {
     if (!requireAuth("baixar rotas")) return;
-    const { data, error } = await supabase.storage.from("gpx-files").createSignedUrl(path, 60);
-    if (error || !data) {
-      toast.error("Não foi possível gerar o link de download");
-      return;
-    }
-    const a = document.createElement("a");
-    a.href = data.signedUrl;
-    a.download = `${slug}.gpx`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    await downloadRouteAs(path, slug, fmt);
   }
 
   function openUploadIfAuth() {
@@ -269,14 +266,21 @@ function RotasPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-muted-foreground">por {r.author_name}</span>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => void downloadGpx(r.gpx_path, r.slug)}
-                      title="Baixar .gpx"
-                    >
-                      <Download className="mr-1 h-3.5 w-3.5" /> .gpx
-                    </Button>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button size="sm" variant="outline" title="Baixar rota">
+                          <Download className="mr-1 h-3.5 w-3.5" /> Baixar
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => void download(r.gpx_path, r.slug, "gpx")}>
+                          Exportar como .gpx
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => void download(r.gpx_path, r.slug, "kml")}>
+                          Exportar como .kml
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
                 </CardContent>
               </Card>
@@ -340,16 +344,17 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     setAutoImagePath(null);
     setPlaces([]);
     if (!f) return;
-    if (!f.name.toLowerCase().endsWith(".gpx")) {
-      toast.error("O arquivo precisa ter extensão .gpx");
+    const ext = f.name.toLowerCase().endsWith(".kml") ? "kml" : f.name.toLowerCase().endsWith(".gpx") ? "gpx" : "";
+    if (!ext) {
+      toast.error("O arquivo precisa ter extensão .gpx ou .kml");
       return;
     }
     setExtracting(true);
     try {
       const xml = await f.text();
-      const stats = parseGpx(xml);
+      const stats = parseRouteFile(xml, ext);
       if (!stats) {
-        toast.error("Não foi possível ler os pontos do .gpx");
+        toast.error(`Não foi possível ler os pontos do .${ext}`);
         return;
       }
       // Pre-fill numeric stats from client-side parsing
@@ -357,13 +362,13 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         ...s,
         distance_km: String(stats.distance_km),
         elevation_m: String(stats.elevation_m),
-        title: s.title || (f.name.replace(/\.gpx$/i, "").slice(0, 80)),
+        title: s.title || (f.name.replace(/\.(gpx|kml)$/i, "").slice(0, 80)),
       }));
 
       // Call AI extraction (map image + places + summary)
       const sample = downsample(stats.points, 80);
       const encoded = encodePolyline(downsample(stats.points, 300));
-      const slug = uniqueSlug(form.title || f.name.replace(/\.gpx$/i, ""));
+      const slug = uniqueSlug(form.title || f.name.replace(/\.(gpx|kml)$/i, ""));
       const res = await fetch("/api/extract-route", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -410,7 +415,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
       return;
     }
     if (!file) {
-      toast.error("Selecione um arquivo .gpx");
+      toast.error("Selecione um arquivo .gpx ou .kml");
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
@@ -429,10 +434,13 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     setSubmitting(true);
     try {
       const slug = uniqueSlug(form.title);
-      const path = `${slug}.gpx`;
+      const fileExt = file.name.toLowerCase().endsWith(".kml") ? "kml" : "gpx";
+      const path = `${slug}.${fileExt}`;
+      const contentType =
+        fileExt === "kml" ? "application/vnd.google-earth.kml+xml" : "application/gpx+xml";
       const { error: upErr } = await supabase.storage
         .from("gpx-files")
-        .upload(path, file, { contentType: "application/gpx+xml" });
+        .upload(path, file, { contentType });
       if (upErr) throw upErr;
 
       let image_path: string | null = autoImagePath;
@@ -480,15 +488,15 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
   return (
     <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto">
       <DialogHeader>
-        <DialogTitle>Enviar uma rota GPX</DialogTitle>
+        <DialogTitle>Enviar uma rota (GPX ou KML)</DialogTitle>
       </DialogHeader>
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <Label htmlFor="file">Arquivo .gpx *</Label>
+          <Label htmlFor="file">Arquivo .gpx ou .kml *</Label>
           <Input
             id="file"
             type="file"
-            accept=".gpx,application/gpx+xml"
+            accept=".gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml"
             onChange={(e) => void handleFile(e.target.files?.[0] ?? null)}
             required
           />
