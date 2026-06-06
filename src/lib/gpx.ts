@@ -1,5 +1,5 @@
-// Client-side GPX utilities: parse XML, compute distance/elevation,
-// downsample points, encode Google polyline.
+// Client-side GPX/KML utilities: parse XML, compute distance/elevation,
+// downsample points, encode Google polyline, and convert between formats.
 
 export type GpxPoint = { lat: number; lon: number; ele?: number };
 
@@ -24,9 +24,58 @@ export function parseGpx(xml: string): GpxStats | null {
       return { lat, lon, ele: Number.isFinite(ele as number) ? ele : undefined };
     })
     .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon));
-
   if (points.length < 2) return null;
+  return buildStats(points);
+}
 
+export function parseKml(xml: string): GpxStats | null {
+  const doc = new DOMParser().parseFromString(xml, "application/xml");
+  if (doc.querySelector("parsererror")) return null;
+  const points: GpxPoint[] = [];
+  // <coordinates>lon,lat[,alt] lon,lat[,alt] ...</coordinates>
+  const coordNodes = Array.from(doc.getElementsByTagName("coordinates"));
+  for (const node of coordNodes) {
+    const text = (node.textContent || "").trim();
+    if (!text) continue;
+    const tokens = text.split(/\s+/);
+    for (const t of tokens) {
+      const parts = t.split(",");
+      if (parts.length < 2) continue;
+      const lon = parseFloat(parts[0]);
+      const lat = parseFloat(parts[1]);
+      const ele = parts[2] !== undefined ? parseFloat(parts[2]) : undefined;
+      if (Number.isFinite(lat) && Number.isFinite(lon)) {
+        points.push({ lat, lon, ele: Number.isFinite(ele as number) ? ele : undefined });
+      }
+    }
+  }
+  // <gx:Track><gx:coord>lon lat alt</gx:coord>...</gx:Track>
+  const coordEls = Array.from(doc.getElementsByTagName("*")).filter(
+    (el) => el.localName === "coord",
+  );
+  for (const el of coordEls) {
+    const t = (el.textContent || "").trim();
+    if (!t) continue;
+    const parts = t.split(/\s+/);
+    if (parts.length < 2) continue;
+    const lon = parseFloat(parts[0]);
+    const lat = parseFloat(parts[1]);
+    const ele = parts[2] !== undefined ? parseFloat(parts[2]) : undefined;
+    if (Number.isFinite(lat) && Number.isFinite(lon)) {
+      points.push({ lat, lon, ele: Number.isFinite(ele as number) ? ele : undefined });
+    }
+  }
+  if (points.length < 2) return null;
+  return buildStats(points);
+}
+
+export function parseRouteFile(xml: string, ext: string): GpxStats | null {
+  const e = ext.toLowerCase().replace(/^\./, "");
+  if (e === "kml") return parseKml(xml);
+  return parseGpx(xml);
+}
+
+function buildStats(points: GpxPoint[]): GpxStats {
   let distance_km = 0;
   let elevation_m = 0;
   let minLat = points[0].lat,
@@ -104,4 +153,37 @@ function encodeSignedNumber(num: number): string {
   }
   out += String.fromCharCode(sgnNum + 63);
   return out;
+}
+
+function escXml(s: string): string {
+  return s.replace(/[<>&'"]/g, (c) =>
+    ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;" }[c]!),
+  );
+}
+
+export function pointsToGpx(points: GpxPoint[], name: string): string {
+  const trkpts = points
+    .map(
+      (p) =>
+        `<trkpt lat="${p.lat}" lon="${p.lon}">${p.ele != null ? `<ele>${p.ele}</ele>` : ""}</trkpt>`,
+    )
+    .join("");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="GPS Rotas" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk><name>${escXml(name)}</name><trkseg>${trkpts}</trkseg></trk>
+</gpx>`;
+}
+
+export function pointsToKml(points: GpxPoint[], name: string): string {
+  const coords = points.map((p) => `${p.lon},${p.lat}${p.ele != null ? `,${p.ele}` : ",0"}`).join(" ");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>${escXml(name)}</name>
+    <Placemark>
+      <name>${escXml(name)}</name>
+      <LineString><tessellate>1</tessellate><coordinates>${coords}</coordinates></LineString>
+    </Placemark>
+  </Document>
+</kml>`;
 }
