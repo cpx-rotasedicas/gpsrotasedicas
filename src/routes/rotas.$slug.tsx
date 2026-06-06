@@ -76,6 +76,7 @@ export const Route = createFileRoute("/rotas/$slug")({
 
 function RouteDetail() {
   const { slug } = Route.useParams();
+  const navigate = useNavigate();
   const { user, signInGoogle } = useAuth();
   const [route, setRoute] = useState<RouteRow | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
@@ -84,6 +85,7 @@ function RouteDetail() {
   const [notFoundFlag, setNotFoundFlag] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
   const [lightbox, setLightbox] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   async function load() {
     setLoading(true);
@@ -125,22 +127,32 @@ function RouteDetail() {
     return false;
   }
 
-  async function downloadGpx() {
+  async function download(fmt: "gpx" | "kml") {
     if (!route) return;
     if (!requireAuth("baixar a rota")) return;
-    const { data, error } = await supabase.storage
-      .from("gpx-files")
-      .createSignedUrl(route.gpx_path, 60);
-    if (error || !data) {
-      toast.error("Não foi possível gerar o link de download");
-      return;
+    await downloadRouteAs(route.gpx_path, route.slug, fmt);
+  }
+
+  async function deleteRoute() {
+    if (!route || !user || route.user_id !== user.id) return;
+    setDeleting(true);
+    try {
+      // Best-effort cleanup of storage objects (RLS for owner).
+      const toRemove = [route.gpx_path];
+      if (route.image_path && route.image_path.startsWith("photos/")) {
+        toRemove.push(route.image_path);
+      }
+      await supabase.storage.from("gpx-files").remove(toRemove);
+      const { error } = await supabase.from("routes").delete().eq("id", route.id);
+      if (error) throw error;
+      toast.success("Rota excluída");
+      void navigate({ to: "/rotas" });
+    } catch (err) {
+      console.error(err);
+      toast.error("Não foi possível excluir");
+    } finally {
+      setDeleting(false);
     }
-    const a = document.createElement("a");
-    a.href = data.signedUrl;
-    a.download = `${route.slug}.gpx`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
   }
 
   async function share() {
