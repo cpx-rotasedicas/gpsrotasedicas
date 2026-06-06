@@ -415,7 +415,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
       return;
     }
     if (!file) {
-      toast.error("Selecione um arquivo .gpx");
+      toast.error("Selecione um arquivo .gpx ou .kml");
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
@@ -434,10 +434,13 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     setSubmitting(true);
     try {
       const slug = uniqueSlug(form.title);
-      const path = `${slug}.gpx`;
+      const fileExt = file.name.toLowerCase().endsWith(".kml") ? "kml" : "gpx";
+      const path = `${slug}.${fileExt}`;
+      const contentType =
+        fileExt === "kml" ? "application/vnd.google-earth.kml+xml" : "application/gpx+xml";
       const { error: upErr } = await supabase.storage
         .from("gpx-files")
-        .upload(path, file, { contentType: "application/gpx+xml" });
+        .upload(path, file, { contentType });
       if (upErr) throw upErr;
 
       let image_path: string | null = autoImagePath;
@@ -485,15 +488,15 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
   return (
     <DialogContent className="max-h-[90vh] max-w-lg overflow-y-auto">
       <DialogHeader>
-        <DialogTitle>Enviar uma rota GPX</DialogTitle>
+        <DialogTitle>Enviar uma rota (GPX ou KML)</DialogTitle>
       </DialogHeader>
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <Label htmlFor="file">Arquivo .gpx *</Label>
+          <Label htmlFor="file">Arquivo .gpx ou .kml *</Label>
           <Input
             id="file"
             type="file"
-            accept=".gpx,application/gpx+xml"
+            accept=".gpx,.kml,application/gpx+xml,application/vnd.google-earth.kml+xml"
             onChange={(e) => void handleFile(e.target.files?.[0] ?? null)}
             required
           />
