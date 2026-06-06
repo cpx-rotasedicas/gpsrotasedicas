@@ -344,16 +344,17 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     setAutoImagePath(null);
     setPlaces([]);
     if (!f) return;
-    if (!f.name.toLowerCase().endsWith(".gpx")) {
-      toast.error("O arquivo precisa ter extensão .gpx");
+    const ext = f.name.toLowerCase().endsWith(".kml") ? "kml" : f.name.toLowerCase().endsWith(".gpx") ? "gpx" : "";
+    if (!ext) {
+      toast.error("O arquivo precisa ter extensão .gpx ou .kml");
       return;
     }
     setExtracting(true);
     try {
       const xml = await f.text();
-      const stats = parseGpx(xml);
+      const stats = parseRouteFile(xml, ext);
       if (!stats) {
-        toast.error("Não foi possível ler os pontos do .gpx");
+        toast.error(`Não foi possível ler os pontos do .${ext}`);
         return;
       }
       // Pre-fill numeric stats from client-side parsing
@@ -361,13 +362,13 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         ...s,
         distance_km: String(stats.distance_km),
         elevation_m: String(stats.elevation_m),
-        title: s.title || (f.name.replace(/\.gpx$/i, "").slice(0, 80)),
+        title: s.title || (f.name.replace(/\.(gpx|kml)$/i, "").slice(0, 80)),
       }));
 
       // Call AI extraction (map image + places + summary)
       const sample = downsample(stats.points, 80);
       const encoded = encodePolyline(downsample(stats.points, 300));
-      const slug = uniqueSlug(form.title || f.name.replace(/\.gpx$/i, ""));
+      const slug = uniqueSlug(form.title || f.name.replace(/\.(gpx|kml)$/i, ""));
       const res = await fetch("/api/extract-route", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
