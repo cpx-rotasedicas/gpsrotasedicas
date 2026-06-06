@@ -23,7 +23,14 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { uniqueSlug } from "@/lib/slug";
 import { useAuth } from "@/lib/useAuth";
-import { parseGpx, downsample, encodePolyline } from "@/lib/gpx";
+import { parseRouteFile, downsample, encodePolyline } from "@/lib/gpx";
+import { downloadRouteAs } from "@/lib/routeDownload";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 type RouteRow = {
   id: string;
@@ -121,19 +128,9 @@ function RotasPage() {
     return false;
   }
 
-  async function downloadGpx(path: string, slug: string) {
+  async function download(path: string, slug: string, fmt: "gpx" | "kml") {
     if (!requireAuth("baixar rotas")) return;
-    const { data, error } = await supabase.storage.from("gpx-files").createSignedUrl(path, 60);
-    if (error || !data) {
-      toast.error("Não foi possível gerar o link de download");
-      return;
-    }
-    const a = document.createElement("a");
-    a.href = data.signedUrl;
-    a.download = `${slug}.gpx`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+    await downloadRouteAs(path, slug, fmt);
   }
 
   function openUploadIfAuth() {
@@ -269,14 +266,21 @@ function RotasPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-muted-foreground">por {r.author_name}</span>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => void downloadGpx(r.gpx_path, r.slug)}
-                      title="Baixar .gpx"
-                    >
-                      <Download className="mr-1 h-3.5 w-3.5" /> .gpx
-                    </Button>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button size="sm" variant="outline" title="Baixar rota">
+                          <Download className="mr-1 h-3.5 w-3.5" /> Baixar
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => void download(r.gpx_path, r.slug, "gpx")}>
+                          Exportar como .gpx
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => void download(r.gpx_path, r.slug, "kml")}>
+                          Exportar como .kml
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
                 </CardContent>
               </Card>
