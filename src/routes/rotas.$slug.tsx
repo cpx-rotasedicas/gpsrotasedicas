@@ -216,9 +216,36 @@ function RouteDetail() {
           <div className="mt-2 flex items-start justify-between gap-3">
             <h1 className="text-3xl font-bold md:text-4xl">{route.title}</h1>
             {isOwner && (
-              <Button size="sm" variant="outline" onClick={() => setEditOpen(true)}>
-                <Pencil className="mr-1 h-4 w-4" /> Editar
-              </Button>
+              <div className="flex shrink-0 gap-2">
+                <Button size="sm" variant="outline" onClick={() => setEditOpen(true)}>
+                  <Pencil className="mr-1 h-4 w-4" /> Editar
+                </Button>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button size="sm" variant="destructive">
+                      <Trash2 className="mr-1 h-4 w-4" /> Excluir
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Excluir rota?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        Esta ação é permanente. O arquivo, a imagem e os comentários serão removidos.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={() => void deleteRoute()}
+                        disabled={deleting}
+                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                      >
+                        {deleting ? "Excluindo..." : "Excluir definitivamente"}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
             )}
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -295,9 +322,21 @@ function RouteDetail() {
         </div>
 
         <aside className="space-y-3">
-          <Button onClick={downloadGpx} size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-            <Download className="mr-2 h-4 w-4" /> Baixar .gpx
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                <Download className="mr-2 h-4 w-4" /> Baixar rota
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuItem onClick={() => void download("gpx")}>
+                Exportar como .gpx
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => void download("kml")}>
+                Exportar como .kml
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Button onClick={share} size="lg" variant="outline" className="w-full">
             <Share2 className="mr-2 h-4 w-4" /> Compartilhar
           </Button>
@@ -306,7 +345,7 @@ function RouteDetail() {
               <CardTitle className="text-base">Como usar</CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              Importe o arquivo <code>.gpx</code> no seu Garmin (Zumo, Navigator V/VI etc.) usando o BaseCamp ou copiando para a pasta <code>GPX</code> do dispositivo.
+              Importe o arquivo <code>.gpx</code> ou <code>.kml</code> no seu Garmin (Zumo, Navigator V/VI etc.) usando o BaseCamp ou copiando para a pasta <code>GPX</code> do dispositivo. O KML também abre direto no Google Earth.
             </CardContent>
           </Card>
         </aside>
