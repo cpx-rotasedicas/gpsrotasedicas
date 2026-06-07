@@ -3,6 +3,7 @@ import { ArrowRight, MapPin, Wrench, ShieldCheck, BookOpen, Route as RouteIcon, 
 import { Button } from "@/components/ui/button";
 import { MapCard } from "@/components/MapCard";
 import { PostCard } from "@/components/PostCard";
+import { GpsDeviceMock } from "@/components/GpsDeviceMock";
 import { maps } from "@/data/maps";
 import { posts } from "@/data/posts";
 import heroImg from "@/assets/hero.jpg";
@@ -57,7 +58,10 @@ function Index() {
           />
           <div className="absolute inset-0 bg-[image:var(--gradient-hero)]" />
         </div>
-        <div className="container mx-auto px-4 py-24 md:py-36">
+        <div className="container relative mx-auto px-4 py-24 md:py-36">
+          <div className="pointer-events-none absolute right-4 top-6 hidden md:block lg:right-8">
+            <GpsDeviceMock />
+          </div>
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
