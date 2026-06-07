@@ -71,7 +71,7 @@
   --ring: oklch(0.52 0.18 255);
 
   --gradient-primary: linear-gradient(135deg, oklch(0.52 0.18 255), oklch(0.62 0.18 240));
-  --gradient-hero: linear-gradient(135deg, oklch(0.25 0.1 255 / 0.85), oklch(0.4 0.15 250 / 0.7));
+  --gradient-hero: linear-gradient(135deg, oklch(0.2 0.08 255 / 0.55), oklch(0.3 0.12 250 / 0.35));
   --gradient-accent: linear-gradient(135deg, oklch(0.74 0.18 55), oklch(0.68 0.2 40));
 
   --shadow-card: 0 4px 16px -4px oklch(0.52 0.18 255 / 0.1);
