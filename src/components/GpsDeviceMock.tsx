@@ -1,10 +1,19 @@
 import { ArrowLeft, ArrowUp, Layers, Volume2, Plus, Minus, Menu } from "lucide-react";
 
 /**
- * Mock Garmin-style GPS device. Pure SVG/CSS animation showing the
- * motorcycle following a magenta route on a satellite-style map.
+ * Mock Garmin-style GPS device. The magenta route mirrors the road the
+ * motorcycle is travelling on in the hero video (straight-ahead asphalt
+ * with a slight perspective curve), and the blue arrow marker advances
+ * along that exact path. Speed is synced to the on-road feel (~70km/h).
  */
 export function GpsDeviceMock({ className = "" }: { className?: string }) {
+  // Single shared path used by the route line, its shadow, and the moving
+  // arrow — guarantees the marker follows the magenta route exactly.
+  // Coordinates are in the SVG viewBox (200x160) and trace a road
+  // running from the bottom-center toward a vanishing point near the top.
+  const ROUTE_D =
+    "M 100 158 C 100 130, 99 110, 101 90 S 104 60, 100 35 S 96 18, 100 4";
+
   return (
     <div
       className={`relative w-[200px] rounded-[16px] border border-black/40 bg-black p-1.5 shadow-2xl md:w-[240px] ${className}`}
@@ -30,73 +39,88 @@ export function GpsDeviceMock({ className = "" }: { className?: string }) {
 
         {/* Map area */}
         <div className="relative h-[95px] overflow-hidden md:h-[115px]">
-          {/* Satellite-ish base */}
+          {/* Asphalt / road base — matches the hero video */}
           <div
             className="absolute inset-0"
             style={{
               background:
-                "radial-gradient(ellipse at 30% 40%, #4a6b3e 0%, #3a5a32 30%, #2d4a28 60%, #1f3520 100%)",
+                "linear-gradient(180deg, #1f2933 0%, #2b3540 40%, #3a4654 100%)",
             }}
           />
-          {/* Coast / water hint */}
+          {/* Roadside terrain (left + right shoulders) */}
           <div
-            className="absolute right-0 top-0 h-full w-1/3"
+            className="absolute inset-0"
             style={{
-              background: "linear-gradient(90deg, transparent 0%, #1e3a5f 60%, #16304f 100%)",
-            }}
-          />
-          {/* Terrain shading */}
-          <div
-            className="absolute inset-0 opacity-40 mix-blend-overlay"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(45deg, rgba(0,0,0,0.3) 0 2px, transparent 2px 8px)",
+              background:
+                "linear-gradient(90deg, #2d4628 0%, transparent 22%, transparent 78%, #2d4628 100%)",
             }}
           />
 
-          {/* Route */}
+          {/* Route + moving arrow share the same path */}
           <svg viewBox="0 0 200 160" className="absolute inset-0 h-full w-full" preserveAspectRatio="none">
+            <defs>
+              <marker
+                id="arrowhead-tip"
+                viewBox="0 0 10 10"
+                refX="5"
+                refY="5"
+                markerWidth="4"
+                markerUnits="strokeWidth"
+                orient="auto"
+              />
+            </defs>
+
             {/* Route shadow */}
             <path
-              d="M 100 155 C 100 140, 80 130, 90 115 S 115 95, 110 80 S 95 65, 105 50 S 130 35, 120 20"
+              d={ROUTE_D}
               fill="none"
-              stroke="rgba(0,0,0,0.5)"
-              strokeWidth="6"
+              stroke="rgba(0,0,0,0.55)"
+              strokeWidth="7"
               strokeLinecap="round"
             />
-            {/* Route line */}
+            {/* Magenta route line — sits on top of the asphalt */}
             <path
-              d="M 100 155 C 100 140, 80 130, 90 115 S 115 95, 110 80 S 95 65, 105 50 S 130 35, 120 20"
+              d={ROUTE_D}
               fill="none"
               stroke="#e040fb"
-              strokeWidth="3.5"
+              strokeWidth="4"
               strokeLinecap="round"
-              strokeDasharray="320"
-              strokeDashoffset="0"
-              style={{ filter: "drop-shadow(0 0 3px rgba(224,64,251,0.8))" }}
+              style={{ filter: "drop-shadow(0 0 3px rgba(224,64,251,0.85))" }}
             />
-            {/* Moving pulse along route */}
-            <circle r="3" fill="#fff" stroke="#e040fb" strokeWidth="1.5">
-              <animateMotion
-                dur="6s"
-                repeatCount="indefinite"
-                path="M 100 155 C 100 140, 80 130, 90 115 S 115 95, 110 80 S 95 65, 105 50 S 130 35, 120 20"
-              />
-            </circle>
-          </svg>
+            {/* Dashed center hint to read as a routed road */}
+            <path
+              d={ROUTE_D}
+              fill="none"
+              stroke="rgba(255,255,255,0.55)"
+              strokeWidth="0.8"
+              strokeDasharray="3 4"
+            />
 
-          {/* Motorcycle position marker (current location) */}
-          <div
-            className="absolute left-1/2 bottom-1 -translate-x-1/2"
-            aria-hidden
-          >
-            <div className="relative flex h-5 w-5 items-center justify-center">
-              <div className="absolute inset-0 animate-ping rounded-full bg-white/40" />
-              <div className="relative flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-red-600 shadow-md">
-                <ArrowUp className="h-2 w-2 text-white" strokeWidth={3} />
-              </div>
-            </div>
-          </div>
+            {/* Blue arrow marker — its white tip is the leading point.
+                The whole group rides along ROUTE_D and rotates to match
+                the road's direction, so the tip is always on the route. */}
+            <g>
+              {/* Triangle pointing "up" (toward -Y). The tip sits at (0,0)
+                  so animateMotion places the tip exactly on the path. */}
+              <polygon
+                points="0,0 -4.5,9 4.5,9"
+                fill="#2196f3"
+                stroke="#0b3d75"
+                strokeWidth="0.8"
+                style={{ filter: "drop-shadow(0 0 2px rgba(33,150,243,0.9))" }}
+              />
+              {/* White tip dot at the very point of the arrow */}
+              <circle r="1.4" cx="0" cy="0" fill="#ffffff" />
+              <animateMotion
+                dur="7s"
+                repeatCount="indefinite"
+                rotate="auto"
+                keyPoints="1;0"
+                keyTimes="0;1"
+                path={ROUTE_D}
+              />
+            </g>
+          </svg>
 
           {/* Left control: zoom + speed limit */}
           <div className="absolute left-1 top-1 flex flex-col gap-0.5">
@@ -126,11 +150,11 @@ export function GpsDeviceMock({ className = "" }: { className?: string }) {
           </div>
         </div>
 
-        {/* Bottom dashboard */}
+        {/* Bottom dashboard — speed matches the road feel of the video */}
         <div className="grid grid-cols-[1fr_1.2fr_1fr_auto] items-center gap-0.5 bg-[#1a1d24] px-1 py-1 text-white">
           <div className="flex flex-col items-center">
             <span className="text-[9px] font-bold leading-none">
-              78<span className="ml-0.5 align-top text-[5px]">km/h</span>
+              70<span className="ml-0.5 align-top text-[5px]">km/h</span>
             </span>
             <span className="text-[5px] text-white/60">Velocidade</span>
           </div>
@@ -138,9 +162,7 @@ export function GpsDeviceMock({ className = "" }: { className?: string }) {
             BR-116
           </div>
           <div className="flex flex-col items-center">
-            <span className="text-[9px] font-bold leading-none">
-              15:42
-            </span>
+            <span className="text-[9px] font-bold leading-none">15:42</span>
             <span className="text-[5px] text-white/60">Chegada</span>
           </div>
           <Menu className="h-2.5 w-2.5 text-white/80" />
