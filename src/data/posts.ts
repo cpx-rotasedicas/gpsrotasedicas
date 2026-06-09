@@ -24,6 +24,7 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: "ghost-touch-garmin",
+    image: ghostTouchImg,
     title: "Ghost Touch no Garmin: por que encaminhar para a Garmin",
     description:
       "O famoso 'toque fantasma' é falha de hardware da tela LCD. Veja por que a troca deve ser feita pela Garmin oficial.",
@@ -59,6 +60,7 @@ export const posts: Post[] = [
   },
   {
     slug: "gps-climas-frios",
+    image: climaFrioImg,
     title: "Dicas para usar GPS em climas frios",
     description:
       "Patagônia, Andes, Serra Catarinense: prepare seu GPS para baixas temperaturas e evite surpresas no meio da viagem.",
@@ -98,6 +100,7 @@ export const posts: Post[] = [
   },
   {
     slug: "manutencao-preventiva-gps",
+    image: manutencaoImg,
     title: "Manutenção preventiva do seu GPS Garmin",
     description:
       "Pequenos cuidados de rotina que aumentam em anos a vida útil do seu aparelho — limpeza, armazenamento e calibração.",
@@ -130,6 +133,7 @@ export const posts: Post[] = [
   },
   {
     slug: "mapas-customizados-instalar",
+    image: mapasInstalarImg,
     title: "Como instalar mapas customizados no Garmin",
     description:
       "Passo a passo seguro para instalar mapas .img de terceiros mantendo o original como backup.",
@@ -169,6 +173,7 @@ export const posts: Post[] = [
   },
   {
     slug: "configuracoes-viagem-longa",
+    image: viagemLongaImg,
     title: "Configurações recomendadas para viagens longas",
     description:
       "Ajustes de rota, alertas, brilho e voz que fazem diferença em viagens de moto, carro ou motorhome.",
@@ -203,6 +208,7 @@ export const posts: Post[] = [
   },
   {
     slug: "mapas-originais-vs-customizados",
+    image: mapasComparativoImg,
     title: "Mapas originais vs customizados: qual escolher?",
     description:
       "Vantagens, limitações e quando faz sentido pagar por cada tipo. Um guia honesto para decidir.",
@@ -235,6 +241,7 @@ export const posts: Post[] = [
   },
   {
     slug: "gps-moto-viagens-longas",
+    image: motoViagemImg,
     title: "Cuidados ao usar GPS em viagens longas de moto",
     description:
       "Fixação, vibração, chuva, calor: o que diferencia o uso em moto e como proteger o aparelho.",
