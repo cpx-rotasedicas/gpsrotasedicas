@@ -1,11 +1,19 @@
 import { Snowflake, Wrench, MapPlus, Settings2, Smartphone, Bike, Layers } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import ghostTouchImg from "@/assets/blog/ghost-touch.jpg";
+import climaFrioImg from "@/assets/blog/clima-frio.jpg";
+import manutencaoImg from "@/assets/blog/manutencao.jpg";
+import mapasInstalarImg from "@/assets/blog/mapas-instalar.jpg";
+import viagemLongaImg from "@/assets/blog/viagem-longa.jpg";
+import mapasComparativoImg from "@/assets/blog/mapas-comparativo.jpg";
+import motoViagemImg from "@/assets/blog/moto-viagem.jpg";
 
 export type Post = {
   slug: string;
   title: string;
   description: string;
   icon: LucideIcon;
+  image: string;
   category: string;
   date: string;
   readingTime: string;
