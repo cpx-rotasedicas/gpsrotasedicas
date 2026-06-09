@@ -163,6 +163,12 @@ function Index() {
               </div>
             </div>
           </div>
+          <img
+            src={tracksourceImg.url}
+            alt="Cartografia 2027: cobertura global com precisão local — América do Sul, Norte & Europa e Projeto Tracksource"
+            loading="lazy"
+            className="relative mt-8 w-full rounded-xl border border-border shadow"
+          />
         </div>
       </section>
 
