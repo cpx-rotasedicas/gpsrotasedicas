@@ -40,6 +40,7 @@ export function PostCard({ post }: { post: Post }) {
           Ler artigo <ArrowRight className="h-3.5 w-3.5" />
         </span>
       </div>
+      </div>
     </Link>
   );
 }
