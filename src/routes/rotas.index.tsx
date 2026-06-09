@@ -435,7 +435,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     try {
       const slug = uniqueSlug(form.title);
       const fileExt = file.name.toLowerCase().endsWith(".kml") ? "kml" : "gpx";
-      const path = `${slug}.${fileExt}`;
+      const path = `${user.id}/${slug}.${fileExt}`;
       const contentType =
         fileExt === "kml" ? "application/vnd.google-earth.kml+xml" : "application/gpx+xml";
       const { error: upErr } = await supabase.storage
@@ -446,7 +446,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
       let image_path: string | null = autoImagePath;
       if (photo) {
         const ext = (photo.name.split(".").pop() || "jpg").toLowerCase();
-        const imgPath = `photos/${slug}.${ext}`;
+        const imgPath = `${user.id}/photos/${slug}.${ext}`;
         const { error: imgErr } = await supabase.storage
           .from("gpx-files")
           .upload(imgPath, photo, { contentType: photo.type, upsert: true });

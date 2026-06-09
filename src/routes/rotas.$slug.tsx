@@ -472,7 +472,7 @@ function EditDialog({ route, onSaved }: { route: RouteRow; onSaved: () => void }
           return;
         }
         const ext = (photo.name.split(".").pop() || "jpg").toLowerCase();
-        const imgPath = `photos/${route.slug}-edit-${Date.now()}.${ext}`;
+        const imgPath = `${route.user_id}/photos/${route.slug}-edit-${Date.now()}.${ext}`;
         const { error: imgErr } = await supabase.storage
           .from("gpx-files")
           .upload(imgPath, photo, { contentType: photo.type, upsert: true });
