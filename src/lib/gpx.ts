@@ -77,7 +77,6 @@ export function parseRouteFile(xml: string, ext: string): GpxStats | null {
 
 function buildStats(points: GpxPoint[]): GpxStats {
   let distance_km = 0;
-  let elevation_m = 0;
   let minLat = points[0].lat,
     maxLat = points[0].lat,
     minLon = points[0].lon,
@@ -88,22 +87,52 @@ function buildStats(points: GpxPoint[]): GpxStats {
     maxLat = Math.max(maxLat, p.lat);
     minLon = Math.min(minLon, p.lon);
     maxLon = Math.max(maxLon, p.lon);
-    if (i > 0) {
-      distance_km += haversineKm(points[i - 1], p);
-      const prevEle = points[i - 1].ele;
-      const curEle = p.ele;
-      if (prevEle != null && curEle != null) {
-        const diff = curEle - prevEle;
-        if (diff > 0) elevation_m += diff;
-      }
-    }
+    if (i > 0) distance_km += haversineKm(points[i - 1], p);
   }
   return {
     points,
     distance_km: Math.round(distance_km * 10) / 10,
-    elevation_m: Math.round(elevation_m),
+    elevation_m: computeElevationGain(points),
     bbox: { minLat, maxLat, minLon, maxLon },
   };
+}
+
+/**
+ * Ganho de elevação acumulado com suavização (média móvel) e limiar mínimo,
+ * para descartar ruído do GPS/barômetro. Abordagem similar a Garmin/Strava:
+ * 1) suaviza a série de elevações com janela móvel (5 pontos);
+ * 2) só acumula subidas após variação >= 3 m desde o último ponto significativo.
+ */
+function computeElevationGain(points: GpxPoint[]): number {
+  const eles: number[] = [];
+  for (const p of points) {
+    if (p.ele != null && Number.isFinite(p.ele)) eles.push(p.ele as number);
+  }
+  if (eles.length < 2) return 0;
+
+  const window = 5;
+  const smoothed: number[] = [];
+  for (let i = 0; i < eles.length; i++) {
+    const a = Math.max(0, i - Math.floor(window / 2));
+    const b = Math.min(eles.length, i + Math.ceil(window / 2));
+    let sum = 0;
+    for (let j = a; j < b; j++) sum += eles[j];
+    smoothed.push(sum / (b - a));
+  }
+
+  const THRESHOLD = 3; // metros
+  let gain = 0;
+  let lastSignificant = smoothed[0];
+  for (let i = 1; i < smoothed.length; i++) {
+    const diff = smoothed[i] - lastSignificant;
+    if (diff >= THRESHOLD) {
+      gain += diff;
+      lastSignificant = smoothed[i];
+    } else if (diff <= -THRESHOLD) {
+      lastSignificant = smoothed[i];
+    }
+  }
+  return Math.round(gain);
 }
 
 function haversineKm(a: GpxPoint, b: GpxPoint): number {
