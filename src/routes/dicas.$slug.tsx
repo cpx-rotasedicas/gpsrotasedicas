@@ -74,6 +74,13 @@ function PostPage() {
       </section>
 
       <article className="container mx-auto max-w-3xl px-4 py-12">
+        <img
+          src={post.image}
+          alt={post.title}
+          width={1280}
+          height={720}
+          className="mb-8 aspect-[16/9] w-full rounded-xl object-cover shadow-[var(--shadow-card)]"
+        />
         <div
           className="article-body"
           dangerouslySetInnerHTML={{ __html: post.body }}
