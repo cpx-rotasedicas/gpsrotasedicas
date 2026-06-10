@@ -50,6 +50,22 @@ export const Route = createFileRoute("/comunidade")({
 function ComunidadePage() {
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selected, setSelected] = useState<Member | null>(null);
+  const [memberRoutes, setMemberRoutes] = useState<MemberRoute[]>([]);
+  const [routesLoading, setRoutesLoading] = useState(false);
+
+  async function openMember(m: Member) {
+    setSelected(m);
+    setRoutesLoading(true);
+    setMemberRoutes([]);
+    const { data } = await supabase
+      .from("routes")
+      .select("id, slug, title, region, difficulty, distance_km, created_at")
+      .eq("user_id", m.id)
+      .order("created_at", { ascending: false });
+    setMemberRoutes((data ?? []) as MemberRoute[]);
+    setRoutesLoading(false);
+  }
 
   useEffect(() => {
     void (async () => {
