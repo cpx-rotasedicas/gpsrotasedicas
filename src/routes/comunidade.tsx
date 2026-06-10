@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Users, Route as RouteIcon, MessageSquare } from "lucide-react";
+import { Users, Route as RouteIcon, MessageSquare, MessageCircle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
 type Member = {
@@ -82,6 +83,36 @@ function ComunidadePage() {
           Motociclistas e viajantes que compartilham rotas GPX, dicas e experiências de estrada.
         </p>
       </header>
+
+      {/* WhatsApp group invite */}
+      <section className="mb-10 overflow-hidden rounded-2xl border border-green-600/30 bg-gradient-to-br from-green-600/10 via-green-500/5 to-transparent p-6 md:p-8">
+        <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-600 text-white shadow-md">
+              <MessageCircle className="h-6 w-6" />
+            </div>
+            <div>
+              <h2 className="text-xl font-bold md:text-2xl">Entre no nosso grupo do WhatsApp</h2>
+              <p className="mt-1 text-sm text-muted-foreground md:text-base">
+                Troque rotas, tire dúvidas sobre mapas e GPS e converse com outros motociclistas em tempo real.
+              </p>
+            </div>
+          </div>
+          <Button
+            asChild
+            size="lg"
+            className="bg-green-600 text-white hover:bg-green-700"
+          >
+            <a
+              href="https://chat.whatsapp.com/Hbm4QKKeHgtFbwAqKogvAs"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="mr-2 h-5 w-5" /> Entrar no grupo
+            </a>
+          </Button>
+        </div>
+      </section>
 
       {loading ? (
         <p className="text-muted-foreground">Carregando comunidade...</p>
