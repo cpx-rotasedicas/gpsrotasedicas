@@ -1,10 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Users, Route as RouteIcon, MessageSquare, MessageCircle } from "lucide-react";
+import { Users, Route as RouteIcon, MessageSquare, MessageCircle, MapPin } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
+
+type MemberRoute = {
+  id: string;
+  slug: string;
+  title: string;
+  region: string | null;
+  difficulty: string | null;
+  distance_km: number | null;
+  created_at: string;
+};
 
 type Member = {
   id: string;
