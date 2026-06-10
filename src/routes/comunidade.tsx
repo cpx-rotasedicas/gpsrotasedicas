@@ -163,7 +163,19 @@ function ComunidadePage() {
             const name = m.display_name || "Membro";
             const initials = name.split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase();
             return (
-              <Card key={m.id} className="transition-shadow hover:shadow-md">
+              <Card
+                key={m.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => openMember(m)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    openMember(m);
+                  }
+                }}
+                className="cursor-pointer transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 <CardHeader className="flex flex-row items-center gap-3">
                   <Avatar className="h-12 w-12">
                     <AvatarImage src={m.avatar_url ?? undefined} alt={name} />
@@ -187,6 +199,59 @@ function ComunidadePage() {
           })}
         </div>
       )}
+
+      <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
+        <DialogContent className="max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-3">
+              {selected && (
+                <Avatar className="h-10 w-10">
+                  <AvatarImage src={selected.avatar_url ?? undefined} alt={selected.display_name ?? "Membro"} />
+                  <AvatarFallback>
+                    {(selected.display_name || "M").split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+              )}
+              <span>Rotas de {selected?.display_name || "Membro"}</span>
+            </DialogTitle>
+            <DialogDescription>
+              {selected?.routes_count ?? 0} rota(s) compartilhada(s) com a comunidade.
+            </DialogDescription>
+          </DialogHeader>
+
+          {routesLoading ? (
+            <p className="text-sm text-muted-foreground">Carregando rotas...</p>
+          ) : memberRoutes.length === 0 ? (
+            <p className="text-sm text-muted-foreground">
+              Este membro ainda não compartilhou rotas.
+            </p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {memberRoutes.map((r) => (
+                <li key={r.id}>
+                  <Link
+                    to="/rotas/$slug"
+                    params={{ slug: r.slug }}
+                    onClick={() => setSelected(null)}
+                    className="block py-3 transition-colors hover:bg-secondary/40"
+                  >
+                    <p className="font-semibold">{r.title}</p>
+                    <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                      {r.region && (
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="h-3 w-3" /> {r.region}
+                        </span>
+                      )}
+                      {r.difficulty && <span>{r.difficulty}</span>}
+                      {r.distance_km != null && <span>{Number(r.distance_km).toFixed(1)} km</span>}
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
