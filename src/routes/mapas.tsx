@@ -5,6 +5,7 @@ import { MapCard } from "@/components/MapCard";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { maps, regionFilters } from "@/data/maps";
+import aventuraImg from "@/assets/aventura.png.asset.json";
 
 export const Route = createFileRoute("/mapas")({
   head: () => ({
@@ -74,6 +75,15 @@ function MapasPage() {
             {filtered.map((m) => <MapCard key={m.id} map={m} />)}
           </div>
         )}
+      </section>
+
+      <section className="container mx-auto px-4 pb-16">
+        <img
+          src={aventuraImg.url}
+          alt="Sua próxima aventura começa aqui — prepare seu aparelho, revise o equipamento e boa viagem"
+          loading="lazy"
+          className="w-full rounded-2xl border border-border shadow"
+        />
       </section>
     </>
   );
