@@ -155,18 +155,10 @@ function RouteDetail() {
     }
   }
 
-  async function share() {
+  function shareWhatsApp() {
     const url = typeof window !== "undefined" ? window.location.href : "";
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({ title: route?.title, url });
-        return;
-      } catch {
-        /* ignore */
-      }
-    }
-    await navigator.clipboard.writeText(url);
-    toast.success("Link copiado!");
+    const text = `Confira esta rota no GPS Rotas: ${route?.title}\n${url}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   }
 
   if (loading) {
@@ -267,15 +259,6 @@ function RouteDetail() {
                 </p>
               </div>
             )}
-            {route.elevation_m != null && (
-              <div>
-                <p className="text-xs uppercase text-muted-foreground">Elevação</p>
-                <p className="text-lg font-bold">
-                  <Mountain className="mr-1 inline h-4 w-4" />
-                  {route.elevation_m} m
-                </p>
-              </div>
-            )}
             <div>
               <p className="text-xs uppercase text-muted-foreground">Comentários</p>
               <p className="text-lg font-bold">
@@ -337,8 +320,13 @@ function RouteDetail() {
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button onClick={share} size="lg" variant="outline" className="w-full">
-            <Share2 className="mr-2 h-4 w-4" /> Compartilhar
+          <Button
+            onClick={shareWhatsApp}
+            size="lg"
+            variant="outline"
+            className="w-full border-green-600/40 text-green-700 hover:bg-green-600/10 hover:text-green-700"
+          >
+            <Share2 className="mr-2 h-4 w-4" /> Compartilhar no WhatsApp
           </Button>
           <Card>
             <CardHeader>

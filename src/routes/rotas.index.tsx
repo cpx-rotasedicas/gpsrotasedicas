@@ -250,11 +250,6 @@ function RotasPage() {
                         <RouteIcon className="h-3.5 w-3.5" /> {r.distance_km} km
                       </span>
                     )}
-                    {r.elevation_m != null && (
-                      <span className="inline-flex items-center gap-1">
-                        <Mountain className="h-3.5 w-3.5" /> {r.elevation_m} m
-                      </span>
-                    )}
                     <button
                       type="button"
                       onClick={() => void navigate({ to: "/rotas/$slug", params: { slug: r.slug }, hash: "comentarios" })}
