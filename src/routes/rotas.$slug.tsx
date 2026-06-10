@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   Download,
   MapPin,
-  Mountain,
   Route as RouteIcon,
   Share2,
   MessageSquare,

@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import {
   MapPin,
   Upload,
-  Mountain,
   Route as RouteIcon,
   Search,
   Download,
