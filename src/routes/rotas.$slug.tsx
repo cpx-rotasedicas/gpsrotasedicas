@@ -156,7 +156,8 @@ function RouteDetail() {
 
   function shareWhatsApp() {
     const url = typeof window !== "undefined" ? window.location.href : "";
-    const text = `Confira esta rota no GPS Rotas: ${route?.title}\n${url}`;
+    const title = route?.title ?? "Esta rota";
+    const text = `*${title}*\n\nConfira esta rota no GPS Rotas:\n${url}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   }
 
