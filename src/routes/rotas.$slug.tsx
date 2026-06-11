@@ -206,41 +206,54 @@ function RouteDetail() {
             {route.difficulty && <Badge variant="secondary">{route.difficulty}</Badge>}
           </div>
           <div className="mt-2 flex items-start justify-between gap-3">
-            <h1 className="text-3xl font-bold md:text-4xl">{route.title}</h1>
-            {isOwner && (
-              <div className="flex shrink-0 gap-2">
-                <Button size="sm" variant="outline" onClick={() => setEditOpen(true)}>
-                  <Pencil className="mr-1 h-4 w-4" /> Editar
-                </Button>
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button size="sm" variant="destructive">
-                      <Trash2 className="mr-1 h-4 w-4" /> Excluir
-                    </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>Excluir rota?</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        Esta ação é permanente. O arquivo, a imagem e os comentários serão removidos.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                      <AlertDialogAction
-                        onClick={() => void deleteRoute()}
-                        disabled={deleting}
-                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                      >
-                        {deleting ? "Excluindo..." : "Excluir definitivamente"}
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </div>
-            )}
+            <div className="flex-1" />
+            <h1 className="flex-1 text-center text-3xl font-bold md:text-4xl">{route.title}</h1>
+            <div className="flex flex-1 justify-end gap-2">
+              <Button
+                size="icon"
+                variant="outline"
+                onClick={shareWhatsApp}
+                title="Compartilhar no WhatsApp"
+                aria-label="Compartilhar no WhatsApp"
+                className="border-green-600/40 text-green-700 hover:bg-green-600/10 hover:text-green-700"
+              >
+                <Share2 className="h-4 w-4" />
+              </Button>
+              {isOwner && (
+                <>
+                  <Button size="sm" variant="outline" onClick={() => setEditOpen(true)}>
+                    <Pencil className="mr-1 h-4 w-4" /> Editar
+                  </Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button size="sm" variant="destructive">
+                        <Trash2 className="mr-1 h-4 w-4" /> Excluir
+                      </Button>
+                    </AlertDialogTrigger>
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>Excluir rota?</AlertDialogTitle>
+                        <AlertDialogDescription>
+                          Esta ação é permanente. O arquivo, a imagem e os comentários serão removidos.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                        <AlertDialogAction
+                          onClick={() => void deleteRoute()}
+                          disabled={deleting}
+                          className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                        >
+                          {deleting ? "Excluindo..." : "Excluir definitivamente"}
+                        </AlertDialogAction>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                </>
+              )}
+            </div>
           </div>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-center text-sm text-muted-foreground">
             Enviada por <strong>{route.author_name}</strong> em{" "}
             {new Date(route.created_at).toLocaleDateString("pt-BR")}
           </p>
@@ -259,6 +272,18 @@ function RouteDetail() {
                 </p>
               </div>
             )}
+            {route.elevation_m != null && (
+              <div>
+                <p className="text-xs uppercase text-muted-foreground">Elevação</p>
+                <p className="text-lg font-bold">↑ {route.elevation_m} m</p>
+              </div>
+            )}
+            <div>
+              <p className="text-xs uppercase text-muted-foreground">Publicada em</p>
+              <p className="text-lg font-bold">
+                {new Date(route.created_at).toLocaleDateString("pt-BR")}
+              </p>
+            </div>
             <div>
               <p className="text-xs uppercase text-muted-foreground">Comentários</p>
               <p className="text-lg font-bold">
@@ -267,6 +292,7 @@ function RouteDetail() {
               </p>
             </div>
           </div>
+
 
           {/* Comments */}
           <section id="comentarios" className="mt-10 scroll-mt-20">
