@@ -158,7 +158,7 @@ function ComunidadePage() {
           </p>
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {members.map((m) => {
             const name = m.display_name || "Membro";
             const initials = name.split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase();
@@ -176,14 +176,24 @@ function ComunidadePage() {
                 }}
                 className="cursor-pointer transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <CardHeader className="flex flex-row items-center gap-3">
-                  <Avatar className="h-12 w-12">
+                <CardHeader className="flex flex-row items-center gap-3 pb-2 sm:pb-6">
+                  <Avatar className="hidden h-12 w-12 sm:flex">
                     <AvatarImage src={m.avatar_url ?? undefined} alt={name} />
                     <AvatarFallback>{initials}</AvatarFallback>
                   </Avatar>
-                  <CardTitle className="text-base">{name}</CardTitle>
+                  <div className="min-w-0 flex-1">
+                    <CardTitle className="text-sm sm:text-base truncate">{name}</CardTitle>
+                    <div className="mt-0.5 flex gap-3 text-xs text-muted-foreground sm:hidden">
+                      <span className="inline-flex items-center gap-1">
+                        <RouteIcon className="h-3 w-3" /> {m.routes_count}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <MessageSquare className="h-3 w-3" /> {m.comments_count}
+                      </span>
+                    </div>
+                  </div>
                 </CardHeader>
-                <CardContent className="space-y-2 text-sm">
+                <CardContent className="hidden space-y-2 text-sm sm:block">
                   {m.bio && <p className="line-clamp-2 text-muted-foreground">{m.bio}</p>}
                   <div className="flex gap-4 text-muted-foreground">
                     <span className="inline-flex items-center gap-1">
