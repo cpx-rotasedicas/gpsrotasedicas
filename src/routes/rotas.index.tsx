@@ -203,29 +203,31 @@ function RotasPage() {
             </Button>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((r) => (
               <Card key={r.id} className="flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
-                {r.image_url ? (
-                  <button
-                    type="button"
-                    onClick={() => setLightbox({ url: r.image_url!, title: r.title })}
-                    className="block focus:outline-none"
-                  >
-                    <img
-                      src={r.image_url}
-                      alt={`Foto da rota ${r.title}`}
-                      loading="lazy"
-                      className="h-44 w-full cursor-zoom-in object-cover transition-opacity hover:opacity-90"
-                    />
-                  </button>
-                ) : (
-                  <div className="flex h-44 w-full items-center justify-center bg-secondary/50 text-muted-foreground">
-                    <RouteIcon className="h-10 w-10 opacity-40" />
-                  </div>
-                )}
-                <CardHeader>
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <div className="hidden sm:block">
+                  {r.image_url ? (
+                    <button
+                      type="button"
+                      onClick={() => setLightbox({ url: r.image_url!, title: r.title })}
+                      className="block focus:outline-none"
+                    >
+                      <img
+                        src={r.image_url}
+                        alt={`Foto da rota ${r.title}`}
+                        loading="lazy"
+                        className="h-44 w-full cursor-zoom-in object-cover transition-opacity hover:opacity-90"
+                      />
+                    </button>
+                  ) : (
+                    <div className="flex h-44 w-full items-center justify-center bg-secondary/50 text-muted-foreground">
+                      <RouteIcon className="h-10 w-10 opacity-40" />
+                    </div>
+                  )}
+                </div>
+                <CardHeader className="pb-2 sm:pb-6">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     {r.region && (
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="h-3 w-3" /> {r.region}
@@ -233,16 +235,29 @@ function RotasPage() {
                     )}
                     {r.difficulty && <Badge variant="secondary">{r.difficulty}</Badge>}
                   </div>
-                  <CardTitle className="mt-2 text-lg">
+                  <CardTitle className="mt-2 text-base sm:text-lg">
                     <Link to="/rotas/$slug" params={{ slug: r.slug }} className="hover:text-primary">
                       {r.title}
                     </Link>
                   </CardTitle>
                   {r.description && (
-                    <CardDescription className="line-clamp-2">{r.description}</CardDescription>
+                    <CardDescription className="hidden line-clamp-2 sm:block">{r.description}</CardDescription>
                   )}
+                  <div className="mt-1 flex flex-wrap gap-3 text-xs text-muted-foreground sm:hidden">
+                    {r.distance_km != null && (
+                      <span className="inline-flex items-center gap-1">
+                        <RouteIcon className="h-3 w-3" /> {r.distance_km} km
+                      </span>
+                    )}
+                    {r.elevation_m != null && (
+                      <span className="inline-flex items-center gap-1">↑ {r.elevation_m} m</span>
+                    )}
+                    <span className="inline-flex items-center gap-1">
+                      <MessageSquare className="h-3 w-3" /> {r.comment_count}
+                    </span>
+                  </div>
                 </CardHeader>
-                <CardContent className="mt-auto space-y-3 text-sm">
+                <CardContent className="mt-auto hidden space-y-3 text-sm sm:block">
                   <div className="flex flex-wrap gap-4 text-muted-foreground">
                     {r.distance_km != null && (
                       <span className="inline-flex items-center gap-1">
@@ -287,6 +302,24 @@ function RotasPage() {
                     </DropdownMenu>
                   </div>
                 </CardContent>
+                <div className="mt-auto flex items-center justify-between border-t border-border px-4 py-2 sm:hidden">
+                  <span className="text-[11px] text-muted-foreground">{new Date(r.created_at).toLocaleDateString("pt-BR")}</span>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button size="sm" variant="ghost" className="h-7 px-2 text-xs" title="Baixar rota">
+                        <Download className="mr-1 h-3 w-3" /> Baixar
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem onClick={() => void download(r.gpx_path, r.slug, "gpx")}>
+                        Exportar como .gpx
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => void download(r.gpx_path, r.slug, "kml")}>
+                        Exportar como .kml
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
               </Card>
             ))}
           </div>
