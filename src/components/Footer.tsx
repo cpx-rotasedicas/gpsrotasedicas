@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, Facebook, Instagram, Youtube } from "lucide-react";
+import { Mail, Facebook, Instagram, Youtube, Home, Map, BookOpen, HelpCircle, MessageSquare } from "lucide-react";
 import logo from "@/assets/logo.png.asset.json";
 
 export function Footer() {
