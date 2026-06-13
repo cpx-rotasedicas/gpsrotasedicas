@@ -177,7 +177,7 @@ function ComunidadePage() {
                 className="cursor-pointer transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <CardHeader className="flex flex-row items-center gap-3 pb-2 sm:pb-6">
-                  <Avatar className="hidden h-12 w-12 sm:flex">
+                  <Avatar className="h-12 w-12 shrink-0">
                     <AvatarImage src={m.avatar_url ?? undefined} alt={name} />
                     <AvatarFallback>{initials}</AvatarFallback>
                   </Avatar>
