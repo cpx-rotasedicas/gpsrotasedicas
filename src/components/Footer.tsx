@@ -21,14 +21,14 @@ export function Footer() {
             </p>
           </div>
 
-          <div>
+          <div className="text-center md:text-left">
             <h4 className="mb-3 text-sm font-semibold text-foreground">Navegação</h4>
-            <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link to="/" className="hover:text-primary">Home</Link></li>
-              <li><Link to="/mapas" className="hover:text-primary">Mapas</Link></li>
-              <li><Link to="/dicas" className="hover:text-primary">Dicas</Link></li>
-              <li><Link to="/suporte" className="hover:text-primary">Suporte</Link></li>
-              <li><Link to="/contato" className="hover:text-primary">Contato</Link></li>
+            <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-muted-foreground md:flex-col md:gap-x-0">
+              <li><Link to="/" className="inline-flex items-center gap-2 hover:text-primary"><Home className="h-4 w-4" /> Home</Link></li>
+              <li><Link to="/mapas" className="inline-flex items-center gap-2 hover:text-primary"><Map className="h-4 w-4" /> Mapas</Link></li>
+              <li><Link to="/dicas" className="inline-flex items-center gap-2 hover:text-primary"><BookOpen className="h-4 w-4" /> Dicas</Link></li>
+              <li><Link to="/suporte" className="inline-flex items-center gap-2 hover:text-primary"><HelpCircle className="h-4 w-4" /> Suporte</Link></li>
+              <li><Link to="/contato" className="inline-flex items-center gap-2 hover:text-primary"><MessageSquare className="h-4 w-4" /> Contato</Link></li>
             </ul>
           </div>
 
