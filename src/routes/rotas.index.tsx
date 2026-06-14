@@ -156,7 +156,7 @@ function RotasPage() {
           }
         >
           <img
-            src={garminMapPreview}
+            src={garminMapPreview.url}
             alt="Pré-visualização de uma rota GPX no GPS Garmin Zumo"
             width={1600}
             height={1024}
