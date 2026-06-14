@@ -161,7 +161,7 @@ function RotasPage() {
             width={1600}
             height={1024}
             loading="lazy"
-            className="mx-auto h-full w-full rounded-2xl object-cover object-left-top"
+            className="mx-auto h-full w-full rounded-2xl object-contain"
             draggable={false}
           />
         </ContainerScroll>
