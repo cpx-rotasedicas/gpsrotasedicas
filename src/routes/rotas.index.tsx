@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
-import garminMapPreview from "@/assets/garmin-zumo-map.png.asset.json";
+import garminMapPreview from "@/assets/garmin-map-preview.jpg";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -156,12 +156,12 @@ function RotasPage() {
           }
         >
           <img
-            src={garminMapPreview.url}
+            src={garminMapPreview}
             alt="Pré-visualização de uma rota GPX no GPS Garmin Zumo"
             width={1600}
             height={1024}
             loading="lazy"
-            className="mx-auto h-full w-full rounded-2xl object-contain"
+            className="mx-auto h-full w-full rounded-2xl object-cover object-left-top"
             draggable={false}
           />
         </ContainerScroll>
