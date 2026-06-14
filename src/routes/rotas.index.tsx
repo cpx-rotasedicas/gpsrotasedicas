@@ -12,6 +12,8 @@ import {
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ContainerScroll } from "@/components/ui/container-scroll-animation";
+import garminMapPreview from "@/assets/garmin-map-preview.jpg";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -139,6 +141,32 @@ function RotasPage() {
 
   return (
     <>
+      {/* SCROLL ANIMATION HERO */}
+      <section className="overflow-hidden">
+        <ContainerScroll
+          titleComponent={
+            <>
+              <h2 className="text-3xl font-semibold text-foreground md:text-5xl">
+                Rotas GPX para o seu <br />
+                <span className="mt-1 inline-block bg-gradient-to-r from-primary to-accent bg-clip-text text-4xl font-bold leading-none text-transparent md:text-[6rem]">
+                  Garmin
+                </span>
+              </h2>
+            </>
+          }
+        >
+          <img
+            src={garminMapPreview}
+            alt="Pré-visualização de uma rota GPX no GPS Garmin Zumo"
+            width={1600}
+            height={1024}
+            loading="lazy"
+            className="mx-auto h-full w-full rounded-2xl object-cover object-left-top"
+            draggable={false}
+          />
+        </ContainerScroll>
+      </section>
+
       {/* HERO */}
       <section className="border-b border-border bg-secondary/40">
         <div className="container mx-auto px-4 py-12 md:py-16">
