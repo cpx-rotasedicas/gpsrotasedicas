@@ -65,7 +65,7 @@ function Index() {
               <img
                 src={imgGps.url}
                 alt="GPS Garmin exibindo rota"
-                className="w-[280px] lg:w-[360px] origin-top-right drop-shadow-2xl"
+                className="w-[200px] lg:w-[280px] origin-top-right drop-shadow-2xl"
               />
             </Link>
           </div>
