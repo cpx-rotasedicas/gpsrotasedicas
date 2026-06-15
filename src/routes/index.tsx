@@ -62,7 +62,7 @@ function Index() {
         <div className="container relative mx-auto px-4 py-24 md:py-36">
           <div className="pointer-events-none absolute right-2 top-2 hidden md:block lg:right-6">
             <img
-              src={garminHeroBg.url}
+              src={garminHeroBg}
               alt="GPS Garmin exibindo rota"
               className="w-[280px] lg:w-[360px] origin-top-right drop-shadow-2xl"
             />
