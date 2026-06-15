@@ -175,7 +175,25 @@ function RouteDetail() {
   async function shareWhatsApp() {
     const url = typeof window !== "undefined" ? window.location.href : "";
     const title = route?.title ?? "Esta rota";
-    const text = `*${title}*\n\nConfira esta rota no GPS Rotas:\n${url}`;
+    const region = route?.region ? `📍 *Região:* ${route.region}` : "";
+    const distance =
+      route?.distance_km != null ? `📏 *Distância:* ${route.distance_km} km` : "";
+    const elevation =
+      route?.elevation_m != null ? `⛰️ *Elevação:* ${route.elevation_m} m` : "";
+    const difficulty = route?.difficulty
+      ? `⚡ *Dificuldade:* ${route.difficulty}`
+      : "";
+    const desc = route?.description
+      ? `\n📝 ${route.description.slice(0, 200)}${
+          route.description.length > 200 ? "..." : ""
+        }`
+      : "";
+
+    const details = [region, distance, elevation, difficulty]
+      .filter(Boolean)
+      .join("\n");
+
+    const text = `🏍️ *Rota GPS – ${title}*\n\n${details}${desc}\n\n📷 Confira a foto da rota!\n🔗 Mais detalhes:\n${url}`;
 
     // Try Web Share API with the photo (works on mobile / supported browsers).
     if (imageUrl && typeof navigator !== "undefined" && "share" in navigator) {
@@ -190,7 +208,7 @@ function RouteDetail() {
           canShare?: (data: { files?: File[] }) => boolean;
         };
         if (!navAny.canShare || navAny.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title, text: `${text}` });
+          await navigator.share({ files: [file], title: `Rota GPS – ${title}`, text });
           return;
         }
       } catch (err) {
