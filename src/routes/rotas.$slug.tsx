@@ -154,10 +154,34 @@ function RouteDetail() {
     }
   }
 
-  function shareWhatsApp() {
+  async function shareWhatsApp() {
     const url = typeof window !== "undefined" ? window.location.href : "";
     const title = route?.title ?? "Esta rota";
     const text = `*${title}*\n\nConfira esta rota no GPS Rotas:\n${url}`;
+
+    // Try Web Share API with the photo (works on mobile / supported browsers).
+    if (imageUrl && typeof navigator !== "undefined" && "share" in navigator) {
+      try {
+        const res = await fetch(imageUrl);
+        const blob = await res.blob();
+        const ext = (blob.type.split("/")[1] || "jpg").split("+")[0];
+        const file = new File([blob], `${route?.slug ?? "rota"}.${ext}`, {
+          type: blob.type || "image/jpeg",
+        });
+        const navAny = navigator as Navigator & {
+          canShare?: (data: { files?: File[] }) => boolean;
+        };
+        if (!navAny.canShare || navAny.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title, text: `${text}` });
+          return;
+        }
+      } catch (err) {
+        // user cancel or unsupported — fall through to wa.me
+        if ((err as Error)?.name === "AbortError") return;
+        console.warn("Web Share falhou, abrindo WhatsApp web:", err);
+      }
+    }
+
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   }
 
