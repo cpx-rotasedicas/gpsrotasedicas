@@ -43,13 +43,16 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-lg">
       <div className="container mx-auto flex h-24 items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-4" resetScroll={true} activeOptions={{ exact: true }}>
-          <img src={logo.url} alt="GPS Rotas Dicas Atualizações" className="h-24 w-24 object-contain" />
-          <div className="flex flex-col leading-tight">
+          {/* Desktop: logo favgps + textos */}
+          <img src={logo.url} alt="GPS Rotas Dicas Atualizações" className="hidden md:block h-24 w-24 object-contain" />
+          <div className="hidden md:flex flex-col leading-tight">
             <span className="text-2xl font-extrabold text-blue-800">GPS Rotas</span>
             <span className="text-sm font-semibold uppercase tracking-wider text-blue-500/70">
               Dicas · Atualizações
             </span>
           </div>
+          {/* Mobile: logo ampliada sem textos */}
+          <img src={logoMobile.url} alt="GPS Rotas e Dicas" className="md:hidden h-16 w-auto object-contain" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
