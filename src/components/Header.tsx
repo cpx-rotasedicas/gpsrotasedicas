@@ -42,7 +42,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-lg">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2.5">
-          <img src={logo.url} alt="GPS Rotas Dicas Atualizações" className="h-10 w-10 object-contain" />
+          <img src={logo.url} alt="GPS Rotas Dicas Atualizações" className="h-12 w-12 object-contain" />
           <div className="flex flex-col leading-tight">
             <span className="text-sm font-bold text-primary">GPS Rotas</span>
             <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
