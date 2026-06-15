@@ -110,7 +110,11 @@ export function Header() {
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Abrir menu">
-                <Menu className="h-5 w-5" />
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="24" viewBox="0 0 28 24" fill="none" stroke="currentColor" strokeWidth="0" className="text-green-600">
+                  <rect y="2" width="28" height="4" rx="2" fill="currentColor"/>
+                  <rect y="10" width="28" height="4" rx="2" fill="currentColor"/>
+                  <rect y="18" width="28" height="4" rx="2" fill="currentColor"/>
+                </svg>
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
