@@ -46,7 +46,7 @@ export const ContainerScroll = ({
 
 export const Header = ({ translate, titleComponent }: { translate: MotionValue<number>; titleComponent: React.ReactNode }) => {
   return (
-    <motion.div style={{ translateY: translate }} className="div max-w-5xl mx-auto text-center">
+    <motion.div style={{ translateY: translate }} className="max-w-5xl mx-auto text-center mb-8">
       {titleComponent}
     </motion.div>
   );
