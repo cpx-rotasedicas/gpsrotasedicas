@@ -52,7 +52,7 @@ export function Header() {
             </span>
           </div>
           {/* Mobile: logo ampliada sem textos */}
-          <img src={logoMobile.url} alt="GPS Rotas e Dicas" className="md:hidden h-16 w-auto object-contain" />
+          <img src={logoMobile.url} alt="GPS Rotas e Dicas" className="md:hidden h-24 w-auto object-contain" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
