@@ -3,7 +3,6 @@ import { ArrowRight, MapPin, Wrench, ShieldCheck, BookOpen, Route as RouteIcon, 
 import { Button } from "@/components/ui/button";
 import { MapCard } from "@/components/MapCard";
 import { PostCard } from "@/components/PostCard";
-import { GpsDeviceMock } from "@/components/GpsDeviceMock";
 import { maps } from "@/data/maps";
 import { posts } from "@/data/posts";
 import heroImg from "@/assets/hero.jpg";
