@@ -8,6 +8,7 @@ import { maps } from "@/data/maps";
 import { posts } from "@/data/posts";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
+import garminHeroBg from "@/assets/garmin-hero-bg.png.asset.json";
 import tracksourceImg from "@/assets/projeto-tracksource.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -48,13 +49,9 @@ function Index() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden">
         <div className="absolute inset-0 -z-10">
-          <video
-            src={heroVideo.url}
-            poster={heroImg}
-            autoPlay
-            loop
-            muted
-            playsInline
+          <img
+            src={garminHeroBg.url}
+            alt="GPS Garmin exibindo rota em terreno montanhoso"
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-[image:var(--gradient-hero)]" />
