@@ -41,11 +41,11 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-lg">
       <div className="container mx-auto flex h-24 items-center justify-between px-4">
-        <Link to="/" className="flex items-center gap-2.5" resetScroll={true} activeOptions={{ exact: true }}>
+        <Link to="/" className="flex items-center gap-4" resetScroll={true} activeOptions={{ exact: true }}>
           <img src={logo.url} alt="GPS Rotas Dicas Atualizações" className="h-24 w-24 object-contain" />
           <div className="flex flex-col leading-tight">
-            <span className="text-sm font-bold text-primary">GPS Rotas</span>
-            <span className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+            <span className="text-2xl font-extrabold text-blue-800">GPS Rotas</span>
+            <span className="text-sm font-semibold uppercase tracking-wider text-blue-500/70">
               Dicas · Atualizações
             </span>
           </div>
