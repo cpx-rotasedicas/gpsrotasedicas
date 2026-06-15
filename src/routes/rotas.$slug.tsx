@@ -130,6 +130,24 @@ function RouteDetail() {
     if (!route) return;
     if (!requireAuth("baixar a rota")) return;
     await downloadRouteAs(route.gpx_path, route.slug, fmt);
+    // Também baixa a foto da rota, se houver.
+    if (imageUrl) {
+      try {
+        const res = await fetch(imageUrl);
+        const blob = await res.blob();
+        const ext = (blob.type.split("/")[1] || "jpg").split("+")[0];
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${route.slug}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      } catch (e) {
+        console.warn("Falha ao baixar foto da rota:", e);
+      }
+    }
   }
 
   async function deleteRoute() {
