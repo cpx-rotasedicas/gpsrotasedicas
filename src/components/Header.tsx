@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import logo from "@/assets/favgps.png.asset.json";
+import logoMobile from "@/assets/logo33.png.asset.json";
 import { useAuth } from "@/lib/useAuth";
 
 const nav = [
