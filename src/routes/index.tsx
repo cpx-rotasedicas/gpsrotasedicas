@@ -7,7 +7,7 @@ import { maps } from "@/data/maps";
 import { posts } from "@/data/posts";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
-import garminHeroBg from "@/assets/garmin-hero-bg.png.asset.json";
+import garminHeroBg from "@/assets/garmin-hero-bg.png";
 import tracksourceImg from "@/assets/projeto-tracksource.png.asset.json";
 
 export const Route = createFileRoute("/")({
