@@ -234,22 +234,22 @@ function RotasPage() {
           <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((r) => (
               <Card key={r.id} className="flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
-                <div className="hidden sm:block">
+                <div>
                   {r.image_url ? (
                     <button
                       type="button"
                       onClick={() => setLightbox({ url: r.image_url!, title: r.title })}
-                      className="block focus:outline-none"
+                      className="block w-full focus:outline-none"
                     >
                       <img
                         src={r.image_url}
                         alt={`Foto da rota ${r.title}`}
                         loading="lazy"
-                        className="h-44 w-full cursor-zoom-in object-cover transition-opacity hover:opacity-90"
+                        className="aspect-[16/9] w-full cursor-zoom-in object-cover transition-opacity hover:opacity-90"
                       />
                     </button>
                   ) : (
-                    <div className="flex h-44 w-full items-center justify-center bg-secondary/50 text-muted-foreground">
+                    <div className="flex aspect-[16/9] w-full items-center justify-center bg-secondary/50 text-muted-foreground">
                       <RouteIcon className="h-10 w-10 opacity-40" />
                     </div>
                   )}
