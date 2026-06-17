@@ -40,18 +40,18 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-lg">
-      <div className="container mx-auto flex h-24 items-center justify-between px-4">
-        <Link to="/" className="flex items-center gap-4" resetScroll={true} activeOptions={{ exact: true }}>
-          <img src={logoMobile.url} alt="GPS Rotas e Dicas" className="h-24 w-auto object-contain" />
+      <div className="container mx-auto grid h-20 grid-cols-[auto_1fr_auto] items-center gap-4 px-4">
+        <Link to="/" className="flex items-center" resetScroll={true} activeOptions={{ exact: true }}>
+          <img src={logoMobile.url} alt="GPS Rotas e Dicas" className="h-14 w-auto object-contain sm:h-16" />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center justify-center gap-1 lg:flex">
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
-              className="rounded-md px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary"
-              activeProps={{ className: "rounded-md px-3 py-2 text-sm font-semibold text-primary bg-secondary" }}
+              className="whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary"
+              activeProps={{ className: "whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold text-primary bg-secondary" }}
               activeOptions={{ exact: item.to === "/" }}
             >
               {item.label}
@@ -59,7 +59,8 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-end gap-2">
+
 
           {user ? (
             <DropdownMenu>
