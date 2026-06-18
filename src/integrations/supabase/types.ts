@@ -91,6 +91,7 @@ export type Database = {
           slug: string
           title: string
           user_id: string | null
+          vehicle: string
         }
         Insert: {
           author_name: string
@@ -106,6 +107,7 @@ export type Database = {
           slug: string
           title: string
           user_id?: string | null
+          vehicle?: string
         }
         Update: {
           author_name?: string
@@ -121,6 +123,7 @@ export type Database = {
           slug?: string
           title?: string
           user_id?: string | null
+          vehicle?: string
         }
         Relationships: []
       }
