@@ -19,11 +19,16 @@ type Vehicle = "moto" | "bike" | "carro";
 function MotoIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="5.5" cy="17" r="3.5" />
-      <circle cx="18.5" cy="17" r="3.5" />
-      <path d="M15 6h3l2 5" />
-      <path d="M5.5 17l4-7h6l3 7" />
-      <path d="M9.5 10l-2-4H5" />
+      {/* Roda traseira */}
+      <circle cx="6.5" cy="17" r="3" />
+      {/* Roda dianteira */}
+      <circle cx="17.5" cy="17" r="3" />
+      {/* Corpo/tanque */}
+      <path d="M9 17 C9 13, 11 11, 14 11 C16 11, 17 12, 16.5 14" />
+      {/* Guidão */}
+      <path d="M14 11 L15 8 L18 8" />
+      {/* Banco */}
+      <path d="M9 17 C7 16.5, 6.5 15.5, 7 14.5" />
     </svg>
   );
 }
