@@ -717,6 +717,30 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
               : "JPG ou PNG, máx. 5MB."}
           </p>
         </div>
+        <div>
+          <Label>Veículo</Label>
+          <div className="mt-1 grid grid-cols-3 gap-2">
+            {VEHICLE_OPTIONS.map(({ value, label, Icon }) => {
+              const active = form.vehicle === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setForm((f) => ({ ...f, vehicle: value }))}
+                  className={`flex flex-col items-center justify-center gap-1 rounded-md border px-3 py-2 text-xs transition-colors ${
+                    active
+                      ? "border-accent bg-accent/10 text-accent"
+                      : "border-input bg-transparent text-muted-foreground hover:bg-secondary/40"
+                  }`}
+                  aria-pressed={active}
+                >
+                  <Icon className="h-5 w-5" />
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <DialogFooter>
           <Button
             type="submit"
