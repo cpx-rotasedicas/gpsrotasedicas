@@ -75,6 +75,7 @@ type RouteRow = {
   author_name: string;
   user_id: string | null;
   created_at: string;
+  vehicle: Vehicle | null;
   route_comments: { count: number }[];
 };
 
