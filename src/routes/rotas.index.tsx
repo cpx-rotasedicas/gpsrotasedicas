@@ -263,7 +263,7 @@ function RotasPage() {
           <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((r) => (
               <Card key={r.id} className="flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
-                <div>
+                <div className="relative">
                   {r.image_url ? (
                     <button
                       type="button"
@@ -282,6 +282,12 @@ function RotasPage() {
                       <RouteIcon className="h-10 w-10 opacity-40" />
                     </div>
                   )}
+                  <div
+                    className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-1 text-xs font-medium text-foreground shadow-sm backdrop-blur"
+                    title={VEHICLE_OPTIONS.find((v) => v.value === (r.vehicle ?? "moto"))?.label}
+                  >
+                    <VehicleIcon vehicle={(r.vehicle as Vehicle) ?? "moto"} className="h-4 w-4" />
+                  </div>
                 </div>
                 <CardHeader className="pb-2 sm:pb-6">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
