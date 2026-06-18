@@ -20,19 +20,15 @@ function MotoIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {/* Roda traseira */}
-      <circle cx="6" cy="17" r="2.8" />
+      <circle cx="6.5" cy="17" r="3" />
       {/* Roda dianteira */}
-      <circle cx="18" cy="17" r="2.8" />
-      {/* Chassis principal - linha inferior */}
-      <path d="M8.3 17 L10.5 14 L15 14 L16.5 17" />
-      {/* Tanque/guidão */}
-      <path d="M15 14 C15 12, 13.5 11, 12 11 C10.5 11, 9.5 12, 9.5 13" />
+      <circle cx="17.5" cy="17" r="3" />
+      {/* Corpo/tanque */}
+      <path d="M9 17 C9 13, 11 11, 14 11 C16 11, 17 12, 16.5 14" />
       {/* Guidão */}
-      <path d="M12 11 L13 9 L16 9" />
+      <path d="M14 11 L15 8 L18 8" />
       {/* Banco */}
-      <path d="M8 14.5 C7 14.5, 6.5 14, 6.8 13.2" />
-      {/* Escapamento */}
-      <path d="M9 15.5 L6.5 16.5" />
+      <path d="M9 17 C7 16.5, 6.5 15.5, 7 14.5" />
     </svg>
   );
 }
