@@ -431,6 +431,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     distance_km: "",
     elevation_m: "",
     author_name: "",
+    vehicle: "moto" as Vehicle,
   });
   const [file, setFile] = useState<File | null>(null);
   const [photo, setPhoto] = useState<File | null>(null);
