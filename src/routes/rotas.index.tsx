@@ -10,7 +10,25 @@ import {
   Sparkles,
   LogIn,
   X,
+  Bike,
+  Car,
+  Bike as MotorcycleIcon,
 } from "lucide-react";
+import { GiFullMotorcycleHelmet } from "react-icons/gi";
+
+type Vehicle = "moto" | "bike" | "carro";
+
+const VEHICLE_OPTIONS: { value: Vehicle; label: string; Icon: React.ComponentType<{ className?: string }> }[] = [
+  { value: "moto", label: "Moto", Icon: ({ className }) => <GiFullMotorcycleHelmet className={className} /> },
+  { value: "bike", label: "Bicicleta", Icon: Bike },
+  { value: "carro", label: "Carro", Icon: Car },
+];
+
+function VehicleIcon({ vehicle, className }: { vehicle: Vehicle; className?: string }) {
+  const opt = VEHICLE_OPTIONS.find((v) => v.value === vehicle) ?? VEHICLE_OPTIONS[0];
+  const Icon = opt.Icon;
+  return <Icon className={className} />;
+}
 import { Button } from "@/components/ui/button";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import garminMapPreview from "@/assets/garmin-map-preview.jpg";
