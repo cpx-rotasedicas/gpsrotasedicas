@@ -12,14 +12,24 @@ import {
   X,
   Bike,
   Car,
-  Bike as MotorcycleIcon,
 } from "lucide-react";
-import { GiFullMotorcycleHelmet } from "react-icons/gi";
 
 type Vehicle = "moto" | "bike" | "carro";
 
+function MotoIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="5.5" cy="17" r="3.5" />
+      <circle cx="18.5" cy="17" r="3.5" />
+      <path d="M15 6h3l2 5" />
+      <path d="M5.5 17l4-7h6l3 7" />
+      <path d="M9.5 10l-2-4H5" />
+    </svg>
+  );
+}
+
 const VEHICLE_OPTIONS: { value: Vehicle; label: string; Icon: React.ComponentType<{ className?: string }> }[] = [
-  { value: "moto", label: "Moto", Icon: ({ className }) => <GiFullMotorcycleHelmet className={className} /> },
+  { value: "moto", label: "Moto", Icon: MotoIcon },
   { value: "bike", label: "Bicicleta", Icon: Bike },
   { value: "carro", label: "Carro", Icon: Car },
 ];
