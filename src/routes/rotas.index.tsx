@@ -573,6 +573,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         image_path,
         author_name: authorName.slice(0, 80),
         user_id: user.id,
+        vehicle: form.vehicle,
       });
       if (insErr) throw insErr;
 
