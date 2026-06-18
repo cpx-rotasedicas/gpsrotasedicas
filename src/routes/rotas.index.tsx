@@ -10,7 +10,35 @@ import {
   Sparkles,
   LogIn,
   X,
+  Bike,
+  Car,
 } from "lucide-react";
+
+type Vehicle = "moto" | "bike" | "carro";
+
+function MotoIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="5.5" cy="17" r="3.5" />
+      <circle cx="18.5" cy="17" r="3.5" />
+      <path d="M15 6h3l2 5" />
+      <path d="M5.5 17l4-7h6l3 7" />
+      <path d="M9.5 10l-2-4H5" />
+    </svg>
+  );
+}
+
+const VEHICLE_OPTIONS: { value: Vehicle; label: string; Icon: React.ComponentType<{ className?: string }> }[] = [
+  { value: "moto", label: "Moto", Icon: MotoIcon },
+  { value: "bike", label: "Bicicleta", Icon: Bike },
+  { value: "carro", label: "Carro", Icon: Car },
+];
+
+function VehicleIcon({ vehicle, className }: { vehicle: Vehicle; className?: string }) {
+  const opt = VEHICLE_OPTIONS.find((v) => v.value === vehicle) ?? VEHICLE_OPTIONS[0];
+  const Icon = opt.Icon;
+  return <Icon className={className} />;
+}
 import { Button } from "@/components/ui/button";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import garminMapPreview from "@/assets/garmin-map-preview.jpg";
@@ -47,6 +75,7 @@ type RouteRow = {
   author_name: string;
   user_id: string | null;
   created_at: string;
+  vehicle: Vehicle | null;
   route_comments: { count: number }[];
 };
 
@@ -234,7 +263,7 @@ function RotasPage() {
           <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((r) => (
               <Card key={r.id} className="flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
-                <div>
+                <div className="relative">
                   {r.image_url ? (
                     <button
                       type="button"
@@ -253,6 +282,12 @@ function RotasPage() {
                       <RouteIcon className="h-10 w-10 opacity-40" />
                     </div>
                   )}
+                  <div
+                    className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-background/90 px-2 py-1 text-xs font-medium text-foreground shadow-sm backdrop-blur"
+                    title={VEHICLE_OPTIONS.find((v) => v.value === (r.vehicle ?? "moto"))?.label}
+                  >
+                    <VehicleIcon vehicle={(r.vehicle as Vehicle) ?? "moto"} className="h-4 w-4" />
+                  </div>
                 </div>
                 <CardHeader className="pb-2 sm:pb-6">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
@@ -396,6 +431,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     distance_km: "",
     elevation_m: "",
     author_name: "",
+    vehicle: "moto" as Vehicle,
   });
   const [file, setFile] = useState<File | null>(null);
   const [photo, setPhoto] = useState<File | null>(null);
@@ -537,6 +573,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         image_path,
         author_name: authorName.slice(0, 80),
         user_id: user.id,
+        vehicle: form.vehicle,
       });
       if (insErr) throw insErr;
 
@@ -679,6 +716,30 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
               ? "Uma imagem do trajeto foi gerada automaticamente. Envie uma foto para substituí-la."
               : "JPG ou PNG, máx. 5MB."}
           </p>
+        </div>
+        <div>
+          <Label>Veículo</Label>
+          <div className="mt-1 grid grid-cols-3 gap-2">
+            {VEHICLE_OPTIONS.map(({ value, label, Icon }) => {
+              const active = form.vehicle === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setForm((f) => ({ ...f, vehicle: value }))}
+                  className={`flex flex-col items-center justify-center gap-1 rounded-md border px-3 py-2 text-xs transition-colors ${
+                    active
+                      ? "border-accent bg-accent/10 text-accent"
+                      : "border-input bg-transparent text-muted-foreground hover:bg-secondary/40"
+                  }`}
+                  aria-pressed={active}
+                >
+                  <Icon className="h-5 w-5" />
+                  {label}
+                </button>
+              );
+            })}
+          </div>
         </div>
         <DialogFooter>
           <Button
