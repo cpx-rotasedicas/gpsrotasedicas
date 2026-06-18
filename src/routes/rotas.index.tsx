@@ -18,28 +18,21 @@ type Vehicle = "moto" | "bike" | "carro";
 
 function MotoIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {/* Roda traseira */}
-      <circle cx="5.5" cy="17" r="3" />
+      <circle cx="6" cy="17" r="2.8" />
       {/* Roda dianteira */}
-      <circle cx="18.5" cy="17" r="3" />
-      {/* Eixo traseiro / swingarm */}
-      <path d="M5.5 17 L9 13" />
-      {/* Eixo dianteiro / garfo */}
-      <path d="M18.5 17 L15.5 11" />
+      <circle cx="18" cy="17" r="2.8" />
+      {/* Chassis principal - linha inferior */}
+      <path d="M8.3 17 L10.5 14 L15 14 L16.5 17" />
+      {/* Tanque/guidão */}
+      <path d="M15 14 C15 12, 13.5 11, 12 11 C10.5 11, 9.5 12, 9.5 13" />
       {/* Guidão */}
-      <path d="M14 9 L17 7" />
-      <path d="M16.5 7.5 L17.5 6.5" />
-      {/* Tanque de combustível */}
-      <path d="M9 13 C9 11, 11 10, 13 10 C15 10, 16 11, 15.5 11" />
+      <path d="M12 11 L13 9 L16 9" />
       {/* Banco */}
-      <path d="M9 13 C7.5 12.5, 7 12, 7.5 11.5" />
-      {/* Motor / carenagem */}
-      <path d="M9.5 13.5 L13 13.5 L12.5 15.5 L10 15.5 Z" />
+      <path d="M8 14.5 C7 14.5, 6.5 14, 6.8 13.2" />
       {/* Escapamento */}
-      <path d="M10 15.5 L6 16.5" />
-      {/* Farol */}
-      <path d="M15.5 11 C15.5 10.2, 16 10, 16.5 10.5" />
+      <path d="M9 15.5 L6.5 16.5" />
     </svg>
   );
 }
