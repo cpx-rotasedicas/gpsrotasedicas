@@ -361,6 +361,29 @@ function RotasPage() {
                       {r.title}
                     </Link>
                   </CardTitle>
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <Link
+                      to="/rotas/$slug"
+                      params={{ slug: r.slug }}
+                      className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary hover:bg-primary/20"
+                    >
+                      <RouteIcon className="h-3 w-3" /> Ver rota
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => void download(r.gpx_path, r.slug, "gpx")}
+                      className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground hover:bg-secondary/80"
+                    >
+                      <Download className="h-3 w-3" /> Baixar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void navigate({ to: "/rotas/$slug", params: { slug: r.slug }, hash: "comentarios" })}
+                      className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground hover:bg-secondary/80"
+                    >
+                      <MessageSquare className="h-3 w-3" /> Comentar
+                    </button>
+                  </div>
                   {r.description && (
                     <CardDescription className="hidden line-clamp-2 sm:block">{r.description}</CardDescription>
                   )}
