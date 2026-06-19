@@ -276,7 +276,7 @@ function RotasPage() {
       </Dialog>
 
       {/* LIST */}
-      <section className="container mx-auto px-4 py-12">
+      <section id="lista-rotas" className="container mx-auto px-4 py-12">
         <div className="mb-6 flex items-center gap-3">
           <div className="relative flex-1 max-w-md">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
