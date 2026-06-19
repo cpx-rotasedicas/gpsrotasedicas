@@ -16,22 +16,19 @@ import {
 
 type Vehicle = "moto" | "bike" | "carro";
 
+import motoIconAsset from "@/assets/moto-icon.png.asset.json";
+
 function MotoIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {/* Roda traseira */}
-      <circle cx="6.5" cy="17" r="3" />
-      {/* Roda dianteira */}
-      <circle cx="17.5" cy="17" r="3" />
-      {/* Corpo/tanque */}
-      <path d="M9 17 C9 13, 11 11, 14 11 C16 11, 17 12, 16.5 14" />
-      {/* Guidão */}
-      <path d="M14 11 L15 8 L18 8" />
-      {/* Banco */}
-      <path d="M9 17 C7 16.5, 6.5 15.5, 7 14.5" />
-    </svg>
+    <img
+      src={motoIconAsset.url}
+      alt="Moto"
+      className={className}
+      style={{ objectFit: "contain" }}
+    />
   );
 }
+
 
 const VEHICLE_OPTIONS: { value: Vehicle; label: string; Icon: React.ComponentType<{ className?: string }> }[] = [
   { value: "moto", label: "Moto", Icon: MotoIcon },
