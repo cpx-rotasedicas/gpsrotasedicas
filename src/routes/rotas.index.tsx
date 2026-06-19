@@ -195,9 +195,8 @@ function RotasPage() {
               Compartilhe suas rotas.<br />
               <span className="text-primary-foreground/90">Descubra novos caminhos.</span>
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80 md:text-xl">
-              Junte-se a milhares de aventureiros. Envie seus trajetos favoritos para ajudar outros viajantes 
-              ou baixe rotas testadas pela comunidade para sua próxima viagem de moto, bike ou carro.
+            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80 md:text-xl whitespace-pre-line">
+              Junte-se a nós!{"\n"}&nbsp;Envie seus trajetos favoritos para ajudar outros viajantes ou baixe rotas testadas pela comunidade para seu próxima Rolé ou viagem de moto, bike ou carro.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
