@@ -216,27 +216,39 @@ function RotasPage() {
               </Button>
             </div>
             <div className="mt-12 grid gap-6 sm:grid-cols-3">
-              <div className="rounded-xl bg-white/10 p-6 text-center backdrop-blur-sm">
+              <button
+                type="button"
+                className="rounded-xl bg-white/10 p-6 text-center backdrop-blur-sm transition-colors hover:bg-white/20 cursor-pointer"
+                onClick={openUploadIfAuth}
+              >
                 <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/20">
                   <Upload className="h-6 w-6 text-white" />
                 </div>
                 <h3 className="font-semibold text-white">Envie</h3>
                 <p className="mt-1 text-sm text-white/70">Compartilhe seus trajetos GPX com fotos e detalhes</p>
-              </div>
-              <div className="rounded-xl bg-white/10 p-6 text-center backdrop-blur-sm">
+              </button>
+              <button
+                type="button"
+                className="rounded-xl bg-white/10 p-6 text-center backdrop-blur-sm transition-colors hover:bg-white/20 cursor-pointer"
+                onClick={() => document.getElementById('lista-rotas')?.scrollIntoView({ behavior: 'smooth' })}
+              >
                 <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/20">
                   <Download className="h-6 w-6 text-white" />
                 </div>
                 <h3 className="font-semibold text-white">Baixe</h3>
                 <p className="mt-1 text-sm text-white/70">Use rotas da comunidade no seu Garmin ou app GPS</p>
-              </div>
-              <div className="rounded-xl bg-white/10 p-6 text-center backdrop-blur-sm">
+              </button>
+              <button
+                type="button"
+                className="rounded-xl bg-white/10 p-6 text-center backdrop-blur-sm transition-colors hover:bg-white/20 cursor-pointer"
+                onClick={() => document.getElementById('lista-rotas')?.scrollIntoView({ behavior: 'smooth' })}
+              >
                 <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/20">
                   <MessageSquare className="h-6 w-6 text-white" />
                 </div>
                 <h3 className="font-semibold text-white">Comente</h3>
                 <p className="mt-1 text-sm text-white/70">Troque dicas e experiências sobre cada roteiro</p>
-              </div>
+              </button>
             </div>
           </div>
         </div>
