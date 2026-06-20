@@ -235,6 +235,11 @@ function ComunidadePage() {
                   <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
                     {m.bio ? (
                       <p className="line-clamp-1 min-w-0 flex-1 truncate">{m.bio}</p>
+                    ) : m.last_route_title ? (
+                      <p className="line-clamp-1 min-w-0 flex-1 truncate inline-flex items-center gap-1">
+                        <RouteIcon className="h-3 w-3 shrink-0" />
+                        <span className="truncate">{m.last_route_title}</span>
+                      </p>
                     ) : (
                       <p className="line-clamp-1 min-w-0 flex-1 truncate italic">Sem descrição</p>
                     )}
