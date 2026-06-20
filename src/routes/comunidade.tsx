@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Users, Route as RouteIcon, MessageSquare, MessageCircle, MapPin } from "lucide-react";
+import { Users, Route as RouteIcon, MessageSquare, MessageCircle, MapPin, Search } from "lucide-react";
 
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
