@@ -31,6 +31,7 @@ type Member = {
   bio: string | null;
   routes_count: number;
   comments_count: number;
+  last_route_title: string | null;
 };
 
 export const Route = createFileRoute("/comunidade")({
