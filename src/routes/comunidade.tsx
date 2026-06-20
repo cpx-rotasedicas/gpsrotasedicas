@@ -31,6 +31,7 @@ type Member = {
   bio: string | null;
   routes_count: number;
   comments_count: number;
+  last_route_title: string | null;
 };
 
 export const Route = createFileRoute("/comunidade")({
@@ -71,17 +72,31 @@ function ComunidadePage() {
 
   useEffect(() => {
     void (async () => {
-      const { data } = await supabase
-        .from("profiles")
-        .select("id, display_name, avatar_url, bio")
-        .order("created_at", { ascending: false });
+      const [{ data: profilesData }, { data: routesData }] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select("id, display_name, avatar_url, bio")
+          .order("created_at", { ascending: false }),
+        supabase
+          .from("routes")
+          .select("user_id, title, created_at")
+          .order("created_at", { ascending: false }),
+      ]);
 
-      const profiles = (data ?? []) as Array<{
+      const profiles = (profilesData ?? []) as Array<{
         id: string;
         display_name: string | null;
         avatar_url: string | null;
         bio: string | null;
       }>;
+
+      // Build a map of user_id -> latest route title
+      const latestRouteMap = new Map<string, string>();
+      (routesData ?? []).forEach((r: { user_id: string | null; title: string }) => {
+        if (r.user_id && !latestRouteMap.has(r.user_id)) {
+          latestRouteMap.set(r.user_id, r.title);
+        }
+      });
 
       // Counts in parallel
       const enriched = await Promise.all(
@@ -97,6 +112,7 @@ function ComunidadePage() {
             ...p,
             routes_count: r.count ?? 0,
             comments_count: c.count ?? 0,
+            last_route_title: latestRouteMap.get(p.id) ?? null,
           };
         }),
       );
@@ -219,6 +235,11 @@ function ComunidadePage() {
                   <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
                     {m.bio ? (
                       <p className="line-clamp-1 min-w-0 flex-1 truncate">{m.bio}</p>
+                    ) : m.last_route_title ? (
+                      <p className="line-clamp-1 min-w-0 flex-1 truncate inline-flex items-center gap-1">
+                        <RouteIcon className="h-3 w-3 shrink-0" />
+                        <span className="truncate">{m.last_route_title}</span>
+                      </p>
                     ) : (
                       <p className="line-clamp-1 min-w-0 flex-1 truncate italic">Sem descrição</p>
                     )}
