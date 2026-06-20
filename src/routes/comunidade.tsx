@@ -149,6 +149,18 @@ function ComunidadePage() {
         </div>
       </section>
 
+      {/* Search bar */}
+      <div className="mb-4 relative">
+        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <input
+          type="text"
+          placeholder="Buscar membro..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="w-full rounded-xl border border-border bg-background py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+        />
+      </div>
+
       {loading ? (
         <p className="text-muted-foreground">Carregando comunidade...</p>
       ) : members.length === 0 ? (
@@ -161,7 +173,15 @@ function ComunidadePage() {
         </div>
       ) : (
         <div className="divide-y divide-border rounded-2xl border border-border bg-background overflow-hidden">
-          {members.map((m) => {
+          {members
+            .filter((m) => {
+              const q = searchQuery.trim().toLowerCase();
+              if (!q) return true;
+              const name = (m.display_name || "").toLowerCase();
+              const bio = (m.bio || "").toLowerCase();
+              return name.includes(q) || bio.includes(q);
+            })
+            .map((m) => {
             const name = m.display_name || "Membro";
             const initials = name.split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase();
             const total = m.routes_count + m.comments_count;
