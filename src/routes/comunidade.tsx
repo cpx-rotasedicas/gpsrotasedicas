@@ -72,17 +72,31 @@ function ComunidadePage() {
 
   useEffect(() => {
     void (async () => {
-      const { data } = await supabase
-        .from("profiles")
-        .select("id, display_name, avatar_url, bio")
-        .order("created_at", { ascending: false });
+      const [{ data: profilesData }, { data: routesData }] = await Promise.all([
+        supabase
+          .from("profiles")
+          .select("id, display_name, avatar_url, bio")
+          .order("created_at", { ascending: false }),
+        supabase
+          .from("routes")
+          .select("user_id, title, created_at")
+          .order("created_at", { ascending: false }),
+      ]);
 
-      const profiles = (data ?? []) as Array<{
+      const profiles = (profilesData ?? []) as Array<{
         id: string;
         display_name: string | null;
         avatar_url: string | null;
         bio: string | null;
       }>;
+
+      // Build a map of user_id -> latest route title
+      const latestRouteMap = new Map<string, string>();
+      (routesData ?? []).forEach((r: { user_id: string; title: string }) => {
+        if (!latestRouteMap.has(r.user_id)) {
+          latestRouteMap.set(r.user_id, r.title);
+        }
+      });
 
       // Counts in parallel
       const enriched = await Promise.all(
@@ -98,6 +112,7 @@ function ComunidadePage() {
             ...p,
             routes_count: r.count ?? 0,
             comments_count: c.count ?? 0,
+            last_route_title: latestRouteMap.get(p.id) ?? null,
           };
         }),
       );
