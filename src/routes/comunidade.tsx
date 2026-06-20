@@ -92,8 +92,8 @@ function ComunidadePage() {
 
       // Build a map of user_id -> latest route title
       const latestRouteMap = new Map<string, string>();
-      (routesData ?? []).forEach((r: { user_id: string; title: string }) => {
-        if (!latestRouteMap.has(r.user_id)) {
+      (routesData ?? []).forEach((r: { user_id: string | null; title: string }) => {
+        if (r.user_id && !latestRouteMap.has(r.user_id)) {
           latestRouteMap.set(r.user_id, r.title);
         }
       });
