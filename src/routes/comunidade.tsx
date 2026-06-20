@@ -54,6 +54,7 @@ function ComunidadePage() {
   const [selected, setSelected] = useState<Member | null>(null);
   const [memberRoutes, setMemberRoutes] = useState<MemberRoute[]>([]);
   const [routesLoading, setRoutesLoading] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   async function openMember(m: Member) {
     setSelected(m);
