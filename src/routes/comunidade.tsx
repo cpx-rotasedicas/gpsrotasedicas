@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Users, Route as RouteIcon, MessageSquare, MessageCircle, MapPin } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -158,12 +159,13 @@ function ComunidadePage() {
           </p>
         </div>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="divide-y divide-border rounded-2xl border border-border bg-background overflow-hidden">
           {members.map((m) => {
             const name = m.display_name || "Membro";
             const initials = name.split(" ").map((s) => s[0]).join("").slice(0, 2).toUpperCase();
+            const total = m.routes_count + m.comments_count;
             return (
-              <Card
+              <div
                 key={m.id}
                 role="button"
                 tabIndex={0}
@@ -174,37 +176,39 @@ function ComunidadePage() {
                     openMember(m);
                   }
                 }}
-                className="cursor-pointer transition-shadow hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex cursor-pointer items-center gap-3 px-4 py-3 transition-colors hover:bg-secondary/50 focus:outline-none focus-visible:bg-secondary/50 sm:gap-4 sm:px-5 sm:py-4"
               >
-                <CardHeader className="flex flex-row items-center gap-3 pb-2 sm:pb-6">
-                  <Avatar className="h-12 w-12 shrink-0">
-                    <AvatarImage src={m.avatar_url ?? undefined} alt={name} />
-                    <AvatarFallback>{initials}</AvatarFallback>
-                  </Avatar>
-                  <div className="min-w-0 flex-1">
-                    <CardTitle className="text-sm sm:text-base truncate">{name}</CardTitle>
-                    <div className="mt-0.5 flex gap-3 text-xs text-muted-foreground sm:hidden">
-                      <span className="inline-flex items-center gap-1">
+                <Avatar className="h-12 w-12 shrink-0 sm:h-14 sm:w-14">
+                  <AvatarImage src={m.avatar_url ?? undefined} alt={name} />
+                  <AvatarFallback className="text-sm sm:text-base">{initials}</AvatarFallback>
+                </Avatar>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between">
+                    <p className="truncate text-sm font-semibold text-foreground sm:text-base">{name}</p>
+                    <div className="flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-green-500/10 px-2 py-0.5 text-green-600 font-medium">
                         <RouteIcon className="h-3 w-3" /> {m.routes_count}
                       </span>
-                      <span className="inline-flex items-center gap-1">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/10 px-2 py-0.5 text-blue-600 font-medium">
                         <MessageSquare className="h-3 w-3" /> {m.comments_count}
                       </span>
                     </div>
                   </div>
-                </CardHeader>
-                <CardContent className="hidden space-y-2 text-sm sm:block">
-                  {m.bio && <p className="line-clamp-2 text-muted-foreground">{m.bio}</p>}
-                  <div className="flex gap-4 text-muted-foreground">
-                    <span className="inline-flex items-center gap-1">
-                      <RouteIcon className="h-3.5 w-3.5" /> {m.routes_count} rota(s)
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <MessageSquare className="h-3.5 w-3.5" /> {m.comments_count}
-                    </span>
+                  <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
+                    {m.bio ? (
+                      <p className="line-clamp-1 min-w-0 flex-1 truncate">{m.bio}</p>
+                    ) : (
+                      <p className="line-clamp-1 min-w-0 flex-1 truncate italic">Sem descrição</p>
+                    )}
+                    {total > 0 && (
+                      <span className="flex h-5 min-w-[1.25rem] shrink-0 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground sm:h-5.5 sm:text-xs">
+                        {total}
+                      </span>
+                    )}
                   </div>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             );
           })}
         </div>
