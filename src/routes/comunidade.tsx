@@ -232,6 +232,18 @@ function ComunidadePage() {
               </div>
             );
           })}
+          {members.filter((m) => {
+            const q = searchQuery.trim().toLowerCase();
+            if (!q) return true;
+            const name = (m.display_name || "").toLowerCase();
+            const bio = (m.bio || "").toLowerCase();
+            return name.includes(q) || bio.includes(q);
+          }).length === 0 && (
+            <div className="px-4 py-10 text-center text-muted-foreground">
+              <Search className="mx-auto h-8 w-8 opacity-40" />
+              <p className="mt-2 text-sm">Nenhum membro encontrado para "{searchQuery}"</p>
+            </div>
+          )}
         </div>
       )}
 
