@@ -166,6 +166,7 @@ function ComunidadePage() {
       </section>
 
       {/* Search bar */}
+      <div className="mx-auto max-w-2xl">
       <div className="mb-4 relative">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <input
