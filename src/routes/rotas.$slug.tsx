@@ -39,6 +39,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
+import { StarRating } from "@/components/StarRating";
 
 type RouteRow = {
   id: string;
