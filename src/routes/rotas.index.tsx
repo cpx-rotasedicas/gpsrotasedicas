@@ -56,6 +56,7 @@ import { uniqueSlug } from "@/lib/slug";
 import { useAuth } from "@/lib/useAuth";
 import { parseRouteFile, downsample, encodePolyline } from "@/lib/gpx";
 import { downloadRouteAs } from "@/lib/routeDownload";
+import { StarRating } from "@/components/StarRating";
 import {
   DropdownMenu,
   DropdownMenuContent,
