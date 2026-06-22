@@ -384,6 +384,20 @@ function RotasPage() {
                       {r.title}
                     </Link>
                   </CardTitle>
+                  {r.rating_count > 0 ? (
+                    <div className="mt-1 flex items-center gap-1.5">
+                      <StarRating value={r.avg_rating} readOnly size="sm" />
+                      <span className="text-xs font-semibold text-foreground">
+                        {r.avg_rating.toFixed(1)}
+                      </span>
+                      <span className="text-xs text-muted-foreground">({r.rating_count})</span>
+                    </div>
+                  ) : (
+                    <div className="mt-1 flex items-center gap-1.5">
+                      <StarRating value={0} readOnly size="sm" />
+                      <span className="text-xs text-muted-foreground">Sem avaliações</span>
+                    </div>
+                  )}
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <Link
                       to="/rotas/$slug"
