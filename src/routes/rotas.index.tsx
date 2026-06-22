@@ -81,7 +81,12 @@ type RouteRow = {
   route_comments: { count: number }[];
 };
 
-type RouteWithImage = RouteRow & { image_url: string | null; comment_count: number };
+type RouteWithImage = RouteRow & {
+  image_url: string | null;
+  comment_count: number;
+  avg_rating: number;
+  rating_count: number;
+};
 
 export const Route = createFileRoute("/rotas/")({
   head: () => ({
