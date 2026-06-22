@@ -61,6 +61,7 @@ type Comment = {
   author_name: string;
   content: string;
   created_at: string;
+  rating: number | null;
 };
 
 export const Route = createFileRoute("/rotas/$slug")({
