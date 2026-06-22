@@ -56,6 +56,7 @@ import { uniqueSlug } from "@/lib/slug";
 import { useAuth } from "@/lib/useAuth";
 import { parseRouteFile, downsample, encodePolyline } from "@/lib/gpx";
 import { downloadRouteAs } from "@/lib/routeDownload";
+import { StarRating } from "@/components/StarRating";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -81,7 +82,12 @@ type RouteRow = {
   route_comments: { count: number }[];
 };
 
-type RouteWithImage = RouteRow & { image_url: string | null; comment_count: number };
+type RouteWithImage = RouteRow & {
+  image_url: string | null;
+  comment_count: number;
+  avg_rating: number;
+  rating_count: number;
+};
 
 export const Route = createFileRoute("/rotas/")({
   head: () => ({
@@ -109,13 +115,24 @@ function RotasPage() {
 
   async function load() {
     setLoading(true);
-    const { data, error } = await supabase
-      .from("routes")
-      .select("*, route_comments(count)")
-      .order("created_at", { ascending: false });
+    const [routesRes, ratingsRes] = await Promise.all([
+      supabase
+        .from("routes")
+        .select("*, route_comments(count)")
+        .order("created_at", { ascending: false }),
+      supabase.from("route_comments").select("route_id, rating").not("rating", "is", null),
+    ]);
+    const { data, error } = routesRes;
     if (error) {
       toast.error("Erro ao carregar rotas");
     } else {
+      const ratingsByRoute = new Map<string, number[]>();
+      ((ratingsRes.data ?? []) as Array<{ route_id: string; rating: number | null }>).forEach((c) => {
+        if (c.rating == null) return;
+        const arr = ratingsByRoute.get(c.route_id) ?? [];
+        arr.push(c.rating);
+        ratingsByRoute.set(c.route_id, arr);
+      });
       const rows = (data ?? []) as unknown as RouteRow[];
       const withImgs = await Promise.all(
         rows.map(async (r) => {
@@ -126,10 +143,15 @@ function RotasPage() {
               .createSignedUrl(r.image_path, 60 * 60);
             image_url = signed?.signedUrl ?? null;
           }
+          const ratings = ratingsByRoute.get(r.id) ?? [];
+          const avg_rating =
+            ratings.length > 0 ? ratings.reduce((s, n) => s + n, 0) / ratings.length : 0;
           return {
             ...r,
             image_url,
             comment_count: r.route_comments?.[0]?.count ?? 0,
+            avg_rating,
+            rating_count: ratings.length,
           };
         }),
       );
@@ -137,6 +159,7 @@ function RotasPage() {
     }
     setLoading(false);
   }
+
 
   useEffect(() => {
     void load();
@@ -361,6 +384,20 @@ function RotasPage() {
                       {r.title}
                     </Link>
                   </CardTitle>
+                  {r.rating_count > 0 ? (
+                    <div className="mt-1 flex items-center gap-1.5">
+                      <StarRating value={r.avg_rating} readOnly size="sm" />
+                      <span className="text-xs font-semibold text-foreground">
+                        {r.avg_rating.toFixed(1)}
+                      </span>
+                      <span className="text-xs text-muted-foreground">({r.rating_count})</span>
+                    </div>
+                  ) : (
+                    <div className="mt-1 flex items-center gap-1.5">
+                      <StarRating value={0} readOnly size="sm" />
+                      <span className="text-xs text-muted-foreground">Sem avaliações</span>
+                    </div>
+                  )}
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <Link
                       to="/rotas/$slug"
