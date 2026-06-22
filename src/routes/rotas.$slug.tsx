@@ -358,9 +358,23 @@ function RouteDetail() {
 
           {/* Comments */}
           <section id="comentarios" className="mt-10 scroll-mt-20">
-            <h2 className="flex items-center gap-2 text-2xl font-bold">
-              <MessageSquare className="h-5 w-5" /> Comentários ({comments.length})
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="flex items-center gap-2 text-2xl font-bold">
+                <MessageSquare className="h-5 w-5" /> Comentários ({comments.length})
+              </h2>
+              {(() => {
+                const rated = comments.filter((c) => c.rating != null);
+                if (rated.length === 0) return null;
+                const avg = rated.reduce((s, c) => s + (c.rating ?? 0), 0) / rated.length;
+                return (
+                  <div className="flex items-center gap-2">
+                    <StarRating value={avg} readOnly size="md" />
+                    <span className="text-sm font-semibold">{avg.toFixed(1)}</span>
+                    <span className="text-xs text-muted-foreground">({rated.length})</span>
+                  </div>
+                );
+              })()}
+            </div>
             {user ? (
               <CommentForm routeId={route.id} onSent={load} />
             ) : (
@@ -378,7 +392,10 @@ function RouteDetail() {
               {comments.map((c) => (
                 <Card key={c.id}>
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-base">{c.author_name}</CardTitle>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <CardTitle className="text-base">{c.author_name}</CardTitle>
+                      {c.rating != null && <StarRating value={c.rating} readOnly size="sm" />}
+                    </div>
                     <p className="text-xs text-muted-foreground">
                       {new Date(c.created_at).toLocaleString("pt-BR")}
                     </p>
