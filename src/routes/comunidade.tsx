@@ -321,6 +321,7 @@ function ComunidadePage() {
           )}
         </DialogContent>
       </Dialog>
+      </div>
     </div>
   );
 }
