@@ -47,6 +47,7 @@ export type Database = {
           content: string
           created_at: string
           id: string
+          rating: number | null
           route_id: string
           user_id: string
         }
@@ -55,6 +56,7 @@ export type Database = {
           content: string
           created_at?: string
           id?: string
+          rating?: number | null
           route_id: string
           user_id: string
         }
@@ -63,6 +65,7 @@ export type Database = {
           content?: string
           created_at?: string
           id?: string
+          rating?: number | null
           route_id?: string
           user_id?: string
         }
