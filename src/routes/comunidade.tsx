@@ -189,7 +189,7 @@ function ComunidadePage() {
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-border rounded-2xl border border-border bg-background overflow-hidden">
+        <div className="divide-y divide-border rounded-2xl border border-border bg-background overflow-y-auto max-h-[70vh]">
           {members
             .filter((m) => {
               const q = searchQuery.trim().toLowerCase();
