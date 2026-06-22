@@ -465,6 +465,7 @@ function RouteDetail() {
 function CommentForm({ routeId, onSent }: { routeId: string; onSent: () => void }) {
   const { user, profile } = useAuth();
   const [content, setContent] = useState("");
+  const [rating, setRating] = useState(0);
   const [sending, setSending] = useState(false);
 
   async function submit(e: React.FormEvent) {
@@ -472,6 +473,10 @@ function CommentForm({ routeId, onSent }: { routeId: string; onSent: () => void 
     if (!user) return;
     if (!content.trim()) {
       toast.error("Escreva um comentário");
+      return;
+    }
+    if (rating < 1) {
+      toast.error("Dê uma nota de 1 a 5 estrelas");
       return;
     }
     setSending(true);
@@ -486,6 +491,7 @@ function CommentForm({ routeId, onSent }: { routeId: string; onSent: () => void 
       author_name: name.slice(0, 80),
       content: content.trim().slice(0, 1000),
       user_id: user.id,
+      rating,
     });
     setSending(false);
     if (error) {
@@ -493,12 +499,22 @@ function CommentForm({ routeId, onSent }: { routeId: string; onSent: () => void 
       return;
     }
     setContent("");
+    setRating(0);
     toast.success("Comentário publicado");
     onSent();
   }
 
   return (
     <form onSubmit={submit} className="mt-4 space-y-3 rounded-lg border border-border bg-secondary/20 p-4">
+      <div>
+        <Label>Sua nota</Label>
+        <div className="mt-1 flex items-center gap-2">
+          <StarRating value={rating} onChange={setRating} size="lg" />
+          <span className="text-sm text-muted-foreground">
+            {rating > 0 ? `${rating}/5` : "Selecione de 1 a 5"}
+          </span>
+        </div>
+      </div>
       <div>
         <Label htmlFor="content">Comentário</Label>
         <Textarea
