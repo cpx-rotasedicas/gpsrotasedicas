@@ -175,48 +175,85 @@ function RouteDetail() {
   }
 
   async function shareWhatsApp() {
+    if (!route) return;
     const url = typeof window !== "undefined" ? window.location.href : "";
-    const title = route?.title ?? "Esta rota";
-    const region = route?.region ? `📍 *Região:* ${route.region}` : "";
+    const title = route.title;
+    const region = route.region ? `📍 *${route.region}*` : "";
     const distance =
-      route?.distance_km != null ? `📏 *Distância:* ${route.distance_km} km` : "";
+      route.distance_km != null ? `📏 ${route.distance_km} km` : "";
     const elevation =
-      route?.elevation_m != null ? `⛰️ *Elevação:* ${route.elevation_m} m` : "";
-    const difficulty = route?.difficulty
-      ? `⚡ *Dificuldade:* ${route.difficulty}`
-      : "";
-    const desc = route?.description
-      ? `\n📝 ${route.description.slice(0, 200)}${
-          route.description.length > 200 ? "..." : ""
-        }`
-      : "";
+      route.elevation_m != null ? `⛰️ ↑${route.elevation_m} m` : "";
+    const difficulty = route.difficulty ? `⚡ ${route.difficulty}` : "";
+
+    const rated = comments.filter((c) => c.rating != null);
+    const avgRating =
+      rated.length > 0
+        ? rated.reduce((s, c) => s + (c.rating ?? 0), 0) / rated.length
+        : null;
 
     const details = [region, distance, elevation, difficulty]
       .filter(Boolean)
-      .join("\n");
+      .join("  •  ");
 
-    const text = `🏍️ *Rota GPS – ${title}*\n\n${details}${desc}\n\n📷 Confira a foto da rota!\n🔗 Mais detalhes:\n${url}`;
+    const text = `🏍️ *${title}*\n\n${details}\n\n🔗 Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
 
-    // Try Web Share API with the photo (works on mobile / supported browsers).
-    if (imageUrl && typeof navigator !== "undefined" && "share" in navigator) {
-      try {
-        const res = await fetch(imageUrl);
-        const blob = await res.blob();
-        const ext = (blob.type.split("/")[1] || "jpg").split("+")[0];
-        const file = new File([blob], `${route?.slug ?? "rota"}.${ext}`, {
-          type: blob.type || "image/jpeg",
-        });
-        const navAny = navigator as Navigator & {
-          canShare?: (data: { files?: File[] }) => boolean;
-        };
-        if (!navAny.canShare || navAny.canShare({ files: [file] })) {
-          await navigator.share({ files: [file], title: `Rota GPS – ${title}`, text });
+    // Build a modern share card image
+    let cardFile: File | null = null;
+    try {
+      const { generateShareCard } = await import("@/lib/shareCard");
+      const blob = await generateShareCard({
+        title,
+        region: route.region,
+        difficulty: route.difficulty,
+        distanceKm: route.distance_km,
+        elevationM: route.elevation_m,
+        author: route.author_name,
+        rating: avgRating,
+        ratingCount: rated.length || null,
+        imageUrl,
+        url,
+      });
+      cardFile = new File([blob], `${route.slug}-rota.png`, {
+        type: "image/png",
+      });
+    } catch (e) {
+      console.warn("Falha ao gerar card de compartilhamento:", e);
+    }
+
+    // Try Web Share API with the generated card image (mobile/supported browsers).
+    if (cardFile && typeof navigator !== "undefined" && "share" in navigator) {
+      const navAny = navigator as Navigator & {
+        canShare?: (data: { files?: File[] }) => boolean;
+      };
+      if (!navAny.canShare || navAny.canShare({ files: [cardFile] })) {
+        try {
+          await navigator.share({
+            files: [cardFile],
+            title: `Rota GPS – ${title}`,
+            text,
+          });
           return;
+        } catch (err) {
+          if ((err as Error)?.name === "AbortError") return;
+          console.warn("Web Share falhou, abrindo WhatsApp web:", err);
         }
-      } catch (err) {
-        // user cancel or unsupported — fall through to wa.me
-        if ((err as Error)?.name === "AbortError") return;
-        console.warn("Web Share falhou, abrindo WhatsApp web:", err);
+      }
+    }
+
+    // Desktop fallback: baixa a imagem do card e abre WhatsApp Web com o texto.
+    if (cardFile) {
+      try {
+        const objUrl = URL.createObjectURL(cardFile);
+        const a = document.createElement("a");
+        a.href = objUrl;
+        a.download = cardFile.name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
+        toast.success("Card baixado! Anexe no WhatsApp.");
+      } catch (e) {
+        console.warn("Falha ao baixar card:", e);
       }
     }
 
