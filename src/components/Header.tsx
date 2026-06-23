@@ -21,6 +21,7 @@ const nav = [
   { to: "/rotas", label: "Rotas GPX" },
   { to: "/comunidade", label: "Comunidade" },
   { to: "/dicas", label: "Dicas & Tutoriais" },
+  { to: "/faq", label: "FAQ" },
   { to: "/modelos", label: "Modelos de GPS" },
   { to: "/suporte", label: "Suporte" },
   { to: "/contato", label: "Contato" },
