@@ -1,0 +1,1 @@
+CREATE POLICY "Authenticated can read gpx files" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'gpx-files');
