@@ -1,0 +1,1 @@
+CREATE POLICY "Anon can read gpx files" ON storage.objects FOR SELECT TO anon USING (bucket_id = 'gpx-files');
