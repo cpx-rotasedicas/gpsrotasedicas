@@ -130,7 +130,6 @@ function RouteDetail() {
 
   async function download(fmt: "gpx" | "kml") {
     if (!route) return;
-    if (!requireAuth("baixar a rota")) return;
     await downloadRouteAs(route.gpx_path, route.slug, fmt);
     // Também baixa a foto da rota, se houver.
     if (imageUrl) {
