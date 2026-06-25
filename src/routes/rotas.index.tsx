@@ -184,7 +184,6 @@ function RotasPage() {
   }
 
   async function download(path: string, slug: string, fmt: "gpx" | "kml") {
-    if (!requireAuth("baixar rotas")) return;
     await downloadRouteAs(path, slug, fmt);
   }
 
