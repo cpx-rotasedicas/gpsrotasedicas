@@ -12,6 +12,7 @@ import {
   Route,
   Users,
   Cpu,
+  Lightbulb,
 } from "lucide-react";
 import logo from "@/assets/logo.png.asset.json";
 
@@ -23,6 +24,7 @@ const navGroup1 = [
 ];
 
 const navGroup2 = [
+  { to: "/dica-do-dia", label: "Dica do Dia", icon: Lightbulb },
   { to: "/comunidade", label: "Comunidade", icon: Users },
   { to: "/dicas", label: "Dicas & Tutoriais", icon: BookOpen },
   { to: "/suporte", label: "Suporte", icon: HelpCircle },

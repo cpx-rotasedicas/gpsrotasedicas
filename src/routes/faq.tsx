@@ -1,17 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Search, Sparkles, Loader2, MessageSquare } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { MessageSquare } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { askFaq } from "@/lib/faq.functions";
-import { toast } from "sonner";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
@@ -20,28 +14,19 @@ export const Route = createFileRoute("/faq")({
       {
         name: "description",
         content:
-          "Perguntas frequentes sobre roteiros de moto, GPS Garmin, dicas de pilotagem e motociclismo. Pesquise qualquer dúvida e receba resposta por IA.",
+          "Perguntas frequentes sobre roteiros de moto, GPS Garmin, dicas de pilotagem e motociclismo.",
       },
       { property: "og:title", content: "FAQ — Roteiros, GPS e Motociclismo" },
       {
         property: "og:description",
-        content: "Pergunte qualquer coisa sobre rotas, GPS e motociclismo — resposta com IA.",
+        content: "Perguntas frequentes sobre rotas, GPS e motociclismo.",
       },
-      { property: "og:url", content: "/faq" },
+      { property: "og:url", content: "https://gpsrotasedicas.com.br/faq" },
     ],
-    links: [{ rel: "canonical", href: "/faq" }],
+    links: [{ rel: "canonical", href: "https://gpsrotasedicas.com.br/faq" }],
   }),
   component: FaqPage,
 });
-
-const SUGGESTED = [
-  "Qual o melhor GPS Garmin para viagens de moto longa distância?",
-  "Como planejar um roteiro de moto pela Serra da Mantiqueira?",
-  "Como instalar mapas customizados no Garmin Zumo?",
-  "Quais equipamentos essenciais para uma viagem de moto de 3000 km?",
-  "Diferença entre arquivos GPX e KML para roteiros?",
-  "Dicas de segurança para pilotar na chuva e estradas molhadas.",
-];
 
 const FAQ_LIST = [
   {
@@ -71,121 +56,20 @@ const FAQ_LIST = [
 ];
 
 function FaqPage() {
-  const [question, setQuestion] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [answer, setAnswer] = useState<string | null>(null);
-  const [askedQuestion, setAskedQuestion] = useState<string | null>(null);
-
-  async function handleAsk(q?: string) {
-    const text = (q ?? question).trim();
-    if (text.length < 3) {
-      toast.info("Digite uma pergunta com pelo menos 3 caracteres");
-      return;
-    }
-    setLoading(true);
-    setAnswer(null);
-    setAskedQuestion(text);
-    if (q) setQuestion(q);
-    try {
-      const res = await askFaq({ data: { question: text } });
-      setAnswer(res.answer);
-    } catch (err) {
-      console.error(err);
-      const msg = err instanceof Error ? err.message : "Erro";
-      if (msg.includes("429")) toast.error("Muitas perguntas, tente em instantes.");
-      else if (msg.includes("402"))
-        toast.error("Créditos de IA esgotados. Adicione créditos no workspace.");
-      else toast.error("Não foi possível obter resposta. Tente novamente.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
     <>
       <section className="border-b border-border bg-gradient-to-br from-primary/10 via-secondary/40 to-background">
         <div className="container mx-auto px-4 py-16">
-          <p className="text-sm font-semibold uppercase tracking-wider text-accent">
-            FAQ com IA
-          </p>
-          <h1 className="mt-2 text-4xl font-bold md:text-5xl">
-            Pergunte qualquer coisa sobre rotas, GPS e motociclismo
-          </h1>
+          <p className="text-sm font-semibold uppercase tracking-wider text-accent">FAQ</p>
+          <h1 className="mt-2 text-4xl font-bold md:text-5xl">Perguntas Frequentes</h1>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            Roteiros, dicas de viagem, equipamentos, GPS Garmin, manutenção e segurança.
-            Faça sua pergunta e a IA responde em segundos.
+            Roteiros, dicas de viagem, equipamentos, GPS Garmin, manutenção e segurança —
+            respostas rápidas para as dúvidas mais comuns.
           </p>
-
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void handleAsk();
-            }}
-            className="mt-6 flex max-w-2xl flex-col gap-2 sm:flex-row"
-          >
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ex.: Melhor roteiro de moto em Minas Gerais?"
-                className="h-12 pl-10"
-                disabled={loading}
-              />
-            </div>
-            <Button type="submit" size="lg" disabled={loading} className="h-12">
-              {loading ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Consultando...
-                </>
-              ) : (
-                <>
-                  <Sparkles className="mr-2 h-4 w-4" /> Perguntar
-                </>
-              )}
-            </Button>
-          </form>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            {SUGGESTED.map((s) => (
-              <button
-                key={s}
-                onClick={() => void handleAsk(s)}
-                disabled={loading}
-                className="rounded-full border border-border bg-card px-3 py-1.5 text-xs text-foreground/80 transition-colors hover:border-primary hover:text-primary disabled:opacity-50"
-              >
-                {s}
-              </button>
-            ))}
-          </div>
         </div>
       </section>
 
       <section className="container mx-auto px-4 py-12">
-        {(loading || answer) && (
-          <Card className="mb-10 border-primary/30 bg-primary/5">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Sparkles className="h-4 w-4 text-primary" /> Resposta da IA
-              </CardTitle>
-              {askedQuestion && (
-                <p className="text-sm font-medium text-foreground/80">"{askedQuestion}"</p>
-              )}
-            </CardHeader>
-            <CardContent>
-              {loading ? (
-                <div className="flex items-center gap-2 text-muted-foreground">
-                  <Loader2 className="h-4 w-4 animate-spin" /> Gerando resposta...
-                </div>
-              ) : (
-                <div className="whitespace-pre-line text-sm leading-relaxed text-foreground/90">
-                  {answer}
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        )}
-
         <div className="mb-4 flex items-center gap-2">
           <MessageSquare className="h-5 w-5 text-primary" />
           <h2 className="text-2xl font-bold">Perguntas frequentes</h2>
