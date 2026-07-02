@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, ShieldCheck, BookOpen, Route as RouteIcon, Download, Upload, MessageSquare, Globe } from "lucide-react";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, Lightbulb, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MapCard } from "@/components/MapCard";
-import { PostCard } from "@/components/PostCard";
 import { maps } from "@/data/maps";
-import { posts } from "@/data/posts";
+import { dicaDoDia } from "@/data/dicaDoDia";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 import imgGps from "@/assets/img_gps.png.asset.json";
@@ -201,28 +200,42 @@ function Index() {
         </div>
       </section>
 
-      {/* TIPS PREVIEW */}
+      {/* DICA DO DIA */}
       <section className="bg-secondary/30 py-20">
         <div className="container mx-auto px-4">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-accent">Blog</p>
-              <h2 className="mt-1 text-3xl font-bold md:text-4xl">Dicas & Tutoriais</h2>
-              <p className="mt-2 max-w-xl text-muted-foreground">
-                Artigos completos sobre manutenção, viagens e resolução de problemas no seu Garmin.
-              </p>
+          <div className="mb-8">
+            <p className="text-sm font-semibold uppercase tracking-wider text-accent">Novidade</p>
+            <h2 className="mt-1 text-3xl font-bold md:text-4xl">Dica do Dia</h2>
+            <p className="mt-2 max-w-xl text-muted-foreground">
+              Um guia prático toda semana para tirar mais do seu GPS Garmin.
+            </p>
+          </div>
+
+          <Link
+            to="/dica-do-dia"
+            className="group block overflow-hidden rounded-2xl border border-border bg-card shadow transition-shadow hover:shadow-lg"
+          >
+            <div className="grid gap-0 md:grid-cols-[auto_1fr]">
+              <div className="flex items-center justify-center bg-[image:var(--gradient-primary)] p-10 text-primary-foreground md:w-64">
+                <Lightbulb className="h-16 w-16" />
+              </div>
+              <div className="p-8 md:p-10">
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <CalendarDays className="h-3.5 w-3.5" />
+                  {new Date(dicaDoDia.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}
+                </div>
+                <h3 className="mt-2 text-xl font-bold text-foreground md:text-2xl">
+                  {dicaDoDia.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
+                  {dicaDoDia.excerpt}
+                </p>
+                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
+                  Ler dica completa <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
             </div>
-            <Button asChild variant="ghost" className="text-primary">
-              <Link to="/dicas">
-                Ver blog <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {posts.slice(0, 6).map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
-          </div>
+          </Link>
         </div>
       </section>
 
