@@ -152,6 +152,7 @@ function RootComponent() {
           <Footer />
         </div>
         <Toaster />
+        <InstallPrompt />
       </AuthProvider>
     </QueryClientProvider>
   );
