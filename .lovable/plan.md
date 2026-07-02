@@ -1,35 +1,51 @@
-## Objetivo
-As perguntas do FAQ estão falhando com `402 Payment Required` porque os créditos do gateway de IA da Lovable acabaram. Para tornar 100% gratuito, vou trocar o provedor pela **API pública do Google AI Studio (Gemini)**, que tem **tier gratuito generoso** (15 requisições/min, 1500/dia no `gemini-2.0-flash`) sem custo nenhum.
 
-## Como funciona (passo a passo para o usuário)
-1. Você acessa https://aistudio.google.com/apikey (login com qualquer conta Google).
-2. Clica em "Create API key" → copia a chave (começa com `AIza...`).
-3. Cola a chave quando eu pedir; ela fica guardada como segredo `GEMINI_API_KEY` no backend (nunca exposta no navegador).
-4. Pronto — perguntas ilimitadas dentro do tier gratuito, sem consumir créditos Lovable.
+## Escopo
 
-## O que vou alterar no código
+Cinco mudanças no site GPS Rotas e Dicas:
 
-### 1. Backend — `src/lib/faq.functions.ts`
-- Remover a dependência do `LOVABLE_API_KEY` / `ai-gateway.server.ts`.
-- Chamar diretamente o endpoint público do Google:
-  `POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=GEMINI_API_KEY`
-- Manter o mesmo system prompt (especialista em motociclismo / GPS / roteiros) e o mesmo formato de retorno `{ answer: string }`, para o frontend não precisar mudar.
-- Tratar erros específicos do Google (`429` = limite por minuto, `403` = chave inválida) com mensagens claras.
+1. **Blog em página separada** — remover a seção "Dicas & Tutoriais" (posts) da Home. Blog fica acessível apenas em `/dicas` (rota já existente) via menu.
 
-### 2. Frontend — `src/routes/faq.tsx`
-- Pequeno ajuste nas mensagens de erro do toast para refletir os novos códigos (429 do Google = "muitas perguntas, aguarde 1 minuto"; 403 = "chave inválida").
-- Nenhuma mudança visual.
+2. **Nova seção "Dica do dia"**
+   - Nova rota `/dica-do-dia` com o conteúdo completo do PDF anexado (Guia de Soluções para Lentidão no Garmin BMW Motorrad Navigator VI).
+   - Estrutura editorial: hero com título, subtítulo e data; corpo em seções (Causas Comuns, Soluções — Limpeza de Dados, Atualização, Cartão SD, Recálculo, Master Reset, Considerações Finais) usando tipografia e cards do design system atual.
+   - Card resumido na Home (substituindo o espaço antes ocupado pelo blog) com título, prévia e link "Ler dica completa →".
+   - Item "Dica do Dia" adicionado ao Header (nav principal) e Footer.
+   - Dados em `src/data/dicaDoDia.ts` (estrutura pronta para receber futuras dicas — apenas a mais recente é exibida).
 
-### 3. Segredo
-- Adicionar `GEMINI_API_KEY` via fluxo seguro de secrets (após sua confirmação).
+3. **Retirar consumo de crédito de IA**
+   - Remover o formulário "Pergunte qualquer coisa" e o bloco "Resposta da IA" em `/faq`.
+   - Manter apenas o accordion "Perguntas Frequentes" (lista estática já existente).
+   - Renomear no menu de "FAQ/IA" para apenas **"FAQ"**.
+   - Excluir `src/lib/faq.functions.ts`, `src/lib/ai-gateway.server.ts` e a dependência `@ai-sdk/openai-compatible` de `package.json`.
+   - Confirmar que nenhuma outra rota chama `askFaq` ou usa o AI Gateway.
 
-### 4. Limpeza
-- `src/lib/ai-gateway.server.ts` deixa de ser usado pelo FAQ. Vou mantê-lo no projeto (não remover) caso outra parte futura queira voltar a usar o gateway Lovable.
+4. **PWA instalável** (manifest-only — sem service worker/offline, conforme diretrizes)
+   - Ícone: usar a imagem enviada agora (favgps-2.png — pin com bússola azul/verde) como logo principal do PWA.
+   - Gerar ícones 192×192, 512×512 e 512×512 "maskable" a partir dela e salvar em `public/`.
+   - Criar `public/manifest.webmanifest` com: `name` "GPS Rotas e Dicas", `short_name` "GPS Rotas", `start_url` "/", `scope` "/", `display: "standalone"`, `background_color` e `theme_color` alinhados ao verde/azul da marca, `orientation: "portrait"`, e array `icons` com os três tamanhos.
+   - Registrar em `src/routes/__root.tsx` (dentro de `head().links` / `meta`):
+     - `<link rel="manifest" href="/manifest.webmanifest">`
+     - `<link rel="apple-touch-icon" href="/apple-touch-icon.png">` (180×180)
+     - `<meta name="theme-color" content="...">`
+     - `<meta name="apple-mobile-web-app-capable" content="yes">`
+     - `<meta name="apple-mobile-web-app-title" content="GPS Rotas">`
+   - Atualizar o favicon do site com o mesmo ícone (remover `public/favicon.ico` padrão da Lovable).
 
-## Alternativas consideradas (não recomendadas)
-- **Comprar créditos Lovable AI**: funciona, mas não é gratuito.
-- **Respostas estáticas sem IA**: gratuito, mas perde a busca livre que você pediu antes.
-- **Outros provedores grátis** (Groq, OpenRouter free): exigem cadastro igual; Google AI Studio é o mais simples e estável em português.
+5. **Prompt de instalação amigável**
+   - Novo componente `InstallPrompt.tsx` renderizado no `__root`.
+   - **Chrome/Android/desktop**: captura o evento `beforeinstallprompt`, guarda em estado, exibe um card fixo no rodapé (não modal bloqueante) com o ícone, texto curto "Instale o app GPS Rotas na sua tela inicial" e botões **Instalar** / **Agora não**. Botão dispara `prompt()`.
+   - **iOS/Safari**: detecta iOS + Safari + não-standalone e exibe um card equivalente com instruções ilustradas ("Toque em Compartilhar → Adicionar à Tela de Início"), pois o iOS não emite `beforeinstallprompt`.
+   - Dismiss persistido em `localStorage` por 30 dias; oculto quando o app já roda em `display-mode: standalone`.
 
-## Próximo passo
-Se aprovar este plano, ao entrar em modo build eu já peço a `GEMINI_API_KEY` pelo fluxo seguro e faço as alterações acima.
+## Fora do escopo
+
+- Modo offline / cache / service worker (usuário não pediu; PWA fica apenas instalável, como orienta a documentação da plataforma).
+- Push notifications.
+- Alterações em Mapas, Rotas, Comunidade, Modelos, Suporte, Contato.
+
+## Detalhes técnicos
+
+- **Arquivos criados**: `src/routes/dica-do-dia.tsx`, `src/data/dicaDoDia.ts`, `src/components/InstallPrompt.tsx`, `public/manifest.webmanifest`, `public/icon-192.png`, `public/icon-512.png`, `public/icon-maskable-512.png`, `public/apple-touch-icon.png`, `public/favicon.png`.
+- **Arquivos editados**: `src/routes/index.tsx` (remove grid de posts, adiciona card Dica do Dia), `src/routes/faq.tsx` (remove UI de IA), `src/components/Header.tsx` (renomeia "FAQ/IA" → "FAQ", adiciona "Dica do Dia"), `src/components/Footer.tsx` (adiciona link Dica do Dia), `src/routes/__root.tsx` (manifest, theme-color, apple tags, InstallPrompt, favicon novo), `package.json` (remove `@ai-sdk/openai-compatible`).
+- **Arquivos deletados**: `src/lib/faq.functions.ts`, `src/lib/ai-gateway.server.ts`, `public/favicon.ico`.
+- **Ícones**: gerados a partir de `user-uploads://favgps-2.png` via imagegen edit (mantém a arte, apenas redimensiona e cria variação maskable com padding seguro).
