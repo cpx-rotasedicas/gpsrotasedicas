@@ -11,7 +11,6 @@ import {
   MessageSquare,
   Route,
   Users,
-  Cpu,
   Lightbulb,
 } from "lucide-react";
 import logo from "@/assets/logo.png.asset.json";
@@ -20,7 +19,6 @@ const navGroup1 = [
   { to: "/", label: "Home", icon: Home },
   { to: "/mapas", label: "Mapas", icon: Map },
   { to: "/rotas", label: "Rotas GPX", icon: Route },
-  { to: "/modelos", label: "Modelos de GPS", icon: Cpu },
 ];
 
 const navGroup2 = [

@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ModelosRouteImport } from './routes/modelos'
 import { Route as MapasRouteImport } from './routes/mapas'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as DicaDoDiaRouteImport } from './routes/dica-do-dia'
@@ -23,7 +22,6 @@ import { Route as RotasIndexRouteImport } from './routes/rotas.index'
 import { Route as DicasIndexRouteImport } from './routes/dicas.index'
 import { Route as RotasSlugRouteImport } from './routes/rotas.$slug'
 import { Route as DicasSlugRouteImport } from './routes/dicas.$slug'
-import { Route as ApiGpsModelRouteImport } from './routes/api/gps-model'
 import { Route as ApiExtractRouteRouteImport } from './routes/api/extract-route'
 
 const SuporteRoute = SuporteRouteImport.update({
@@ -34,11 +32,6 @@ const SuporteRoute = SuporteRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ModelosRoute = ModelosRouteImport.update({
-  id: '/modelos',
-  path: '/modelos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapasRoute = MapasRouteImport.update({
@@ -96,11 +89,6 @@ const DicasSlugRoute = DicasSlugRouteImport.update({
   path: '/dicas/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiGpsModelRoute = ApiGpsModelRouteImport.update({
-  id: '/api/gps-model',
-  path: '/api/gps-model',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiExtractRouteRoute = ApiExtractRouteRouteImport.update({
   id: '/api/extract-route',
   path: '/api/extract-route',
@@ -115,11 +103,9 @@ export interface FileRoutesByFullPath {
   '/dica-do-dia': typeof DicaDoDiaRoute
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
-  '/modelos': typeof ModelosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
-  '/api/gps-model': typeof ApiGpsModelRoute
   '/dicas/$slug': typeof DicasSlugRoute
   '/rotas/$slug': typeof RotasSlugRoute
   '/dicas/': typeof DicasIndexRoute
@@ -133,11 +119,9 @@ export interface FileRoutesByTo {
   '/dica-do-dia': typeof DicaDoDiaRoute
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
-  '/modelos': typeof ModelosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
-  '/api/gps-model': typeof ApiGpsModelRoute
   '/dicas/$slug': typeof DicasSlugRoute
   '/rotas/$slug': typeof RotasSlugRoute
   '/dicas': typeof DicasIndexRoute
@@ -152,11 +136,9 @@ export interface FileRoutesById {
   '/dica-do-dia': typeof DicaDoDiaRoute
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
-  '/modelos': typeof ModelosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
-  '/api/gps-model': typeof ApiGpsModelRoute
   '/dicas/$slug': typeof DicasSlugRoute
   '/rotas/$slug': typeof RotasSlugRoute
   '/dicas/': typeof DicasIndexRoute
@@ -172,11 +154,9 @@ export interface FileRouteTypes {
     | '/dica-do-dia'
     | '/faq'
     | '/mapas'
-    | '/modelos'
     | '/sitemap.xml'
     | '/suporte'
     | '/api/extract-route'
-    | '/api/gps-model'
     | '/dicas/$slug'
     | '/rotas/$slug'
     | '/dicas/'
@@ -190,11 +170,9 @@ export interface FileRouteTypes {
     | '/dica-do-dia'
     | '/faq'
     | '/mapas'
-    | '/modelos'
     | '/sitemap.xml'
     | '/suporte'
     | '/api/extract-route'
-    | '/api/gps-model'
     | '/dicas/$slug'
     | '/rotas/$slug'
     | '/dicas'
@@ -208,11 +186,9 @@ export interface FileRouteTypes {
     | '/dica-do-dia'
     | '/faq'
     | '/mapas'
-    | '/modelos'
     | '/sitemap.xml'
     | '/suporte'
     | '/api/extract-route'
-    | '/api/gps-model'
     | '/dicas/$slug'
     | '/rotas/$slug'
     | '/dicas/'
@@ -227,11 +203,9 @@ export interface RootRouteChildren {
   DicaDoDiaRoute: typeof DicaDoDiaRoute
   FaqRoute: typeof FaqRoute
   MapasRoute: typeof MapasRoute
-  ModelosRoute: typeof ModelosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuporteRoute: typeof SuporteRoute
   ApiExtractRouteRoute: typeof ApiExtractRouteRoute
-  ApiGpsModelRoute: typeof ApiGpsModelRoute
   DicasSlugRoute: typeof DicasSlugRoute
   RotasSlugRoute: typeof RotasSlugRoute
   DicasIndexRoute: typeof DicasIndexRoute
@@ -252,13 +226,6 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/modelos': {
-      id: '/modelos'
-      path: '/modelos'
-      fullPath: '/modelos'
-      preLoaderRoute: typeof ModelosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mapas': {
@@ -338,13 +305,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DicasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/gps-model': {
-      id: '/api/gps-model'
-      path: '/api/gps-model'
-      fullPath: '/api/gps-model'
-      preLoaderRoute: typeof ApiGpsModelRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/extract-route': {
       id: '/api/extract-route'
       path: '/api/extract-route'
@@ -363,11 +323,9 @@ const rootRouteChildren: RootRouteChildren = {
   DicaDoDiaRoute: DicaDoDiaRoute,
   FaqRoute: FaqRoute,
   MapasRoute: MapasRoute,
-  ModelosRoute: ModelosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuporteRoute: SuporteRoute,
   ApiExtractRouteRoute: ApiExtractRouteRoute,
-  ApiGpsModelRoute: ApiGpsModelRoute,
   DicasSlugRoute: DicasSlugRoute,
   RotasSlugRoute: RotasSlugRoute,
   DicasIndexRoute: DicasIndexRoute,

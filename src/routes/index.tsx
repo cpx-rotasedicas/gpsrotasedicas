@@ -297,12 +297,12 @@ function Index() {
               <MapPin className="mb-4 h-10 w-10" />
               <h2 className="text-2xl font-bold md:text-3xl">Não sabe por onde começar?</h2>
               <p className="mt-2 text-primary-foreground/85">
-                Veja os modelos compatíveis ou fale com a gente — respondemos rápido.
+                Veja os mapas disponíveis ou fale com a gente — respondemos rápido.
               </p>
             </div>
             <div className="flex gap-3">
               <Button asChild size="lg" variant="secondary">
-                <Link to="/modelos">Ver modelos</Link>
+                <Link to="/mapas">Ver mapas</Link>
               </Button>
               <Button asChild size="lg" className="bg-green-600 text-white hover:bg-green-700">
                 <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">

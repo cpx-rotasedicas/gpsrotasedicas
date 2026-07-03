@@ -4,7 +4,7 @@ import { posts } from "@/data/posts";
 
 const BASE_URL = "";
 
-const staticPaths = ["/", "/mapas", "/dicas", "/modelos", "/suporte", "/contato"];
+const staticPaths = ["/", "/mapas", "/dicas", "/suporte", "/contato"];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
