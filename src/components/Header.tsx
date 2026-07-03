@@ -41,9 +41,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-lg">
-      <div className="container mx-auto grid h-20 grid-cols-[auto_1fr_auto] items-center gap-4 px-4">
+      <div className="container mx-auto grid h-24 grid-cols-[auto_1fr_auto] items-center gap-4 px-4 md:h-28">
         <Link to="/" className="flex items-center" resetScroll={true} activeOptions={{ exact: true }}>
-          <img src={logoMobile.url} alt="GPS Rotas e Dicas" className="h-14 w-auto object-contain sm:h-16" />
+          <img src={logoMobile.url} alt="GPS Rotas e Dicas" className="h-16 w-auto object-contain sm:h-20 md:h-24" />
         </Link>
 
         <nav className="hidden items-center justify-center gap-1 lg:flex">
@@ -51,8 +51,8 @@ export function Header() {
             <Link
               key={item.to}
               to={item.to}
-              className="whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary"
-              activeProps={{ className: "whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold text-primary bg-secondary" }}
+              className="whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary"
+              activeProps={{ className: "whitespace-nowrap rounded-md px-3 py-2 text-base font-semibold text-primary bg-secondary" }}
               activeOptions={{ exact: item.to === "/" }}
             >
               {item.label}
