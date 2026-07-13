@@ -585,6 +585,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
 
   async function handleFile(f: File | null) {
     setFile(f);
+    setFilePoints(0);
     setAutoImagePath(null);
     setPlaces([]);
     if (!f) return;
