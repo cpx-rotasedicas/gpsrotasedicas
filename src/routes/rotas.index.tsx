@@ -551,6 +551,29 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     vehicle: "moto" as Vehicle,
   });
   const [file, setFile] = useState<File | null>(null);
+  const [filePoints, setFilePoints] = useState<number>(0);
+
+  function downloadSelectedFile() {
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function clearSelectedFile() {
+    setFile(null);
+    setFilePoints(0);
+    setPlaces([]);
+    setAutoImagePath(null);
+    setForm((s) => ({ ...s, distance_km: "", elevation_m: "" }));
+    const input = document.getElementById("file") as HTMLInputElement | null;
+    if (input) input.value = "";
+  }
   const [photo, setPhoto] = useState<File | null>(null);
 
   function update<K extends keyof typeof form>(k: K, v: string) {
