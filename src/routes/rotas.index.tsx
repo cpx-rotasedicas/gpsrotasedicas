@@ -551,14 +551,41 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     vehicle: "moto" as Vehicle,
   });
   const [file, setFile] = useState<File | null>(null);
+  const [filePoints, setFilePoints] = useState<number>(0);
+
+  function downloadSelectedFile() {
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function clearSelectedFile() {
+    setFile(null);
+    setFilePoints(0);
+    setPlaces([]);
+    setAutoImagePath(null);
+    setForm((s) => ({ ...s, distance_km: "", elevation_m: "" }));
+    const input = document.getElementById("file") as HTMLInputElement | null;
+    if (input) input.value = "";
+  }
   const [photo, setPhoto] = useState<File | null>(null);
 
   function update<K extends keyof typeof form>(k: K, v: string) {
     setForm((f) => ({ ...f, [k]: v }));
   }
 
+
+
+
   async function handleFile(f: File | null) {
     setFile(f);
+    setFilePoints(0);
     setAutoImagePath(null);
     setPlaces([]);
     if (!f) return;
@@ -582,6 +609,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         elevation_m: String(stats.elevation_m),
         title: s.title || (f.name.replace(/\.(gpx|kml)$/i, "").slice(0, 80)),
       }));
+      setFilePoints(stats.points.length);
 
       // Call AI extraction (map image + places + summary)
       const sample = downsample(stats.points, 80);
@@ -737,7 +765,34 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
               ))}
             </div>
           )}
+          {file && (
+            <div className="mt-3 rounded-md border border-border bg-muted/40 p-3 text-sm">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="truncate font-medium" title={file.name}>{file.name}</div>
+                  <div className="mt-1 text-xs text-muted-foreground">
+                    {(file.size / 1024).toFixed(1)} KB · {file.name.toLowerCase().endsWith(".kml") ? "KML" : "GPX"}
+                    {filePoints > 0 && ` · ${filePoints} pontos`}
+                    {form.distance_km && ` · ${form.distance_km} km`}
+                    {form.elevation_m && ` · ${form.elevation_m} m`}
+                  </div>
+                </div>
+                <div className="flex shrink-0 gap-2">
+                  <Button type="button" size="sm" variant="secondary" onClick={downloadSelectedFile}>
+                    <Download className="mr-1 h-4 w-4" /> Baixar
+                  </Button>
+                  <Button type="button" size="sm" variant="ghost" onClick={clearSelectedFile} aria-label="Trocar arquivo">
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Baixe para conferir se é o arquivo correto antes de publicar.
+              </p>
+            </div>
+          )}
         </div>
+
 
         <div>
           <Label htmlFor="title">Título *</Label>
