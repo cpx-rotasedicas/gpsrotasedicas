@@ -773,8 +773,6 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
                   <div className="mt-1 text-xs text-muted-foreground">
                     {(file.size / 1024).toFixed(1)} KB · {file.name.toLowerCase().endsWith(".kml") ? "KML" : "GPX"}
                     {filePoints > 0 && ` · ${filePoints} pontos`}
-                    {form.distance_km && ` · ${form.distance_km} km`}
-                    {form.elevation_m && ` · ${form.elevation_m} m`}
                   </div>
                 </div>
                 <div className="flex shrink-0 gap-2">
@@ -786,6 +784,18 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
                   </Button>
                 </div>
               </div>
+              {(form.distance_km || form.elevation_m) && (
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <div className="rounded-md bg-background p-2 text-center">
+                    <div className="text-xs uppercase tracking-wide text-muted-foreground">Distância</div>
+                    <div className="text-lg font-semibold">{form.distance_km || "—"} km</div>
+                  </div>
+                  <div className="rounded-md bg-background p-2 text-center">
+                    <div className="text-xs uppercase tracking-wide text-muted-foreground">Elevação</div>
+                    <div className="text-lg font-semibold">{form.elevation_m || "—"} m</div>
+                  </div>
+                </div>
+              )}
               <p className="mt-2 text-xs text-muted-foreground">
                 Baixe para conferir se é o arquivo correto antes de publicar.
               </p>
