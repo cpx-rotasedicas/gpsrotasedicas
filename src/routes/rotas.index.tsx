@@ -579,7 +579,8 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
   function update<K extends keyof typeof form>(k: K, v: string) {
     setForm((f) => ({ ...f, [k]: v }));
   }
-      setFilePoints(stats.points.length);
+
+
 
 
   async function handleFile(f: File | null) {
