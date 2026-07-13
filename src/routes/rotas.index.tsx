@@ -609,6 +609,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         elevation_m: String(stats.elevation_m),
         title: s.title || (f.name.replace(/\.(gpx|kml)$/i, "").slice(0, 80)),
       }));
+      setFilePoints(stats.points.length);
 
       // Call AI extraction (map image + places + summary)
       const sample = downsample(stats.points, 80);
