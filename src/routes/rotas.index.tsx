@@ -765,7 +765,34 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
               ))}
             </div>
           )}
+          {file && (
+            <div className="mt-3 rounded-md border border-border bg-muted/40 p-3 text-sm">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="truncate font-medium" title={file.name}>{file.name}</div>
+                  <div className="mt-1 text-xs text-muted-foreground">
+                    {(file.size / 1024).toFixed(1)} KB · {file.name.toLowerCase().endsWith(".kml") ? "KML" : "GPX"}
+                    {filePoints > 0 && ` · ${filePoints} pontos`}
+                    {form.distance_km && ` · ${form.distance_km} km`}
+                    {form.elevation_m && ` · ${form.elevation_m} m`}
+                  </div>
+                </div>
+                <div className="flex shrink-0 gap-2">
+                  <Button type="button" size="sm" variant="secondary" onClick={downloadSelectedFile}>
+                    <Download className="mr-1 h-4 w-4" /> Baixar
+                  </Button>
+                  <Button type="button" size="sm" variant="ghost" onClick={clearSelectedFile} aria-label="Trocar arquivo">
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Baixe para conferir se é o arquivo correto antes de publicar.
+              </p>
+            </div>
+          )}
         </div>
+
 
         <div>
           <Label htmlFor="title">Título *</Label>
