@@ -18,7 +18,7 @@ export const dicaDoDia: Dica = {
   title: "Guia de Soluções para Lentidão no Garmin BMW Motorrad Navigator VI",
   subtitle:
     "Causas comuns e passo a passo para otimizar o desempenho do seu GPS ao calcular rotas.",
-  date: new Date().toISOString(),
+  date: "2026-07-14T00:00:00.000Z",
   excerpt:
     "É frustrante quando o Navigator VI fica lento ao calcular rotas. Veja as causas mais comuns — excesso de dados, software desatualizado, cartão SD, configurações agressivas — e como resolver cada uma delas.",
   sections: [
