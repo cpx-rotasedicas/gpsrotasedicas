@@ -468,14 +468,6 @@ function RotasPage() {
                     >
                       <WhatsAppIcon className="h-3 w-3" /> Compartilhar
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => void shareRouteLink(r)}
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#25D366] text-[#25D366] transition-colors hover:bg-[#25D366] hover:text-white"
-                      title="Compartilhar rota"
-                    >
-                      <Share2 className="h-4 w-4" />
-                    </button>
                   </div>
                   {r.description && (
                     <CardDescription className="hidden line-clamp-2 sm:block">{r.description}</CardDescription>
