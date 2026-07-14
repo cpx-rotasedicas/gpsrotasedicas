@@ -12,6 +12,7 @@ import {
   X,
   Bike,
   Car,
+  Share2,
 } from "lucide-react";
 
 
