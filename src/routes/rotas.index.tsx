@@ -14,7 +14,7 @@ import {
   Car,
 } from "lucide-react";
 
-import { generateShareCard } from "@/lib/shareCard";
+
 
 type Vehicle = "moto" | "bike" | "carro";
 
