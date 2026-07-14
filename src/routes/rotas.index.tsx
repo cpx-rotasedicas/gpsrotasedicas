@@ -199,7 +199,7 @@ function RotasPage() {
     await downloadRouteAs(path, slug, fmt);
   }
 
-  async function shareRouteOnWhatsApp(r: RouteWithImage) {
+  async function shareRouteLink(r: RouteWithImage) {
     const url = `${window.location.origin}/rotas/${r.slug}`;
     try {
       if (navigator.share) {
