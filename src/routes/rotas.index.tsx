@@ -401,13 +401,23 @@ function RotasPage() {
                   </div>
                 </div>
                 <CardHeader className="pb-2 sm:pb-6">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                    {r.region && (
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3 w-3" /> {r.region}
-                      </span>
-                    )}
-                    {r.difficulty && <Badge variant="secondary">{r.difficulty}</Badge>}
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      {r.region && (
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="h-3 w-3" /> {r.region}
+                        </span>
+                      )}
+                      {r.difficulty && <Badge variant="secondary">{r.difficulty}</Badge>}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void shareRouteLink(r)}
+                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#25D366] text-[#25D366] transition-colors hover:bg-[#25D366] hover:text-white"
+                      title="Compartilhar rota"
+                    >
+                      <Share2 className="h-4 w-4" />
+                    </button>
                   </div>
                   <CardTitle className="mt-2 text-base sm:text-lg">
                     <Link to="/rotas/$slug" params={{ slug: r.slug }} className="hover:text-primary">
