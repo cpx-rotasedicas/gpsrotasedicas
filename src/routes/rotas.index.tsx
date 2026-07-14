@@ -199,37 +199,21 @@ function RotasPage() {
   }
 
   async function shareRouteOnWhatsApp(r: RouteWithImage) {
+    const url = `${window.location.origin}/rotas/${r.slug}`;
     try {
-      const blob = await generateShareCard({
-        title: r.title,
-        region: r.region,
-        difficulty: r.difficulty,
-        distanceKm: r.distance_km ?? undefined,
-        elevationM: r.elevation_m ?? undefined,
-        author: r.author_name,
-        rating: r.avg_rating || undefined,
-        ratingCount: r.rating_count || undefined,
-        imageUrl: r.image_url ?? undefined,
-        brand: "gpsrotasedicas.com.br",
-        url: `${window.location.origin}/rotas/${r.slug}`,
-      });
-
-      const file = new File([blob], `${r.slug}-rota.png`, { type: "image/png" });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      if (navigator.share) {
         await navigator.share({
-          files: [file],
           title: r.title,
-          text: `${r.title} — ${r.distance_km ? r.distance_km + " km" : ""} ${r.elevation_m ? "↑ " + r.elevation_m + " m" : ""}\n${window.location.origin}/rotas/${r.slug}`,
+          url,
         });
         return;
       }
     } catch (e) {
+      if (e instanceof Error && e.name === "AbortError") return;
       console.error(e);
     }
 
-    const text = `${r.title}\n${r.distance_km ? r.distance_km + " km" : ""} ${r.elevation_m ? "↑ " + r.elevation_m + " m" : ""}\n${window.location.origin}/rotas/${r.slug}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    window.open(`https://wa.me/?text=${encodeURIComponent(url)}`, "_blank");
   }
 
 
