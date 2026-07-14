@@ -14,7 +14,7 @@ import {
   Car,
 } from "lucide-react";
 
-import { generateShareCard } from "@/lib/shareCard";
+
 
 type Vehicle = "moto" | "bike" | "carro";
 
@@ -199,37 +199,21 @@ function RotasPage() {
   }
 
   async function shareRouteOnWhatsApp(r: RouteWithImage) {
+    const url = `${window.location.origin}/rotas/${r.slug}`;
     try {
-      const blob = await generateShareCard({
-        title: r.title,
-        region: r.region,
-        difficulty: r.difficulty,
-        distanceKm: r.distance_km ?? undefined,
-        elevationM: r.elevation_m ?? undefined,
-        author: r.author_name,
-        rating: r.avg_rating || undefined,
-        ratingCount: r.rating_count || undefined,
-        imageUrl: r.image_url ?? undefined,
-        brand: "gpsrotasedicas.com.br",
-        url: `${window.location.origin}/rotas/${r.slug}`,
-      });
-
-      const file = new File([blob], `${r.slug}-rota.png`, { type: "image/png" });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      if (navigator.share) {
         await navigator.share({
-          files: [file],
           title: r.title,
-          text: `${r.title} — ${r.distance_km ? r.distance_km + " km" : ""} ${r.elevation_m ? "↑ " + r.elevation_m + " m" : ""}\n${window.location.origin}/rotas/${r.slug}`,
+          url,
         });
         return;
       }
     } catch (e) {
+      if (e instanceof Error && e.name === "AbortError") return;
       console.error(e);
     }
 
-    const text = `${r.title}\n${r.distance_km ? r.distance_km + " km" : ""} ${r.elevation_m ? "↑ " + r.elevation_m + " m" : ""}\n${window.location.origin}/rotas/${r.slug}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    window.open(`https://wa.me/?text=${encodeURIComponent(url)}`, "_blank");
   }
 
 
@@ -464,6 +448,14 @@ function RotasPage() {
                       className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground hover:bg-secondary/80"
                     >
                       <MessageSquare className="h-3 w-3" /> Comentar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void shareRouteOnWhatsApp(r)}
+                      className="inline-flex items-center gap-1 rounded-full bg-[#25D366] px-2 py-0.5 text-xs font-medium text-white hover:bg-[#128C7E]"
+                      title="Compartilhar rota no WhatsApp"
+                    >
+                      <WhatsAppIcon className="h-3 w-3" /> Compartilhar
                     </button>
                   </div>
                   {r.description && (
