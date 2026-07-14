@@ -449,6 +449,14 @@ function RotasPage() {
                     >
                       <MessageSquare className="h-3 w-3" /> Comentar
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => void shareRouteOnWhatsApp(r)}
+                      className="inline-flex items-center gap-1 rounded-full bg-[#25D366] px-2 py-0.5 text-xs font-medium text-white hover:bg-[#128C7E]"
+                      title="Compartilhar rota no WhatsApp"
+                    >
+                      <WhatsAppIcon className="h-3 w-3" /> Compartilhar
+                    </button>
                   </div>
                   {r.description && (
                     <CardDescription className="hidden line-clamp-2 sm:block">{r.description}</CardDescription>
