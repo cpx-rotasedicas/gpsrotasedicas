@@ -222,7 +222,9 @@ function Index() {
               <div className="p-8 md:p-10">
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
                   <CalendarDays className="h-3.5 w-3.5" />
-                  {new Date(dicaDoDia.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}
+                  <span suppressHydrationWarning>
+                    {new Date(dicaDoDia.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}
+                  </span>
                 </div>
                 <h3 className="mt-2 text-xl font-bold text-foreground md:text-2xl">
                   {dicaDoDia.title}
