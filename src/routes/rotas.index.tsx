@@ -201,12 +201,40 @@ function RotasPage() {
 
   async function shareRouteLink(r: RouteWithImage) {
     const url = `${window.location.origin}/rotas/${r.slug}`;
+    const lines = [
+      `🏍️ *${r.title}*`,
+      r.region ? `📍 ${r.region}` : null,
+      [
+        r.distance_km != null ? `🛣️ ${r.distance_km} km` : null,
+        r.elevation_m != null ? `⛰️ ${r.elevation_m} m` : null,
+        r.difficulty ? `⚡ ${r.difficulty}` : null,
+      ]
+        .filter(Boolean)
+        .join("  •  ") || null,
+      "",
+      "✨ Confira essa rota na comunidade GPS Rotas:",
+      `👉 ${url}`,
+    ].filter((l) => l !== null);
+    const text = lines.join("\n");
+
+    // Try native share with the route photo as cover
     try {
+      let files: File[] | undefined;
+      if (r.image_url) {
+        try {
+          const res = await fetch(r.image_url);
+          const blob = await res.blob();
+          const ext = (blob.type.split("/")[1] || "jpg").split("+")[0];
+          const file = new File([blob], `${r.slug}.${ext}`, { type: blob.type || "image/jpeg" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            files = [file];
+          }
+        } catch {
+          // ignore image fetch errors, share text-only
+        }
+      }
       if (navigator.share) {
-        await navigator.share({
-          title: r.title,
-          url,
-        });
+        await navigator.share(files ? { title: r.title, text, url, files } : { title: r.title, text, url });
         return;
       }
     } catch (e) {
@@ -214,7 +242,7 @@ function RotasPage() {
       console.error(e);
     }
 
-    window.open(`https://wa.me/?text=${encodeURIComponent(url)}`, "_blank");
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   }
 
 
