@@ -201,12 +201,40 @@ function RotasPage() {
 
   async function shareRouteLink(r: RouteWithImage) {
     const url = `${window.location.origin}/rotas/${r.slug}`;
+    const lines = [
+      `🏍️ *${r.title}*`,
+      r.region ? `📍 ${r.region}` : null,
+      [
+        r.distance_km != null ? `🛣️ ${r.distance_km} km` : null,
+        r.elevation_m != null ? `⛰️ ${r.elevation_m} m` : null,
+        r.difficulty ? `⚡ ${r.difficulty}` : null,
+      ]
+        .filter(Boolean)
+        .join("  •  ") || null,
+      "",
+      "✨ Confira essa rota na comunidade GPS Rotas:",
+      `👉 ${url}`,
+    ].filter((l) => l !== null);
+    const text = lines.join("\n");
+
+    // Try native share with the route photo as cover
     try {
+      let files: File[] | undefined;
+      if (r.image_url) {
+        try {
+          const res = await fetch(r.image_url);
+          const blob = await res.blob();
+          const ext = (blob.type.split("/")[1] || "jpg").split("+")[0];
+          const file = new File([blob], `${r.slug}.${ext}`, { type: blob.type || "image/jpeg" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            files = [file];
+          }
+        } catch {
+          // ignore image fetch errors, share text-only
+        }
+      }
       if (navigator.share) {
-        await navigator.share({
-          title: r.title,
-          url,
-        });
+        await navigator.share(files ? { title: r.title, text, url, files } : { title: r.title, text, url });
         return;
       }
     } catch (e) {
@@ -214,7 +242,7 @@ function RotasPage() {
       console.error(e);
     }
 
-    window.open(`https://wa.me/?text=${encodeURIComponent(url)}`, "_blank");
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
   }
 
 
@@ -225,87 +253,39 @@ function RotasPage() {
 
   return (
     <>
-      {/* COLLABORATION CTA HERO */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary/90 to-accent" />
-        <div className="absolute inset-0 opacity-10">
-          <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="1" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
-          </svg>
-        </div>
-        <div className="relative container mx-auto px-4 py-16 md:py-24">
-          <div className="mx-auto max-w-4xl text-center">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/20 px-4 py-2 text-sm font-medium text-white backdrop-blur-sm">
-              <Sparkles className="h-4 w-4" />
-              Comunidade ativa de viajantes
-            </div>
-            <h1 className="text-4xl font-extrabold leading-tight text-white md:text-6xl">
-              Compartilhe suas rotas.<br />
-              <span className="text-primary-foreground/90">Descubra novos caminhos.</span>
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-white/80 md:text-xl whitespace-pre-line">
-              Junte-se a nós!{"\n"}&nbsp;Envie seus trajetos favoritos para ajudar outros viajantes ou baixe rotas testadas pela comunidade para seu próxima Rolé ou viagem de moto, bike ou carro.
-            </p>
-            <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button
-                size="lg"
-                className="bg-white text-primary hover:bg-white/90 hover:text-primary/90 shadow-lg"
-                onClick={openUploadIfAuth}
-              >
-                <Upload className="mr-2 h-5 w-5" /> Enviar minha rota
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
-                onClick={() => document.getElementById('lista-rotas')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                <RouteIcon className="mr-2 h-5 w-5" /> Explorar rotas
-              </Button>
-            </div>
-            <div className="mt-12 grid gap-6 sm:grid-cols-3">
-              <button
-                type="button"
-                className="rounded-xl bg-white/10 p-6 text-center backdrop-blur-sm transition-colors hover:bg-white/20 cursor-pointer"
-                onClick={openUploadIfAuth}
-              >
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/20">
-                  <Upload className="h-6 w-6 text-white" />
-                </div>
-                <h3 className="font-semibold text-white">Envie</h3>
-                <p className="mt-1 text-sm text-white/70">Compartilhe seus trajetos GPX com fotos e detalhes</p>
-              </button>
-              <button
-                type="button"
-                className="rounded-xl bg-white/10 p-6 text-center backdrop-blur-sm transition-colors hover:bg-white/20 cursor-pointer"
-                onClick={() => document.getElementById('lista-rotas')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/20">
-                  <Download className="h-6 w-6 text-white" />
-                </div>
-                <h3 className="font-semibold text-white">Baixe</h3>
-                <p className="mt-1 text-sm text-white/70">Use rotas da comunidade no seu Garmin ou app GPS</p>
-              </button>
-              <button
-                type="button"
-                className="rounded-xl bg-white/10 p-6 text-center backdrop-blur-sm transition-colors hover:bg-white/20 cursor-pointer"
-                onClick={() => document.getElementById('lista-rotas')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/20">
-                  <MessageSquare className="h-6 w-6 text-white" />
-                </div>
-                <h3 className="font-semibold text-white">Comente</h3>
-                <p className="mt-1 text-sm text-white/70">Troque dicas e experiências sobre cada roteiro</p>
-              </button>
-            </div>
+      {/* COMMUNITY MINI-CTA */}
+      <section className="border-b border-border bg-secondary/30">
+        <div className="container mx-auto px-4 py-6">
+          <div className="mb-3 flex items-center justify-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            <Sparkles className="h-3.5 w-3.5" />
+            Comunidade ativa de viajantes
+          </div>
+          <div className="mx-auto grid max-w-2xl gap-2 sm:grid-cols-3">
+            <button
+              type="button"
+              onClick={openUploadIfAuth}
+              className="flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+            >
+              <Upload className="h-4 w-4 text-primary" /> Envie
+            </button>
+            <button
+              type="button"
+              onClick={() => document.getElementById('lista-rotas')?.scrollIntoView({ behavior: 'smooth' })}
+              className="flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+            >
+              <Download className="h-4 w-4 text-primary" /> Baixe
+            </button>
+            <button
+              type="button"
+              onClick={() => document.getElementById('lista-rotas')?.scrollIntoView({ behavior: 'smooth' })}
+              className="flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+            >
+              <MessageSquare className="h-4 w-4 text-primary" /> Comente
+            </button>
           </div>
         </div>
       </section>
+
 
       {/* HERO */}
       <section className="border-b border-border bg-secondary/40">
