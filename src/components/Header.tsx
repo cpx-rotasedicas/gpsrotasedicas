@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import logoMobile from "@/assets/logo33.png.asset.json";
+import logoMobile from "@/assets/gpsrotas_dicas_logo_v2.png.asset.json";
 import { useAuth } from "@/lib/useAuth";
 
 const nav = [
