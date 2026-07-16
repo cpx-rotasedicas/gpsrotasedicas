@@ -59,15 +59,6 @@ function Index() {
           <div className="absolute inset-0 bg-[image:var(--gradient-hero)]" />
         </div>
         <div className="container relative mx-auto px-4 py-24 md:py-36">
-          <div className="pointer-events-none absolute right-2 top-2 hidden md:block lg:right-6">
-            <Link to="/rotas" className="pointer-events-auto block">
-              <img
-                src={imgGps.url}
-                alt="GPS Garmin exibindo rota"
-                className="w-[200px] lg:w-[280px] origin-top-right drop-shadow-2xl"
-              />
-            </Link>
-          </div>
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
