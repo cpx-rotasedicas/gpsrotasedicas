@@ -232,7 +232,7 @@ function RouteDetail() {
           canvas.toBlob((b) => resolve(b), "image/jpeg", 0.9),
         );
         if (!blob) return null;
-        return new File([blob], `${route.slug}-rota.jpg`, { type: "image/jpeg" });
+        return new File([blob], `${route!.slug}-rota.jpg`, { type: "image/jpeg" });
       } catch {
         return null;
       }
