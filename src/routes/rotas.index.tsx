@@ -200,6 +200,60 @@ function RotasPage() {
     await downloadRouteAs(path, slug, fmt);
   }
 
+  async function buildShareImage(imageUrl: string | null | undefined): Promise<File | null> {
+    try {
+      const loadImg = (src: string) =>
+        new Promise<HTMLImageElement>((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = src;
+        });
+
+      const logo = await loadImg(logoAsset.url);
+      const base = imageUrl ? await loadImg(imageUrl).catch(() => null) : null;
+
+      // Canvas dimensions (WhatsApp preview friendly)
+      const W = 1200;
+      const logoRatio = logo.height / logo.width;
+      const logoW = Math.min(W * 0.6, 720);
+      const logoH = logoW * logoRatio;
+      const logoPad = 32;
+      const logoBandH = Math.round(logoH + logoPad * 2);
+
+      let baseH = 0;
+      if (base) {
+        baseH = Math.round((base.height / base.width) * W);
+      }
+      const H = logoBandH + baseH;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H || logoBandH;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+
+      // White band for logo
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, logoBandH);
+      const lx = (W - logoW) / 2;
+      ctx.drawImage(logo, lx, logoPad, logoW, logoH);
+
+      if (base) {
+        ctx.drawImage(base, 0, logoBandH, W, baseH);
+      }
+
+      const blob: Blob | null = await new Promise((resolve) =>
+        canvas.toBlob((b) => resolve(b), "image/jpeg", 0.9),
+      );
+      if (!blob) return null;
+      return new File([blob], "gpsrotas-share.jpg", { type: "image/jpeg" });
+    } catch {
+      return null;
+    }
+  }
+
   async function shareRouteLink(r: RouteWithImage) {
     const url = `${window.location.origin}/rotas/${r.slug}`;
     const lines = [
@@ -218,21 +272,12 @@ function RotasPage() {
     ].filter((l) => l !== null);
     const text = lines.join("\n");
 
-    // Try native share with the route photo as cover
+    // Try native share with a composed image (logo on top + route photo)
     try {
       let files: File[] | undefined;
-      if (r.image_url) {
-        try {
-          const res = await fetch(r.image_url);
-          const blob = await res.blob();
-          const ext = (blob.type.split("/")[1] || "jpg").split("+")[0];
-          const file = new File([blob], `${r.slug}.${ext}`, { type: blob.type || "image/jpeg" });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            files = [file];
-          }
-        } catch {
-          // ignore image fetch errors, share text-only
-        }
+      const composed = await buildShareImage(r.image_url);
+      if (composed && navigator.canShare && navigator.canShare({ files: [composed] })) {
+        files = [composed];
       }
       if (navigator.share) {
         await navigator.share(files ? { title: r.title, text, url, files } : { title: r.title, text, url });
