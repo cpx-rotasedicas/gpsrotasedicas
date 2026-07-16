@@ -197,28 +197,48 @@ function RouteDetail() {
 
     const text = `🏍️ *${title}*\n\n${details}\n\n🔗 Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
 
-    // Build a modern share card image
-    let cardFile: File | null = null;
-    try {
-      const { generateShareCard } = await import("@/lib/shareCard");
-      const blob = await generateShareCard({
-        title,
-        region: route.region,
-        difficulty: route.difficulty,
-        distanceKm: route.distance_km,
-        elevationM: route.elevation_m,
-        author: route.author_name,
-        rating: avgRating,
-        ratingCount: rated.length || null,
-        imageUrl,
-        url,
-      });
-      cardFile = new File([blob], `${route.slug}-rota.png`, {
-        type: "image/png",
-      });
-    } catch (e) {
-      console.warn("Falha ao gerar card de compartilhamento:", e);
+    // Build shared image: logo band on top + route photo (same as listagem)
+    async function buildShareImage(): Promise<File | null> {
+      try {
+        const loadImg = (src: string) =>
+          new Promise<HTMLImageElement>((resolve, reject) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = src;
+          });
+        const logo = await loadImg(logoAsset.url);
+        const base = imageUrl ? await loadImg(imageUrl).catch(() => null) : null;
+        const W = 1200;
+        const logoRatio = logo.height / logo.width;
+        const logoW = Math.min(W * 0.6, 720);
+        const logoH = logoW * logoRatio;
+        const logoPad = 32;
+        const logoBandH = Math.round(logoH + logoPad * 2);
+        let baseH = 0;
+        if (base) baseH = Math.round((base.height / base.width) * W);
+        const H = logoBandH + baseH;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H || logoBandH;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return null;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, W, logoBandH);
+        ctx.drawImage(logo, (W - logoW) / 2, logoPad, logoW, logoH);
+        if (base) ctx.drawImage(base, 0, logoBandH, W, baseH);
+        const blob: Blob | null = await new Promise((resolve) =>
+          canvas.toBlob((b) => resolve(b), "image/jpeg", 0.9),
+        );
+        if (!blob) return null;
+        return new File([blob], `${route.slug}-rota.jpg`, { type: "image/jpeg" });
+      } catch {
+        return null;
+      }
     }
+
+    const cardFile = await buildShareImage();
 
     // Try Web Share API with the generated card image (mobile/supported browsers).
     if (cardFile && typeof navigator !== "undefined" && "share" in navigator) {
@@ -240,7 +260,7 @@ function RouteDetail() {
       }
     }
 
-    // Desktop fallback: baixa a imagem do card e abre WhatsApp Web com o texto.
+    // Desktop fallback: baixa a imagem e abre WhatsApp Web com o texto.
     if (cardFile) {
       try {
         const objUrl = URL.createObjectURL(cardFile);
@@ -251,9 +271,9 @@ function RouteDetail() {
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
-        toast.success("Card baixado! Anexe no WhatsApp.");
+        toast.success("Imagem baixada! Anexe no WhatsApp.");
       } catch (e) {
-        console.warn("Falha ao baixar card:", e);
+        console.warn("Falha ao baixar imagem:", e);
       }
     }
 
