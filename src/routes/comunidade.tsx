@@ -136,7 +136,7 @@ function ComunidadePage() {
       </header>
 
       {/* WhatsApp group invite */}
-      <section className="mb-10 overflow-hidden rounded-2xl border border-green-600/30 bg-gradient-to-br from-green-600/10 via-green-500/5 to-transparent p-6 md:p-8">
+      <section id="whatsapp-group" className="mb-10 scroll-mt-28 overflow-hidden rounded-2xl border border-green-600/30 bg-gradient-to-br from-green-600/10 via-green-500/5 to-transparent p-6 md:p-8">
         <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-600 text-white shadow-md">
