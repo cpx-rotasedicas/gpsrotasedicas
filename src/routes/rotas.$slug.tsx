@@ -40,7 +40,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { StarRating } from "@/components/StarRating";
-import logoAsset from "@/assets/gpsrotas_dicas_logo_v2.png.asset.json";
+import logoAsset from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
 
 type RouteRow = {
   id: string;
