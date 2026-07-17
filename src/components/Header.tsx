@@ -130,6 +130,13 @@ export function Header() {
                     {item.label}
                   </Link>
                 ))}
+                <a
+                  href={WHATSAPP_GROUP_URL}
+                  onClick={() => setOpen(false)}
+                  className="mt-2 rounded-md bg-green-600 px-3 py-3 text-center text-base font-semibold text-white hover:bg-green-700"
+                >
+                  Grupo WhatsApp
+                </a>
                 {!user && (
                   <Link
                     to="/auth"
