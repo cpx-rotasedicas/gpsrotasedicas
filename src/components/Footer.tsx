@@ -13,7 +13,7 @@ import {
   Users,
   Lightbulb,
 } from "lucide-react";
-import logo from "@/assets/logo.png.asset.json";
+import logo from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
 
 const navGroup1 = [
   { to: "/", label: "Home", icon: Home },
