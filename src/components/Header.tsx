@@ -64,14 +64,14 @@ export function Header() {
         <div className="flex items-center justify-end gap-2">
           <Button
             asChild
-            size="sm"
-            className="hidden sm:inline-flex bg-green-600 text-white hover:bg-green-700 shadow-md gap-2"
+            size="lg"
+            className="hidden sm:inline-flex bg-[var(--logo-light-blue)] text-white hover:bg-[var(--logo-light-blue-hover)] shadow-md gap-2"
           >
             <a href={WHATSAPP_GROUP_URL} aria-label="Entrar no Grupo do WhatsApp">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
                 <path d="M20.52 3.48A11.94 11.94 0 0 0 12.05 0C5.5 0 .2 5.3.2 11.85c0 2.09.55 4.13 1.6 5.93L0 24l6.38-1.67a11.86 11.86 0 0 0 5.67 1.44h.01c6.55 0 11.85-5.3 11.85-11.85 0-3.17-1.23-6.15-3.39-8.44ZM12.06 21.4h-.01a9.55 9.55 0 0 1-4.87-1.33l-.35-.21-3.79.99 1.01-3.7-.23-.38a9.53 9.53 0 0 1-1.46-5.07c0-5.27 4.29-9.55 9.56-9.55 2.55 0 4.95.99 6.76 2.8a9.5 9.5 0 0 1 2.79 6.76c0 5.27-4.29 9.55-9.56 9.55Zm5.24-7.15c-.29-.14-1.7-.84-1.96-.93-.26-.1-.45-.14-.64.14-.19.29-.74.93-.9 1.12-.17.19-.33.21-.62.07-.29-.14-1.21-.45-2.31-1.42-.85-.76-1.42-1.7-1.59-1.98-.17-.29-.02-.44.13-.58.13-.13.29-.33.43-.5.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.14-.64-1.55-.88-2.12-.23-.55-.47-.48-.64-.49l-.55-.01c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.39s1.02 2.77 1.16 2.96c.14.19 2.01 3.07 4.87 4.31.68.29 1.21.47 1.63.6.68.22 1.31.19 1.8.11.55-.08 1.7-.69 1.94-1.36.24-.67.24-1.24.17-1.36-.07-.12-.26-.19-.55-.33Z"/>
               </svg>
-              <span>Grupo WhatsApp</span>
+              <span className="text-base">Grupo WhatsApp</span>
             </a>
           </Button>
 
