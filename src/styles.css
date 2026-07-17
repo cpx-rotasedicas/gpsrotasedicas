@@ -50,6 +50,10 @@
   --primary: oklch(0.52 0.18 255);
   --primary-foreground: oklch(0.99 0.005 250);
 
+  /* Logo light blue */
+  --logo-light-blue: #1eafe9;
+  --logo-light-blue-hover: #1a9bd0;
+
   --secondary: oklch(0.96 0.01 250);
   --secondary-foreground: oklch(0.25 0.05 255);
 
