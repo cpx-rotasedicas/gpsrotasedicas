@@ -18,10 +18,10 @@ export const Route = createFileRoute("/")({
         content:
           "Mapas Garmin atualizados para América do Sul, Central, Norte e Europa, blog com dicas e suporte para Navigator V, VI, Zumo XT e mais.",
       },
-      { property: "og:title", content: "GPS Rotas Dicas Atualizações" },
+      { property: "og:title", content: "GPS Rotas Dicas Atualizações — Mapas Garmin e tutoriais" },
       {
         property: "og:description",
-        content: "Mapas atualizados e tutoriais práticos para o seu GPS Garmin.",
+        content: "Mapas Garmin atualizados para América do Sul, Central, Norte e Europa, blog com dicas e suporte para Navigator V, VI, Zumo XT e mais.",
       },
       { property: "og:url", content: "/" },
     ],
