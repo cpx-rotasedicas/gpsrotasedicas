@@ -19,13 +19,14 @@ const nav = [
   { to: "/", label: "Home" },
   { to: "/mapas", label: "Mapas" },
   { to: "/rotas", label: "Rotas GPX" },
-  { to: "/dica-do-dia", label: "Dica do Dia" },
   { to: "/comunidade", label: "Comunidade" },
   { to: "/dicas", label: "Dicas & Tutoriais" },
   { to: "/faq", label: "FAQ" },
   { to: "/suporte", label: "Suporte" },
   { to: "/contato", label: "Contato" },
 ] as const;
+
+const WHATSAPP_GROUP_URL = "/comunidade#whatsapp-group";
 
 export function Header() {
   const [open, setOpen] = useState(false);
