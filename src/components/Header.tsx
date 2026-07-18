@@ -132,6 +132,8 @@ export function Header() {
                 ))}
                 <a
                   href={WHATSAPP_GROUP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
                   className="mt-2 rounded-md bg-[var(--logo-light-blue)] px-3 py-3 text-center text-base font-semibold text-white hover:bg-[var(--logo-light-blue-hover)]"
                 >
