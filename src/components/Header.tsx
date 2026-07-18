@@ -26,7 +26,7 @@ const nav = [
   { to: "/contato", label: "Contato" },
 ] as const;
 
-const WHATSAPP_GROUP_URL = "/comunidade#whatsapp-group";
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/Hbm4QKKeHgtFbwAqKogvAs";
 
 export function Header() {
   const [open, setOpen] = useState(false);
