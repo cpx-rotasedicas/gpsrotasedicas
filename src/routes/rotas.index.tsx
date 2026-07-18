@@ -445,7 +445,7 @@ function RotasPage() {
                       <Share2 className="h-4 w-4" />
                     </button>
                   </div>
-                  <CardTitle className="mt-2 text-base sm:text-lg">
+                  <CardTitle className="mt-2 text-base leading-snug break-words sm:text-lg md:text-xl">
                     <Link to="/rotas/$slug" params={{ slug: r.slug }} className="hover:text-primary">
                       {r.title}
                     </Link>
