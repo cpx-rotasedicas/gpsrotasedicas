@@ -135,32 +135,28 @@ function ComunidadePage() {
         </p>
       </header>
 
-      {/* WhatsApp group invite */}
-      <section id="whatsapp-group" className="mb-10 scroll-mt-28 overflow-hidden rounded-2xl border border-green-600/30 bg-gradient-to-br from-green-600/10 via-green-500/5 to-transparent p-6 md:p-8">
-        <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-600 text-white shadow-md">
-              <MessageCircle className="h-6 w-6" />
-            </div>
-            <div>
-              <h2 className="text-xl font-bold md:text-2xl">Entre no nosso grupo do WhatsApp</h2>
-              <p className="mt-1 text-sm text-muted-foreground md:text-base">
-                Troque rotas, tire dúvidas sobre mapas e GPS e converse com outros motociclistas em tempo real.
-              </p>
-            </div>
+      {/* How it works */}
+      <section className="mb-10 overflow-hidden rounded-2xl border border-[var(--logo-light-blue)]/30 bg-gradient-to-br from-[var(--logo-light-blue)]/10 via-[var(--logo-light-blue)]/5 to-transparent p-6 md:p-8">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <h2 className="text-xl font-bold md:text-2xl">Como funciona a comunidade GPS Rotas</h2>
+            <p className="mt-2 text-sm text-muted-foreground md:text-base">
+              Aqui motociclistas, ciclistas e viajantes trocam <strong>rotas GPX</strong>, dicas de estrada e experiências.
+              Cada membro pode enviar seus próprios trajetos, comentar, avaliar e baixar rotas testadas por outros.
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground md:text-base">
+              O <strong>registro via Google</strong> é rápido, seguro e gratuito — garante que cada rota tenha um autor real,
+              evita spam e permite que você acompanhe suas publicações, receba comentários e mantenha seu perfil na comunidade.
+            </p>
           </div>
           <Button
             asChild
             size="lg"
-            className="bg-green-600 text-white hover:bg-green-700"
+            className="shrink-0 bg-[var(--logo-light-blue)] text-white hover:bg-[var(--logo-light-blue-hover)] shadow-md"
           >
-            <a
-              href="https://chat.whatsapp.com/Hbm4QKKeHgtFbwAqKogvAs"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle className="mr-2 h-5 w-5" /> Entrar no grupo
-            </a>
+            <Link to="/rotas">
+              <RouteIcon className="mr-2 h-5 w-5" /> Quero enviar minha Rota
+            </Link>
           </Button>
         </div>
       </section>
