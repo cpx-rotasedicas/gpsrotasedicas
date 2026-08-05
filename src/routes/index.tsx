@@ -69,7 +69,7 @@ function Index() {
                 Mapas Garmin 2027 disponíveis
               </span>
               <h1 className="mt-5 text-4xl font-extrabold leading-tight text-white md:text-6xl">
-                GPS Rotas Dicas Atualizações
+                GPS Rotas & Dicas&nbsp;
               </h1>
               <p className="mt-5 max-w-2xl text-lg text-white/85 md:text-xl">
                 Mapas Garmin atualizados, tutoriais práticos e suporte para manter o seu GPS sempre em dia — América,
