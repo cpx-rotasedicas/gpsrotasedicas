@@ -44,9 +44,9 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-0 -z-10">
+      {/* HERO + HIGHLIGHTS com fundo fixo (reveal / parallax) */}
+      <div className="section-reveal section-reveal--media">
+        <div className="section-reveal__media">
           <video
             src={heroVideo.url}
             poster={heroImg}
@@ -57,75 +57,84 @@ function Index() {
             className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-[image:var(--gradient-hero)]" />
+          <div className="absolute inset-0 bg-black/35" />
         </div>
-        <div className="container relative mx-auto px-4 py-24 md:py-36">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              Mapas Garmin 2027 disponíveis
-            </span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-tight text-white md:text-6xl">
-              GPS Rotas Dicas Atualizações
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg text-white/85 md:text-xl">
-              Mapas Garmin atualizados, tutoriais práticos e suporte para manter o seu GPS sempre em dia — América,
-              Europa e muito mais.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button
-                asChild
-                size="lg"
-                className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-[var(--shadow-glow)]"
-              >
-                <Link to="/mapas">
-                  Atualizar meu GPS <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
-              >
-                <Link to="/dicas">Ver Tutoriais</Link>
-              </Button>
+
+        {/* HERO */}
+        <section className="relative">
+          <div className="container relative mx-auto px-4 py-24 md:py-36">
+            <div className="max-w-3xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                Mapas Garmin 2027 disponíveis
+              </span>
+              <h1 className="mt-5 text-4xl font-extrabold leading-tight text-white md:text-6xl">
+                GPS Rotas Dicas Atualizações
+              </h1>
+              <p className="mt-5 max-w-2xl text-lg text-white/85 md:text-xl">
+                Mapas Garmin atualizados, tutoriais práticos e suporte para manter o seu GPS sempre em dia — América,
+                Europa e muito mais.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button
+                  asChild
+                  size="lg"
+                  className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-[var(--shadow-glow)]"
+                >
+                  <Link to="/mapas">
+                    Atualizar meu GPS <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+                >
+                  <Link to="/dicas">Ver Tutoriais</Link>
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* HIGHLIGHTS */}
-      <section className="border-y border-border bg-secondary/30">
-        <div className="container mx-auto grid gap-6 px-4 py-10 md:grid-cols-3">
-          {[
-            {
-              icon: MapPin,
-              title: "Mapas atualizados",
-              text: "Cobertura para América e Europa, sempre na versão mais recente.",
-            },
-            {
-              icon: Wrench,
-              title: "Tutoriais práticos",
-              text: "Resolva problemas comuns e atualize sem dor de cabeça.",
-            },
-            {
-              icon: ShieldCheck,
-              title: "Atualização de Firmware",
-              text: "Mantenha seu GPS Garmin sempre atualizado com a última versão do firmware.",
-            },
-          ].map((b) => (
-            <div key={b.title} className="flex items-start gap-4">
-              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <b.icon className="h-5 w-5" />
+        {/* HIGHLIGHTS */}
+        <section className="relative border-t border-white/15">
+          <div className="container mx-auto grid gap-4 px-4 py-12 md:grid-cols-3 md:gap-6">
+            {[
+              {
+                icon: MapPin,
+                title: "Mapas atualizados",
+                text: "Cobertura para América e Europa, sempre na versão mais recente.",
+              },
+              {
+                icon: Wrench,
+                title: "Tutoriais práticos",
+                text: "Resolva problemas comuns e atualize sem dor de cabeça.",
+              },
+              {
+                icon: ShieldCheck,
+                title: "Atualização de Firmware",
+                text: "Mantenha seu GPS Garmin sempre atualizado com a última versão do firmware.",
+              },
+            ].map((b) => (
+              <div
+                key={b.title}
+                className="flex items-start gap-4 rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm"
+              >
+                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg bg-white/15 text-white">
+                  <b.icon className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="font-semibold text-white">{b.title}</p>
+                  <p className="text-sm text-white/80">{b.text}</p>
+                </div>
               </div>
-              <div>
-                <p className="font-semibold text-foreground">{b.title}</p>
-                <p className="text-sm text-muted-foreground">{b.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      </div>
+
 
       {/* TRACKSOURCE */}
       <section className="container mx-auto px-4 py-16">
