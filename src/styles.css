@@ -204,17 +204,28 @@
   }
 }
 
+/* Mobile: evita bugs de renderização com elementos fixos */
+@media (max-width: 768px) {
+  .section-reveal--media .section-reveal__media > video,
+  .section-reveal--media .section-reveal__media > img,
+  .section-reveal--media .section-reveal__media > div {
+    position: absolute;
+    height: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .section-reveal:not(.section-reveal--media)::before {
     background-attachment: scroll;
   }
-  .section-reveal--media .section-reveal__media {
+  .section-reveal--media .section-reveal__media > video,
+  .section-reveal--media .section-reveal__media > img,
+  .section-reveal--media .section-reveal__media > div {
     position: absolute;
-    inset: 0;
     height: 100%;
-    margin-bottom: 0;
   }
 }
+
 
 /* Blog article typography */
 
