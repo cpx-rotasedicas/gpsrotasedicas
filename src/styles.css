@@ -75,7 +75,7 @@
   --ring: oklch(0.52 0.18 255);
 
   --gradient-primary: linear-gradient(135deg, oklch(0.52 0.18 255), oklch(0.62 0.18 240));
-  --gradient-hero: linear-gradient(135deg, oklch(0.2 0.08 255 / 0.55), oklch(0.3 0.12 250 / 0.35));
+  --gradient-hero: linear-gradient(135deg, oklch(0.2 0.08 255 / 0.35), oklch(0.3 0.12 250 / 0.20));
   --gradient-accent: linear-gradient(135deg, oklch(0.74 0.18 55), oklch(0.68 0.2 40));
 
   --shadow-card: 0 4px 16px -4px oklch(0.52 0.18 255 / 0.1);
@@ -158,8 +158,8 @@
   z-index: -1;
   background: linear-gradient(
     180deg,
-    oklch(0.2 0.06 255 / 0.65),
-    oklch(0.16 0.05 255 / 0.75)
+    oklch(0.2 0.06 255 / 0.40),
+    oklch(0.16 0.05 255 / 0.50)
   );
 }
 
