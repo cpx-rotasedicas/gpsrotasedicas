@@ -168,24 +168,29 @@
   z-index: 1;
 }
 
-/* Variante com mídia (vídeo) — fundo preso via sticky */
+/* Variante com mídia (vídeo) — fundo preso ao viewport, recortado na seção */
 .section-reveal--media .section-reveal__media {
-  position: sticky;
-  top: 0;
-  z-index: 0;
-  height: 100vh;
-  height: 100dvh;
-  margin-bottom: -100vh;
-  margin-bottom: -100dvh;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  clip-path: inset(0);
 }
 .section-reveal--media .section-reveal__media > video,
 .section-reveal--media .section-reveal__media > img {
-  height: 100%;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
   width: 100%;
   object-fit: cover;
 }
+.section-reveal--media .section-reveal__media > div {
+  position: fixed;
+  inset: 0;
+}
+
 
 /* Mobile / navegadores sem suporte a background-attachment: fixed */
 @media (max-width: 768px) {
