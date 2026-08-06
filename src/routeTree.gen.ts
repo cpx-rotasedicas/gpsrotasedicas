@@ -19,6 +19,7 @@ import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as RotasIndexRouteImport } from './routes/rotas.index'
+import { Route as GuiaIndexRouteImport } from './routes/guia.index'
 import { Route as DicasIndexRouteImport } from './routes/dicas.index'
 import { Route as RotasSlugRouteImport } from './routes/rotas.$slug'
 import { Route as DicasSlugRouteImport } from './routes/dicas.$slug'
@@ -74,6 +75,11 @@ const RotasIndexRoute = RotasIndexRouteImport.update({
   path: '/rotas/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuiaIndexRoute = GuiaIndexRouteImport.update({
+  id: '/guia/',
+  path: '/guia/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DicasIndexRoute = DicasIndexRouteImport.update({
   id: '/dicas/',
   path: '/dicas/',
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/dicas/$slug': typeof DicasSlugRoute
   '/rotas/$slug': typeof RotasSlugRoute
   '/dicas/': typeof DicasIndexRoute
+  '/guia/': typeof GuiaIndexRoute
   '/rotas/': typeof RotasIndexRoute
 }
 export interface FileRoutesByTo {
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/dicas/$slug': typeof DicasSlugRoute
   '/rotas/$slug': typeof RotasSlugRoute
   '/dicas': typeof DicasIndexRoute
+  '/guia': typeof GuiaIndexRoute
   '/rotas': typeof RotasIndexRoute
 }
 export interface FileRoutesById {
@@ -142,6 +150,7 @@ export interface FileRoutesById {
   '/dicas/$slug': typeof DicasSlugRoute
   '/rotas/$slug': typeof RotasSlugRoute
   '/dicas/': typeof DicasIndexRoute
+  '/guia/': typeof GuiaIndexRoute
   '/rotas/': typeof RotasIndexRoute
 }
 export interface FileRouteTypes {
@@ -160,6 +169,7 @@ export interface FileRouteTypes {
     | '/dicas/$slug'
     | '/rotas/$slug'
     | '/dicas/'
+    | '/guia/'
     | '/rotas/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -176,6 +186,7 @@ export interface FileRouteTypes {
     | '/dicas/$slug'
     | '/rotas/$slug'
     | '/dicas'
+    | '/guia'
     | '/rotas'
   id:
     | '__root__'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '/dicas/$slug'
     | '/rotas/$slug'
     | '/dicas/'
+    | '/guia/'
     | '/rotas/'
   fileRoutesById: FileRoutesById
 }
@@ -209,6 +221,7 @@ export interface RootRouteChildren {
   DicasSlugRoute: typeof DicasSlugRoute
   RotasSlugRoute: typeof RotasSlugRoute
   DicasIndexRoute: typeof DicasIndexRoute
+  GuiaIndexRoute: typeof GuiaIndexRoute
   RotasIndexRoute: typeof RotasIndexRoute
 }
 
@@ -284,6 +297,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RotasIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guia/': {
+      id: '/guia/'
+      path: '/guia'
+      fullPath: '/guia/'
+      preLoaderRoute: typeof GuiaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dicas/': {
       id: '/dicas/'
       path: '/dicas'
@@ -329,18 +349,9 @@ const rootRouteChildren: RootRouteChildren = {
   DicasSlugRoute: DicasSlugRoute,
   RotasSlugRoute: RotasSlugRoute,
   DicasIndexRoute: DicasIndexRoute,
+  GuiaIndexRoute: GuiaIndexRoute,
   RotasIndexRoute: RotasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
