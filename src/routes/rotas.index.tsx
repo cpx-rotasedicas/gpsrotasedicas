@@ -459,7 +459,17 @@ function RotasPage() {
                           <MapPin className="h-3 w-3" /> {r.region}
                         </span>
                       )}
-                      {r.difficulty && <Badge variant="secondary">{r.difficulty}</Badge>}
+                      {r.difficulty && (
+                        <Badge
+                          variant="secondary"
+                          className={
+                            LEVEL_OPTIONS.find((l) => l.value === normalizeLevel(r.difficulty))?.className ?? ""
+                          }
+                        >
+                          {normalizeLevel(r.difficulty) ?? r.difficulty}
+                        </Badge>
+                      )}
+
                     </div>
                     <button
                       type="button"
