@@ -125,6 +125,8 @@ function RotasPage() {
   const [query, setQuery] = useState("");
   const [openUpload, setOpenUpload] = useState(false);
   const [lightbox, setLightbox] = useState<{ url: string; title: string } | null>(null);
+  const [level, setLevel] = useState<RouteLevel | "todos">("todos");
+
 
   async function load() {
     setLoading(true);
