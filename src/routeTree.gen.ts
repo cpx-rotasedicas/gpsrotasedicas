@@ -23,7 +23,9 @@ import { Route as GuiaIndexRouteImport } from './routes/guia.index'
 import { Route as DicasIndexRouteImport } from './routes/dicas.index'
 import { Route as RotasSlugRouteImport } from './routes/rotas.$slug'
 import { Route as GuiaPoisRouteImport } from './routes/guia.pois'
+import { Route as GuiaEstradasRouteImport } from './routes/guia.estradas'
 import { Route as GuiaDocumentosRouteImport } from './routes/guia.documentos'
+import { Route as GuiaChecklistsRouteImport } from './routes/guia.checklists'
 import { Route as DicasSlugRouteImport } from './routes/dicas.$slug'
 import { Route as ApiExtractRouteRouteImport } from './routes/api/extract-route'
 
@@ -97,9 +99,19 @@ const GuiaPoisRoute = GuiaPoisRouteImport.update({
   path: '/guia/pois',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuiaEstradasRoute = GuiaEstradasRouteImport.update({
+  id: '/guia/estradas',
+  path: '/guia/estradas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuiaDocumentosRoute = GuiaDocumentosRouteImport.update({
   id: '/guia/documentos',
   path: '/guia/documentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiaChecklistsRoute = GuiaChecklistsRouteImport.update({
+  id: '/guia/checklists',
+  path: '/guia/checklists',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DicasSlugRoute = DicasSlugRouteImport.update({
@@ -125,7 +137,9 @@ export interface FileRoutesByFullPath {
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
   '/dicas/$slug': typeof DicasSlugRoute
+  '/guia/checklists': typeof GuiaChecklistsRoute
   '/guia/documentos': typeof GuiaDocumentosRoute
+  '/guia/estradas': typeof GuiaEstradasRoute
   '/guia/pois': typeof GuiaPoisRoute
   '/rotas/$slug': typeof RotasSlugRoute
   '/dicas/': typeof DicasIndexRoute
@@ -144,7 +158,9 @@ export interface FileRoutesByTo {
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
   '/dicas/$slug': typeof DicasSlugRoute
+  '/guia/checklists': typeof GuiaChecklistsRoute
   '/guia/documentos': typeof GuiaDocumentosRoute
+  '/guia/estradas': typeof GuiaEstradasRoute
   '/guia/pois': typeof GuiaPoisRoute
   '/rotas/$slug': typeof RotasSlugRoute
   '/dicas': typeof DicasIndexRoute
@@ -164,7 +180,9 @@ export interface FileRoutesById {
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
   '/dicas/$slug': typeof DicasSlugRoute
+  '/guia/checklists': typeof GuiaChecklistsRoute
   '/guia/documentos': typeof GuiaDocumentosRoute
+  '/guia/estradas': typeof GuiaEstradasRoute
   '/guia/pois': typeof GuiaPoisRoute
   '/rotas/$slug': typeof RotasSlugRoute
   '/dicas/': typeof DicasIndexRoute
@@ -185,7 +203,9 @@ export interface FileRouteTypes {
     | '/suporte'
     | '/api/extract-route'
     | '/dicas/$slug'
+    | '/guia/checklists'
     | '/guia/documentos'
+    | '/guia/estradas'
     | '/guia/pois'
     | '/rotas/$slug'
     | '/dicas/'
@@ -204,7 +224,9 @@ export interface FileRouteTypes {
     | '/suporte'
     | '/api/extract-route'
     | '/dicas/$slug'
+    | '/guia/checklists'
     | '/guia/documentos'
+    | '/guia/estradas'
     | '/guia/pois'
     | '/rotas/$slug'
     | '/dicas'
@@ -223,7 +245,9 @@ export interface FileRouteTypes {
     | '/suporte'
     | '/api/extract-route'
     | '/dicas/$slug'
+    | '/guia/checklists'
     | '/guia/documentos'
+    | '/guia/estradas'
     | '/guia/pois'
     | '/rotas/$slug'
     | '/dicas/'
@@ -243,7 +267,9 @@ export interface RootRouteChildren {
   SuporteRoute: typeof SuporteRoute
   ApiExtractRouteRoute: typeof ApiExtractRouteRoute
   DicasSlugRoute: typeof DicasSlugRoute
+  GuiaChecklistsRoute: typeof GuiaChecklistsRoute
   GuiaDocumentosRoute: typeof GuiaDocumentosRoute
+  GuiaEstradasRoute: typeof GuiaEstradasRoute
   GuiaPoisRoute: typeof GuiaPoisRoute
   RotasSlugRoute: typeof RotasSlugRoute
   DicasIndexRoute: typeof DicasIndexRoute
@@ -351,11 +377,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuiaPoisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guia/estradas': {
+      id: '/guia/estradas'
+      path: '/guia/estradas'
+      fullPath: '/guia/estradas'
+      preLoaderRoute: typeof GuiaEstradasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guia/documentos': {
       id: '/guia/documentos'
       path: '/guia/documentos'
       fullPath: '/guia/documentos'
       preLoaderRoute: typeof GuiaDocumentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia/checklists': {
+      id: '/guia/checklists'
+      path: '/guia/checklists'
+      fullPath: '/guia/checklists'
+      preLoaderRoute: typeof GuiaChecklistsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dicas/$slug': {
@@ -387,7 +427,9 @@ const rootRouteChildren: RootRouteChildren = {
   SuporteRoute: SuporteRoute,
   ApiExtractRouteRoute: ApiExtractRouteRoute,
   DicasSlugRoute: DicasSlugRoute,
+  GuiaChecklistsRoute: GuiaChecklistsRoute,
   GuiaDocumentosRoute: GuiaDocumentosRoute,
+  GuiaEstradasRoute: GuiaEstradasRoute,
   GuiaPoisRoute: GuiaPoisRoute,
   RotasSlugRoute: RotasSlugRoute,
   DicasIndexRoute: DicasIndexRoute,
