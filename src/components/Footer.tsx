@@ -12,6 +12,8 @@ import {
   Route,
   Users,
   Lightbulb,
+  Compass,
+
 } from "lucide-react";
 import logo from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
 
