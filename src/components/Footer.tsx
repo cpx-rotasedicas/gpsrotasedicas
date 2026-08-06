@@ -19,6 +19,8 @@ const navGroup1 = [
   { to: "/", label: "Home", icon: Home },
   { to: "/mapas", label: "Mapas", icon: Map },
   { to: "/rotas", label: "Rotas GPX", icon: Route },
+  { to: "/guia", label: "Guia do Viajante", icon: Compass },
+
 ];
 
 const navGroup2 = [
