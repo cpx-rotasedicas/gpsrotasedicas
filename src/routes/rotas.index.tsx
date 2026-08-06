@@ -405,6 +405,38 @@ function RotasPage() {
           <p className="text-sm text-muted-foreground">{filtered.length} rota(s)</p>
         </div>
 
+        {/* Filtro por nível */}
+        <div className="mb-8 flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Nível</span>
+          <button
+            type="button"
+            onClick={() => setLevel("todos")}
+            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+              level === "todos"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card text-muted-foreground hover:border-primary/50"
+            }`}
+          >
+            Todos
+          </button>
+          {LEVEL_OPTIONS.map((l) => (
+            <button
+              key={l.value}
+              type="button"
+              title={l.hint}
+              onClick={() => setLevel(l.value)}
+              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                level === l.value
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:border-primary/50"
+              }`}
+            >
+              {l.value}
+            </button>
+          ))}
+        </div>
+
+
         {loading ? (
           <p className="text-muted-foreground">Carregando rotas...</p>
         ) : filtered.length === 0 ? (
