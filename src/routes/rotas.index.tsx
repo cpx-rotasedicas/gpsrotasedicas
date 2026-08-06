@@ -686,7 +686,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     title: "",
     description: "",
     region: "",
-    difficulty: "Moderada",
+    difficulty: "Intermediário" as RouteLevel | string,
     distance_km: "",
     elevation_m: "",
     author_name: "",
