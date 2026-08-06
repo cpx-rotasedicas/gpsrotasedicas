@@ -12,6 +12,8 @@ import {
   Route,
   Users,
   Lightbulb,
+  Compass,
+
 } from "lucide-react";
 import logo from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
 
@@ -19,6 +21,8 @@ const navGroup1 = [
   { to: "/", label: "Home", icon: Home },
   { to: "/mapas", label: "Mapas", icon: Map },
   { to: "/rotas", label: "Rotas GPX", icon: Route },
+  { to: "/guia", label: "Guia do Viajante", icon: Compass },
+
 ];
 
 const navGroup2 = [

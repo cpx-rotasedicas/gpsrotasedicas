@@ -19,6 +19,8 @@ const nav = [
   { to: "/", label: "Home" },
   { to: "/mapas", label: "Mapas" },
   { to: "/rotas", label: "Rotas GPX" },
+  { to: "/guia", label: "Guia do Viajante" },
+
   { to: "/comunidade", label: "Comunidade" },
   { to: "/dicas", label: "Dicas & Tutoriais" },
   { to: "/faq", label: "FAQ" },

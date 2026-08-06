@@ -54,6 +54,27 @@ function VehicleIcon({ vehicle, className }: { vehicle: Vehicle; className?: str
   const Icon = opt.Icon;
   return <Icon className={className} />;
 }
+
+export type RouteLevel = "Iniciante" | "Intermediário" | "Hard" | "Extremo";
+
+export const LEVEL_OPTIONS: { value: RouteLevel; hint: string; className: string }[] = [
+  { value: "Iniciante", hint: "Asfalto, trechos curtos", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
+  { value: "Intermediário", hint: "Estrada de terra firme, subidas", className: "bg-amber-500/15 text-amber-700 dark:text-amber-400" },
+  { value: "Hard", hint: "Ripio solto, barro, trechos longos", className: "bg-orange-500/15 text-orange-700 dark:text-orange-400" },
+  { value: "Extremo", hint: "Off-road técnico, remoto, sem apoio", className: "bg-destructive/15 text-destructive" },
+];
+
+/** Converte a dificuldade salva (texto livre antigo) para um dos níveis padronizados. */
+export function normalizeLevel(value: string | null): RouteLevel | null {
+  if (!value) return null;
+  const v = value.toLowerCase();
+  if (v.includes("inici") || v.includes("fácil") || v.includes("facil") || v.includes("leve")) return "Iniciante";
+  if (v.includes("extrem") || v.includes("insan")) return "Extremo";
+  if (v.includes("hard") || v.includes("difícil") || v.includes("dificil") || v.includes("pesad")) return "Hard";
+  if (v.includes("inter") || v.includes("moder") || v.includes("médi") || v.includes("medi")) return "Intermediário";
+  return null;
+}
+
 import { Button } from "@/components/ui/button";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 import garminMapPreview from "@/assets/garmin-map-preview.jpg";
@@ -125,6 +146,8 @@ function RotasPage() {
   const [query, setQuery] = useState("");
   const [openUpload, setOpenUpload] = useState(false);
   const [lightbox, setLightbox] = useState<{ url: string; title: string } | null>(null);
+  const [level, setLevel] = useState<RouteLevel | "todos">("todos");
+
 
   async function load() {
     setLoading(true);
@@ -179,6 +202,7 @@ function RotasPage() {
   }, []);
 
   const filtered = routes.filter((r) => {
+    if (level !== "todos" && normalizeLevel(r.difficulty) !== level) return false;
     if (!query.trim()) return true;
     const q = query.toLowerCase();
     return (
@@ -187,6 +211,7 @@ function RotasPage() {
       (r.description ?? "").toLowerCase().includes(q)
     );
   });
+
 
   function requireAuth(action: string): boolean {
     if (user) return true;
@@ -380,6 +405,38 @@ function RotasPage() {
           <p className="text-sm text-muted-foreground">{filtered.length} rota(s)</p>
         </div>
 
+        {/* Filtro por nível */}
+        <div className="mb-8 flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Nível</span>
+          <button
+            type="button"
+            onClick={() => setLevel("todos")}
+            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+              level === "todos"
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card text-muted-foreground hover:border-primary/50"
+            }`}
+          >
+            Todos
+          </button>
+          {LEVEL_OPTIONS.map((l) => (
+            <button
+              key={l.value}
+              type="button"
+              title={l.hint}
+              onClick={() => setLevel(l.value)}
+              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                level === l.value
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:border-primary/50"
+              }`}
+            >
+              {l.value}
+            </button>
+          ))}
+        </div>
+
+
         {loading ? (
           <p className="text-muted-foreground">Carregando rotas...</p>
         ) : filtered.length === 0 ? (
@@ -434,7 +491,17 @@ function RotasPage() {
                           <MapPin className="h-3 w-3" /> {r.region}
                         </span>
                       )}
-                      {r.difficulty && <Badge variant="secondary">{r.difficulty}</Badge>}
+                      {r.difficulty && (
+                        <Badge
+                          variant="secondary"
+                          className={
+                            LEVEL_OPTIONS.find((l) => l.value === normalizeLevel(r.difficulty))?.className ?? ""
+                          }
+                        >
+                          {normalizeLevel(r.difficulty) ?? r.difficulty}
+                        </Badge>
+                      )}
+
                     </div>
                     <button
                       type="button"
@@ -619,7 +686,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     title: "",
     description: "",
     region: "",
-    difficulty: "Moderada",
+    difficulty: "Intermediário" as RouteLevel | string,
     distance_km: "",
     elevation_m: "",
     author_name: "",
@@ -917,10 +984,12 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
               onChange={(e) => update("difficulty", e.target.value)}
               className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm"
             >
-              <option>Fácil</option>
-              <option>Moderada</option>
-              <option>Difícil</option>
-              <option>Extrema</option>
+              {LEVEL_OPTIONS.map((l) => (
+                <option key={l.value} value={l.value}>
+                  {l.value} — {l.hint}
+                </option>
+              ))}
+
             </select>
           </div>
         </div>
