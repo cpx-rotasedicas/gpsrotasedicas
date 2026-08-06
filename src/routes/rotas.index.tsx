@@ -179,6 +179,7 @@ function RotasPage() {
   }, []);
 
   const filtered = routes.filter((r) => {
+    if (level !== "todos" && normalizeLevel(r.difficulty) !== level) return false;
     if (!query.trim()) return true;
     const q = query.toLowerCase();
     return (
@@ -187,6 +188,7 @@ function RotasPage() {
       (r.description ?? "").toLowerCase().includes(q)
     );
   });
+
 
   function requireAuth(action: string): boolean {
     if (user) return true;
