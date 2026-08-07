@@ -175,66 +175,6 @@ function Index() {
         </div>
       </section>
 
-      {/* GUIA DO VIAJANTE PREVIEW */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-accent">Prepare a viagem</p>
-            <h2 className="mt-1 text-3xl font-bold md:text-4xl">Guia do Viajante</h2>
-            <p className="mt-2 max-w-xl text-muted-foreground">
-              Documentação de fronteira, POIs para Garmin, checklists de equipamento e status das estradas — tudo o que você precisa antes de cruzar a América do Sul.
-            </p>
-          </div>
-          <Button asChild variant="ghost" className="text-primary">
-            <Link to="/guia">
-              Acessar o Guia <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            {
-              to: "/guia/documentos",
-              icon: FileText,
-              title: "Documentos e burocracia",
-              text: "Carta Verde, SOAT, entrada temporária da moto e regras país a país.",
-            },
-            {
-              to: "/guia/pois",
-              icon: MapPin,
-              title: "POIs para o Garmin",
-              text: "Hotéis, oficinas e postos críticos — baixe em GPX ou CSV.",
-            },
-            {
-              to: "/guia/checklists",
-              icon: ListChecks,
-              title: "Checklists de preparação",
-              text: "O que levar em viagem on-road e off-road, com barra de progresso.",
-            },
-            {
-              to: "/guia/estradas",
-              icon: CloudSun,
-              title: "Status das estradas",
-              text: "Passos andinos, estradas críticas e contatos de SOS por país.",
-            },
-          ].map((b) => (
-            <Link
-              key={b.to}
-              to={b.to}
-              className="group flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <b.icon className="h-6 w-6" />
-              </div>
-              <h3 className="text-lg font-bold">{b.title}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{b.text}</p>
-              <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-primary transition-all group-hover:gap-2.5">
-                Acessar <ArrowRight className="h-4 w-4" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
 
       {/* DICA DO DIA */}
       <section className="bg-secondary/30 py-20">
