@@ -26,10 +26,10 @@ const navGroup1 = [
 ];
 
 const navGroup2 = [
-  { to: "/dica-do-dia", label: "Dica do Dia", icon: Lightbulb },
   { to: "/comunidade", label: "Comunidade", icon: Users },
   { to: "/dicas", label: "Dicas & Tutoriais", icon: BookOpen },
-  { to: "/suporte", label: "Suporte", icon: HelpCircle },
+  { to: "/faq", label: "FAQ", icon: HelpCircle },
+  { to: "/suporte", label: "Suporte", icon: Lightbulb },
   { to: "/contato", label: "Contato", icon: MessageSquare },
 ];
 
