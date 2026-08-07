@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, Lightbulb, CalendarDays } from "lucide-react";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, Lightbulb, CalendarDays, FileText, ListChecks, CloudSun, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MapCard } from "@/components/MapCard";
 import { maps } from "@/data/maps";
