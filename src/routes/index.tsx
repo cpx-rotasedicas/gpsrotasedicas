@@ -1,8 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, Lightbulb, CalendarDays, FileText, ListChecks, CloudSun, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MapCard } from "@/components/MapCard";
-import { maps } from "@/data/maps";
 import { dicaDoDia } from "@/data/dicaDoDia";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
