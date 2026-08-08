@@ -329,9 +329,8 @@ function Index() {
       </section>
 
       {/* CTA */}
+      <section className="container mx-auto px-4 py-20">
 
-
-        <div className="overflow-hidden rounded-2xl bg-[image:var(--gradient-primary)] p-10 text-primary-foreground shadow-[var(--shadow-elegant)] md:p-16">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
               <MapPin className="mb-4 h-10 w-10" />
