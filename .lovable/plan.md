@@ -1,20 +1,20 @@
-# Destacar e mover o Guia do Viajante para o final da home
+# Destacar o Guia do Viajante como segunda seção da home
 
 ## Objetivo
-Tornar o **Guia do Viajante** a última seção de conteúdo da página inicial e dar a ele destaque visual superior, sem apagar o CTA final de "Não sabe por onde começar?".
+Tornar o **Guia do Viajante** a segunda seção de conteúdo da página inicial (logo após o Hero) e dar a ele destaque visual superior.
 
 ## Mudanças propostas
 
 ### 1. Reordenar as seções
-- Mover o bloco **Guia do Viajante** de logo após o Tracksource para depois da seção **Rotas GPX** e antes do CTA final.
-- Ordem resultante: Hero → Tracksource → Dica do Dia → Rotas GPX → **Guia do Viajante** → CTA final.
+- Mover o bloco **Guia do Viajante** de sua posição atual (após Rotas GPX) para logo após o Hero + Highlights e antes do Tracksource.
+- Ordem resultante: Hero → Highlights → **Guia do Viajante** → Tracksource → Dica do Dia → Rotas GPX → CTA final.
 
 ### 2. Aumentar o destaque visual
-- Transformar a seção Guia do Viajante em um bloco de fundo gradiente primário (`bg-[image:var(--gradient-primary)]`), igual ao CTA, mas com maior impacto.
+- Transformar a seção Guia do Viajante em um bloco de fundo gradiente primário (`bg-[image:var(--gradient-primary)]`), com forte impacto visual.
 - Título maior, label em destaque e texto em `primary-foreground`.
 - Cards em estilo glassmorphism (`bg-white/10`, `backdrop-blur`, borda `white/15`, texto claro) com hover em elevação e brilho.
 - Ícones em círculos brancos translúcidos.
-- Botão principal "Acessar o Guia" em fundo escuro/claro de alto contraste, posicionado junto ao título.
+- Botão principal "Acessar o Guia" em fundo de alto contraste, posicionado junto ao título.
 
 ### 3. Manter a consistência
 - Usar os mesmos quatro cards e ícones já existentes (Documentos, POIs, Checklists, Status das estradas).
@@ -26,4 +26,5 @@ Tornar o **Guia do Viajante** a última seção de conteúdo da página inicial 
 
 ## Verificação
 - Build da aplicação para garantir que não há erros de sintaxe ou imports quebrados.
-- Screenshot do final da página para confirmar posicionamento e destaque visual.
+- Screenshot da seção do Guia do Viajante para confirmar posicionamento e destaque visual.
+
