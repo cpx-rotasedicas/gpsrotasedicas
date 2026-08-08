@@ -198,50 +198,6 @@ function Index() {
         </div>
       </section>
 
-      {/* TRACKSOURCE */}
-
-      <section className="container mx-auto px-4 py-16">
-        <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 shadow md:p-12">
-          <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/5" />
-          <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-accent/5" />
-          <div className="relative grid items-center gap-8 md:grid-cols-[auto_1fr]">
-            <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <Globe className="h-8 w-8" />
-            </div>
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-accent">Projeto colaborativo</p>
-              <h2 className="mt-1 text-2xl font-bold md:text-3xl">Conheça o Tracksource</h2>
-              <p className="mt-3 max-w-2xl text-muted-foreground md:text-base">
-                O <strong>Tracksource</strong> é um dos maiores projetos colaborativos de mapas do mundo. Desde 2002, milhares de voluntários levantam informações que são transformadas em mapas gratuitos do Brasil para GPS Garmin, smartphones, tablets e computadores com navegadores compatíveis.
-              </p>
-              <p className="mt-2 max-w-2xl text-muted-foreground md:text-base">
-                Os mapas são atualizados periodicamente pela comunidade e disponibilizados para download gratuito. É uma excelente alternativa para quem precisa de cobertura detalhada do território brasileiro.
-              </p>
-              <div className="mt-5 flex flex-wrap gap-3">
-                <Button asChild variant="outline" className="gap-2">
-                  <a href="https://www.tracksource.org.br" target="_blank" rel="noopener noreferrer">
-                    Acessar Tracksource <ArrowRight className="h-4 w-4" />
-                  </a>
-                </Button>
-                <Button asChild variant="ghost" className="text-primary">
-                  <a href="https://www.tracksource.org.br/download/" target="_blank" rel="noopener noreferrer">
-                    Baixar mapas do Brasil
-                  </a>
-                </Button>
-              </div>
-            </div>
-          </div>
-          <img
-            src={tracksourceImg.url}
-            alt="Cartografia 2027: cobertura global com precisão local — América do Sul, Norte & Europa e Projeto Tracksource"
-            loading="lazy"
-            className="relative mt-8 w-full rounded-xl border border-border shadow"
-          />
-        </div>
-      </section>
-
-
-      {/* DICA DO DIA */}
       <section className="bg-secondary/30 py-20">
         <div className="container mx-auto px-4">
           <div className="mb-8">
@@ -331,9 +287,49 @@ function Index() {
         </div>
       </section>
 
+      {/* TRACKSOURCE */}
+      <section className="container mx-auto px-4 py-16">
+        <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 shadow md:p-12">
+          <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/5" />
+          <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-accent/5" />
+          <div className="relative grid items-center gap-8 md:grid-cols-[auto_1fr]">
+            <div className="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <Globe className="h-8 w-8" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-wider text-accent">Projeto colaborativo</p>
+              <h2 className="mt-1 text-2xl font-bold md:text-3xl">Conheça o Tracksource</h2>
+              <p className="mt-3 max-w-2xl text-muted-foreground md:text-base">
+                O <strong>Tracksource</strong> é um dos maiores projetos colaborativos de mapas do mundo. Desde 2002, milhares de voluntários levantam informações que são transformadas em mapas gratuitos do Brasil para GPS Garmin, smartphones, tablets e computadores com navegadores compatíveis.
+              </p>
+              <p className="mt-2 max-w-2xl text-muted-foreground md:text-base">
+                Os mapas são atualizados periodicamente pela comunidade e disponibilizados para download gratuito. É uma excelente alternativa para quem precisa de cobertura detalhada do território brasileiro.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Button asChild variant="outline" className="gap-2">
+                  <a href="https://www.tracksource.org.br" target="_blank" rel="noopener noreferrer">
+                    Acessar Tracksource <ArrowRight className="h-4 w-4" />
+                  </a>
+                </Button>
+                <Button asChild variant="ghost" className="text-primary">
+                  <a href="https://www.tracksource.org.br/download/" target="_blank" rel="noopener noreferrer">
+                    Baixar mapas do Brasil
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+          <img
+            src={tracksourceImg.url}
+            alt="Cartografia 2027: cobertura global com precisão local — América do Sul, Norte & Europa e Projeto Tracksource"
+            loading="lazy"
+            className="relative mt-8 w-full rounded-xl border border-border shadow"
+          />
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="container mx-auto px-4 py-20">
-
         <div className="overflow-hidden rounded-2xl bg-[image:var(--gradient-primary)] p-10 text-primary-foreground shadow-[var(--shadow-elegant)] md:p-16">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
@@ -356,6 +352,7 @@ function Index() {
           </div>
         </div>
       </section>
+
     </>
   );
 }
