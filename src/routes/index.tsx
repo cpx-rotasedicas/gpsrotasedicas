@@ -133,8 +133,73 @@ function Index() {
         </section>
       </div>
 
+      {/* GUIA DO VIAJANTE DESTAQUE */}
+      <section className="bg-[image:var(--gradient-primary)] py-20 text-primary-foreground md:py-28">
+        <div className="container mx-auto px-4">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                <Compass className="h-3.5 w-3.5" /> Prepare a viagem
+              </span>
+              <h2 className="mt-4 text-3xl font-extrabold md:text-5xl">Guia do Viajante</h2>
+              <p className="mt-3 text-lg text-primary-foreground/85 md:text-xl">
+                Documentação de fronteira, POIs para Garmin, checklists de equipamento e status das estradas — tudo o que você precisa antes de cruzar a América do Sul.
+              </p>
+            </div>
+            <Button asChild size="lg" variant="secondary" className="shrink-0 gap-2">
+              <Link to="/guia">
+                Acessar o Guia <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                to: "/guia/documentos",
+                icon: FileText,
+                title: "Documentos e burocracia",
+                text: "Carta Verde, SOAT, entrada temporária da moto e regras país a país.",
+              },
+              {
+                to: "/guia/pois",
+                icon: MapPin,
+                title: "POIs para o Garmin",
+                text: "Hotéis, oficinas e postos críticos — baixe em GPX ou CSV.",
+              },
+              {
+                to: "/guia/checklists",
+                icon: ListChecks,
+                title: "Checklists de preparação",
+                text: "O que levar em viagem on-road e off-road, com barra de progresso.",
+              },
+              {
+                to: "/guia/estradas",
+                icon: CloudSun,
+                title: "Status das estradas",
+                text: "Passos andinos, estradas críticas e contatos de SOS por país.",
+              },
+            ].map((b) => (
+              <Link
+                key={b.to}
+                to={b.to}
+                className="group flex flex-col gap-4 rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-sm transition-all hover:-translate-y-1 hover:bg-white/15 hover:shadow-lg"
+              >
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-white/15 text-white transition-colors group-hover:bg-white/25">
+                  <b.icon className="h-7 w-7" />
+                </div>
+                <h3 className="text-lg font-bold text-white">{b.title}</h3>
+                <p className="text-sm leading-relaxed text-white/80">{b.text}</p>
+                <span className="mt-auto inline-flex items-center gap-1.5 pt-2 text-sm font-semibold text-white transition-all group-hover:gap-2.5">
+                  Acessar <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* TRACKSOURCE */}
+
       <section className="container mx-auto px-4 py-16">
         <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 shadow md:p-12">
           <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/5" />
