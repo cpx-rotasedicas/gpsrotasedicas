@@ -13,6 +13,7 @@ import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as MapasRouteImport } from './routes/mapas'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as ExpedicaoRouteImport } from './routes/expedicao'
 import { Route as DicaDoDiaRouteImport } from './routes/dica-do-dia'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
@@ -47,6 +48,11 @@ const MapasRoute = MapasRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpedicaoRoute = ExpedicaoRouteImport.update({
+  id: '/expedicao',
+  path: '/expedicao',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DicaDoDiaRoute = DicaDoDiaRouteImport.update({
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/comunidade': typeof ComunidadeRoute
   '/contato': typeof ContatoRoute
   '/dica-do-dia': typeof DicaDoDiaRoute
+  '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/comunidade': typeof ComunidadeRoute
   '/contato': typeof ContatoRoute
   '/dica-do-dia': typeof DicaDoDiaRoute
+  '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -174,6 +182,7 @@ export interface FileRoutesById {
   '/comunidade': typeof ComunidadeRoute
   '/contato': typeof ContatoRoute
   '/dica-do-dia': typeof DicaDoDiaRoute
+  '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -197,6 +206,7 @@ export interface FileRouteTypes {
     | '/comunidade'
     | '/contato'
     | '/dica-do-dia'
+    | '/expedicao'
     | '/faq'
     | '/mapas'
     | '/sitemap.xml'
@@ -218,6 +228,7 @@ export interface FileRouteTypes {
     | '/comunidade'
     | '/contato'
     | '/dica-do-dia'
+    | '/expedicao'
     | '/faq'
     | '/mapas'
     | '/sitemap.xml'
@@ -239,6 +250,7 @@ export interface FileRouteTypes {
     | '/comunidade'
     | '/contato'
     | '/dica-do-dia'
+    | '/expedicao'
     | '/faq'
     | '/mapas'
     | '/sitemap.xml'
@@ -261,6 +273,7 @@ export interface RootRouteChildren {
   ComunidadeRoute: typeof ComunidadeRoute
   ContatoRoute: typeof ContatoRoute
   DicaDoDiaRoute: typeof DicaDoDiaRoute
+  ExpedicaoRoute: typeof ExpedicaoRoute
   FaqRoute: typeof FaqRoute
   MapasRoute: typeof MapasRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -305,6 +318,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expedicao': {
+      id: '/expedicao'
+      path: '/expedicao'
+      fullPath: '/expedicao'
+      preLoaderRoute: typeof ExpedicaoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dica-do-dia': {
@@ -421,6 +441,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComunidadeRoute: ComunidadeRoute,
   ContatoRoute: ContatoRoute,
   DicaDoDiaRoute: DicaDoDiaRoute,
+  ExpedicaoRoute: ExpedicaoRoute,
   FaqRoute: FaqRoute,
   MapasRoute: MapasRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
