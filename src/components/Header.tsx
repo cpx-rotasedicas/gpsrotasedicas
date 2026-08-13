@@ -20,7 +20,7 @@ const nav = [
   { to: "/mapas", label: "Mapas" },
   { to: "/rotas", label: "Rotas GPX" },
   { to: "/guia", label: "Guia do Viajante" },
-  { to: "/#expedicao", label: "Expedição", icon: Bike },
+  { to: "/#expedicao", label: "Expedição", icon: Bike, isHash: true },
   { to: "/comunidade", label: "Comunidade" },
   { to: "/dicas", label: "Dicas & Tutoriais" },
   { to: "/faq", label: "FAQ" },
