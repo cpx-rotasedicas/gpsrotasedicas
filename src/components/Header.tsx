@@ -59,7 +59,11 @@ export function Header() {
     .toUpperCase();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-lg">
+    <header
+      className={`fixed left-0 right-0 top-0 z-50 border-b border-border/50 transition-all duration-500 ease-out ${
+        hidden ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
+      } ${scrolled ? "bg-background/60 backdrop-blur-md" : "bg-background/85 backdrop-blur-lg"}`}
+    >
       <div className="container mx-auto grid h-24 grid-cols-[auto_1fr_auto] items-center gap-4 px-4 md:h-28">
         <Link to="/" className="flex items-center" resetScroll={true} activeOptions={{ exact: true }}>
           <img src={logoMobile.url} alt="GPS Rotas e Dicas" className="h-16 w-auto object-contain sm:h-20 md:h-24" />
