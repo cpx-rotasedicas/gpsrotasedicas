@@ -153,5 +153,6 @@ export function Header() {
       </div>
     </header>
     <div className="h-24 md:h-28" aria-hidden="true" />
+    </>
   );
 }
