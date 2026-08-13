@@ -48,28 +48,17 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center justify-center gap-1 lg:flex">
-          {nav.map((item) =>
-            item.isHash ? (
-              <a
-                key={item.to}
-                href={item.to}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary"
-              >
-                {item.icon && <item.icon className="h-4 w-4" />}
-                {item.label}
-              </a>
-            ) : (
-              <Link
-                key={item.to}
-                to={item.to}
-                className="whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary"
-                activeProps={{ className: "whitespace-nowrap rounded-md px-3 py-2 text-base font-semibold text-primary bg-secondary" }}
-                activeOptions={{ exact: item.to === "/" }}
-              >
-                {item.label}
-              </Link>
-            )
-          )}
+          {nav.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary"
+              activeProps={{ className: "whitespace-nowrap rounded-md px-3 py-2 text-base font-semibold text-primary bg-secondary" }}
+              activeOptions={{ exact: item.to === "/" }}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="flex items-center justify-end gap-2">
