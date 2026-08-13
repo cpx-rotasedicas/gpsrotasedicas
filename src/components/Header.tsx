@@ -117,27 +117,30 @@ export function Header() {
             <SheetContent side="right" className="w-72">
               <SheetTitle className="sr-only">Menu de navegação</SheetTitle>
               <div className="mt-8 flex flex-col gap-1">
-                {nav.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary"
-                    activeProps={{ className: "rounded-md px-3 py-3 text-base font-semibold text-primary bg-secondary" }}
-                    activeOptions={{ exact: item.to === "/" }}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-                <a
-                  href={WHATSAPP_GROUP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setOpen(false)}
-                  className="mt-2 rounded-md bg-[var(--logo-light-blue)] px-3 py-3 text-center text-base font-semibold text-white hover:bg-[var(--logo-light-blue-hover)]"
-                >
-                  Grupo WhatsApp
-                </a>
+                {nav.map((item) =>
+                  item.isHash ? (
+                    <a
+                      key={item.to}
+                      href={item.to}
+                      onClick={() => setOpen(false)}
+                      className="inline-flex items-center gap-2 rounded-md px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary"
+                    >
+                      {item.icon && <item.icon className="h-4 w-4" />}
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setOpen(false)}
+                      className="rounded-md px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary"
+                      activeProps={{ className: "rounded-md px-3 py-3 text-base font-semibold text-primary bg-secondary" }}
+                      activeOptions={{ exact: item.to === "/" }}
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                )}
                 {!user && (
                   <Link
                     to="/auth"
