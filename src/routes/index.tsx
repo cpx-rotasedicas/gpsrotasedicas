@@ -1,11 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, Lightbulb, CalendarDays, FileText, ListChecks, CloudSun, Compass } from "lucide-react";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, FileDown, MapPinned, Anchor, Mountain } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { dicaDoDia } from "@/data/dicaDoDia";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 import imgGps from "@/assets/img_gps.png.asset.json";
 import tracksourceImg from "@/assets/projeto-tracksource.png.asset.json";
+import expedicaoBg from "@/assets/expedicao-bg.jpg.asset.json";
+import expedicaoSul from "@/assets/expedicao-sul.jpg.asset.json";
+import expedicaoDarien from "@/assets/expedicao-darien.jpg.asset.json";
+import expedicaoCentral from "@/assets/expedicao-central.jpg.asset.json";
+import expedicaoCanada from "@/assets/expedicao-canada.jpg.asset.json";
+import expedicaoPdf from "@/assets/expedicao-pan-americana.pdf.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
