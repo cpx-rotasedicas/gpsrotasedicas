@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Menu, LogOut } from "lucide-react";
+import { Menu, LogOut, Bike } from "lucide-react";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -20,15 +20,13 @@ const nav = [
   { to: "/mapas", label: "Mapas" },
   { to: "/rotas", label: "Rotas GPX" },
   { to: "/guia", label: "Guia do Viajante" },
-
+  { to: "/#expedicao", label: "Expedição", icon: Bike },
   { to: "/comunidade", label: "Comunidade" },
   { to: "/dicas", label: "Dicas & Tutoriais" },
   { to: "/faq", label: "FAQ" },
   { to: "/suporte", label: "Suporte" },
   { to: "/contato", label: "Contato" },
 ] as const;
-
-const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/Hbm4QKKeHgtFbwAqKogvAs";
 
 export function Header() {
   const [open, setOpen] = useState(false);
