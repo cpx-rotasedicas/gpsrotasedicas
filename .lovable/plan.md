@@ -9,6 +9,7 @@ Substituir a seção "Novidade / Dica do Dia" da home por uma nova seção dedic
   - Fundo com imagem temática (estrada panamericana / moto de viagem) usando o mesmo efeito parallax/reveal já aplicado no site, com overlay escuro para legibilidade.
   - Título, selo "Expedição" e o resumo executivo enviado (São Paulo → América do Sul → América Central → EUA → Calgary, com extensão opcional a Banff e o transporte marítimo Colômbia–Panamá pelo Darién).
   - Três a quatro cartões ilustrados com os marcos do trajeto: América do Sul, travessia do Darién (barco), América Central + EUA, e chegada Calgary/Banff.
+  - Bloco **Saiba mais** com o texto completo adicional fornecido: 50 dias, ~22.000 km, moto própria, um participante, orçamento-base US$ 23.355 (com as exclusões listadas).
   - Botão em destaque **"Baixar o PDF da expedição"** (grande, cor de acento, com ícone de download), abrindo em nova aba.
 - No menu (cabeçalho e menu mobile) entra um item **Expedição** com ícone de moto/bússola, levando à nova seção.
 - O botão verde **Grupo WhatsApp** sai do cabeçalho (desktop e menu mobile). O link continua disponível no rodapé.
