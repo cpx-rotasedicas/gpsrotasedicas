@@ -205,43 +205,94 @@ function Index() {
 
 
 
-      <section className="bg-secondary/30 py-20">
-        <div className="container mx-auto px-4">
-          <div className="mb-8">
-            <p className="text-sm font-semibold uppercase tracking-wider text-accent">Novidade</p>
-            <h2 className="mt-1 text-3xl font-bold md:text-4xl">Dica do Dia</h2>
-            <p className="mt-2 max-w-xl text-muted-foreground">
-              Um guia prático toda semana para tirar mais do seu GPS Garmin.
+      {/* EXPEDIÇÃO PAN-AMERICANA */}
+      <section
+        id="expedicao"
+        className="section-reveal py-20 md:py-28"
+        style={{ "--reveal-bg": `url(${expedicaoBg.url})` } as React.CSSProperties}
+      >
+        <div className="container relative mx-auto px-4">
+          {/* Cabeçalho */}
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+              <Bike className="h-3.5 w-3.5" /> Expedição
+            </span>
+            <h2 className="mt-5 text-3xl font-extrabold text-white md:text-5xl">
+              Pan-Americana Brasil–Canadá de Motocicleta
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-lg text-white/85 md:text-xl">
+              Uma expedição terrestre realista partindo de São Paulo, atravessando a América do Sul, a América Central e os Estados Unidos, até Calgary, no Canadá — com extensão opcional ao Parque Nacional de Banff.
+            </p>
+            <p className="mx-auto mt-3 max-w-2xl text-base text-white/75">
+              O percurso segue a Rodovia Pan-Americana sempre que possível, mas exige o transporte marítimo da motocicleta entre a Colômbia e o Panamá, pois não há ligação rodoviária contínua através do Darién.
             </p>
           </div>
 
-          <Link
-            to="/dica-do-dia"
-            className="group block overflow-hidden rounded-2xl border border-border bg-card shadow transition-shadow hover:shadow-lg"
-          >
-            <div className="grid gap-0 md:grid-cols-[auto_1fr]">
-              <div className="flex items-center justify-center bg-[image:var(--gradient-primary)] p-10 text-primary-foreground md:w-64">
-                <Lightbulb className="h-16 w-16" />
-              </div>
-              <div className="p-8 md:p-10">
-                <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <CalendarDays className="h-3.5 w-3.5" />
-                  <span suppressHydrationWarning>
-                    {new Date(dicaDoDia.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}
-                  </span>
+          {/* Cards dos trechos */}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                image: expedicaoSul.url,
+                icon: MapPinned,
+                title: "América do Sul",
+                text: "São Paulo, Andes, Amazônia e estradas de terra até a fronteira com o Darién.",
+              },
+              {
+                image: expedicaoDarien.url,
+                icon: Anchor,
+                title: "Travessia do Darién",
+                text: "Transporte marítimo da moto entre Colômbia e Panamá, contornando a selva intransitável.",
+              },
+              {
+                image: expedicaoCentral.url,
+                icon: Compass,
+                title: "América Central + EUA",
+                text: "Panamá, América Central, México e estradas dos EUA rumo ao norte.",
+              },
+              {
+                image: expedicaoCanada.url,
+                icon: Mountain,
+                title: "Calgary e Banff",
+                text: "Chegada em Calgary, Alberta, com extensão opcional às Montanhas Rochosas de Banff.",
+              },
+            ].map((card) => (
+              <div
+                key={card.title}
+                className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-2xl border border-white/15 bg-cover bg-center p-5 shadow-lg md:min-h-[300px] md:p-6"
+                style={{ backgroundImage: `url(${card.image})` }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/20" />
+                <div className="relative z-10">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/15 text-white backdrop-blur-sm">
+                    <card.icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-3 text-lg font-bold text-white md:text-xl">{card.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-white/85 md:text-base">{card.text}</p>
                 </div>
-                <h3 className="mt-2 text-xl font-bold text-foreground md:text-2xl">
-                  {dicaDoDia.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-                  {dicaDoDia.excerpt}
-                </p>
-                <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:gap-2 transition-all">
-                  Ler dica completa <ArrowRight className="h-4 w-4" />
-                </span>
               </div>
+            ))}
+          </div>
+
+          {/* Saiba mais + PDF */}
+          <div className="mt-12 rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-sm md:p-10">
+            <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+              <div>
+                <h3 className="text-xl font-bold text-white md:text-2xl">Saiba mais</h3>
+                <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/85">
+                  A expedição foi dimensionada para 50 dias, aproximadamente 22.000 km de pilotagem, uma motocicleta de uso próprio e um participante viajando sozinho. O orçamento-base estimado é de US$ 23.355, sem incluir a compra da motocicleta, financiamento, salários perdidos, equipamentos já adquiridos, alterações mecânicas de grande porte ou despesas decorrentes de atrasos extraordinários.
+                </p>
+              </div>
+              <Button
+                asChild
+                size="lg"
+                className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-[var(--shadow-glow)] gap-2 whitespace-nowrap"
+              >
+                <a href={expedicaoPdf.url} target="_blank" rel="noopener noreferrer" download>
+                  <FileDown className="h-5 w-5" /> Baixar PDF da expedição
+                </a>
+              </Button>
             </div>
-          </Link>
+          </div>
         </div>
       </section>
 
