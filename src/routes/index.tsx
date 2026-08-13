@@ -1,15 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, FileDown, MapPinned, Anchor, Mountain } from "lucide-react";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, FileDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 import imgGps from "@/assets/img_gps.png.asset.json";
 import tracksourceImg from "@/assets/projeto-tracksource.png.asset.json";
 import expedicaoBg from "@/assets/expedicao-bg.jpg.asset.json";
-import expedicaoSul from "@/assets/expedicao-sul.jpg.asset.json";
-import expedicaoDarien from "@/assets/expedicao-darien.jpg.asset.json";
-import expedicaoCentral from "@/assets/expedicao-central.jpg.asset.json";
-import expedicaoCanada from "@/assets/expedicao-canada.jpg.asset.json";
 import expedicaoPdf from "@/assets/expedicao-pan-americana.pdf.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -205,14 +201,13 @@ function Index() {
 
 
 
-      {/* EXPEDIÇÃO PAN-AMERICANA */}
+      {/* TEASER EXPEDIÇÃO PAN-AMERICANA */}
       <section
         id="expedicao"
-        className="section-reveal py-20 md:py-28"
+        className="section-reveal py-16 md:py-24"
         style={{ "--reveal-bg": `url(${expedicaoBg.url})` } as React.CSSProperties}
       >
         <div className="container relative mx-auto px-4">
-          {/* Cabeçalho */}
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
               <Bike className="h-3.5 w-3.5" /> Expedição
@@ -221,74 +216,26 @@ function Index() {
               Pan-Americana Brasil–Canadá de Motocicleta
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-white/85 md:text-xl">
-              Uma expedição terrestre realista partindo de São Paulo, atravessando a América do Sul, a América Central e os Estados Unidos, até Calgary, no Canadá — com extensão opcional ao Parque Nacional de Banff.
+              Uma expedição terrestre realista de São Paulo a Calgary, atravessando a América do Sul, Central e os Estados Unidos — com travessia marítima da moto entre Colômbia e Panamá.
             </p>
-            <p className="mx-auto mt-3 max-w-2xl text-base text-white/75">
-              O percurso segue a Rodovia Pan-Americana sempre que possível, mas exige o transporte marítimo da motocicleta entre a Colômbia e o Panamá, pois não há ligação rodoviária contínua através do Darién.
-            </p>
-          </div>
-
-          {/* Cards dos trechos */}
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                image: expedicaoSul.url,
-                icon: MapPinned,
-                title: "América do Sul",
-                text: "São Paulo, Andes, Amazônia e estradas de terra até a fronteira com o Darién.",
-              },
-              {
-                image: expedicaoDarien.url,
-                icon: Anchor,
-                title: "Travessia do Darién",
-                text: "Transporte marítimo da moto entre Colômbia e Panamá, contornando a selva intransitável.",
-              },
-              {
-                image: expedicaoCentral.url,
-                icon: Compass,
-                title: "América Central + EUA",
-                text: "Panamá, América Central, México e estradas dos EUA rumo ao norte.",
-              },
-              {
-                image: expedicaoCanada.url,
-                icon: Mountain,
-                title: "Calgary e Banff",
-                text: "Chegada em Calgary, Alberta, com extensão opcional às Montanhas Rochosas de Banff.",
-              },
-            ].map((card) => (
-              <div
-                key={card.title}
-                className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-2xl border border-white/15 bg-cover bg-center p-5 shadow-lg md:min-h-[300px] md:p-6"
-                style={{ backgroundImage: `url(${card.image})` }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/20" />
-                <div className="relative z-10">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/15 text-white backdrop-blur-sm">
-                    <card.icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-3 text-lg font-bold text-white md:text-xl">{card.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-white/85 md:text-base">{card.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Saiba mais + PDF */}
-          <div className="mt-12 rounded-2xl border border-white/15 bg-white/10 p-6 backdrop-blur-sm md:p-10">
-            <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-              <div>
-                <h3 className="text-xl font-bold text-white md:text-2xl">Saiba mais</h3>
-                <p className="mt-3 max-w-3xl text-base leading-relaxed text-white/85">
-                  A expedição foi dimensionada para 50 dias, aproximadamente 22.000 km de pilotagem, uma motocicleta de uso próprio e um participante viajando sozinho. O orçamento-base estimado é de US$ 23.355, sem incluir a compra da motocicleta, financiamento, salários perdidos, equipamentos já adquiridos, alterações mecânicas de grande porte ou despesas decorrentes de atrasos extraordinários.
-                </p>
-              </div>
+            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
                 asChild
                 size="lg"
-                className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-[var(--shadow-glow)] gap-2 whitespace-nowrap"
+                className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-[var(--shadow-glow)] gap-2"
+              >
+                <Link to="/expedicao">
+                  Conheça a expedição <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white gap-2"
               >
                 <a href={expedicaoPdf.url} target="_blank" rel="noopener noreferrer" download>
-                  <FileDown className="h-5 w-5" /> Baixar PDF da expedição
+                  <FileDown className="h-5 w-5" /> Baixar PDF
                 </a>
               </Button>
             </div>
