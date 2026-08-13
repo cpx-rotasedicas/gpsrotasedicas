@@ -15,7 +15,11 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import logoMobile from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
 import { useAuth } from "@/lib/useAuth";
 
-const nav = [
+type NavItem =
+  | { to: string; label: string; icon?: never; isHash?: false }
+  | { to: string; label: string; icon: React.ComponentType<{ className?: string }>; isHash: true };
+
+const nav: NavItem[] = [
   { to: "/", label: "Home" },
   { to: "/mapas", label: "Mapas" },
   { to: "/rotas", label: "Rotas GPX" },
@@ -26,7 +30,7 @@ const nav = [
   { to: "/faq", label: "FAQ" },
   { to: "/suporte", label: "Suporte" },
   { to: "/contato", label: "Contato" },
-] as const;
+];
 
 export function Header() {
   const [open, setOpen] = useState(false);
