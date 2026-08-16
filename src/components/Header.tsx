@@ -16,7 +16,6 @@ import logoMobile from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
 import { useAuth } from "@/lib/useAuth";
 
 const nav = [
-  { to: "/", label: "Home" },
   { to: "/mapas", label: "Mapas" },
   { to: "/rotas", label: "Rotas GPX" },
   { to: "/guia", label: "Guia do Viajante" },

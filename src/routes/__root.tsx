@@ -16,6 +16,7 @@ import { Footer } from "../components/Footer";
 import { Toaster } from "../components/ui/sonner";
 import { AuthProvider } from "../lib/useAuth";
 import { InstallPrompt } from "../components/InstallPrompt";
+import { BackToTop } from "../components/BackToTop";
 
 function NotFoundComponent() {
   return (
