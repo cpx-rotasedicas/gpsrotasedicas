@@ -22,6 +22,10 @@ type AuthCtx = {
 
 const Ctx = createContext<AuthCtx | null>(null);
 
+export const REDIRECT_KEY = "gpsrotas:auth:redirect";
+const RETURNING_KEY = "gpsrotas:auth:returning";
+const SILENT_TRIED_KEY = "gpsrotas:auth:silent-tried";
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [user, setUser] = useState<User | null>(null);
