@@ -153,6 +153,7 @@ function RootComponent() {
         </div>
         <Toaster />
         <InstallPrompt />
+        <BackToTop />
       </AuthProvider>
     </QueryClientProvider>
   );
