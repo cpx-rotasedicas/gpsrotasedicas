@@ -15,7 +15,7 @@ type AuthCtx = {
   session: Session | null;
   profile: Profile | null;
   loading: boolean;
-  signInGoogle: () => Promise<void>;
+  signInGoogle: (redirectTo?: string) => Promise<void>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 };
