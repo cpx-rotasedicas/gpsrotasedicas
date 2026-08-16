@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { useAuth } from "@/lib/useAuth";
+import { useAuth, REDIRECT_KEY } from "@/lib/useAuth";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/auth")({
