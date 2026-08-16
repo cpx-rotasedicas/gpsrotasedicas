@@ -40,6 +40,14 @@ function AuthPage() {
     }
   }
 
+  if (loading || user) {
+    return (
+      <div className="container mx-auto flex min-h-[60vh] items-center justify-center px-4 py-10">
+        <p className="text-sm text-muted-foreground">Entrando…</p>
+      </div>
+    );
+  }
+
   return (
     <div className="container mx-auto flex min-h-[60vh] items-center justify-center px-4 py-10">
       <Card className="w-full max-w-md">
