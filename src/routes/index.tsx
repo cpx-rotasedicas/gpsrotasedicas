@@ -71,8 +71,8 @@ function Index() {
                 GPS Rotas & Dicas&nbsp;
               </h1>
               <p className="mt-5 max-w-2xl text-lg text-white/85 md:text-xl">
-                Mapas Garmin atualizados, tutoriais práticos e suporte para manter o seu GPS sempre em dia — América,
-                Europa e muito mais.
+                Rotas planejadas, dicas de pilotagem e tudo o que você precisa para viajar de moto com mais segurança e
+                tranquilidade em qualquer estrada.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button
