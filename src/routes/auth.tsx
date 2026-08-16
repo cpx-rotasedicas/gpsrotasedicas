@@ -20,12 +20,21 @@ function AuthPage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (user) void navigate({ to: "/rotas" });
+    if (!user) return;
+    let target = "/rotas";
+    try {
+      const saved = sessionStorage.getItem(REDIRECT_KEY);
+      if (saved && saved.startsWith("/") && !saved.startsWith("//")) target = saved;
+      sessionStorage.removeItem(REDIRECT_KEY);
+    } catch {
+      /* storage indisponível */
+    }
+    void navigate({ to: target, replace: true });
   }, [user, navigate]);
 
   async function handleGoogle() {
     try {
-      await signInGoogle();
+      await signInGoogle("/rotas");
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Falha ao entrar");
     }
