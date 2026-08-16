@@ -15,12 +15,16 @@ type AuthCtx = {
   session: Session | null;
   profile: Profile | null;
   loading: boolean;
-  signInGoogle: () => Promise<void>;
+  signInGoogle: (redirectTo?: string) => Promise<void>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 };
 
 const Ctx = createContext<AuthCtx | null>(null);
+
+export const REDIRECT_KEY = "gpsrotas:auth:redirect";
+const RETURNING_KEY = "gpsrotas:auth:returning";
+const SILENT_TRIED_KEY = "gpsrotas:auth:silent-tried";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
@@ -38,6 +42,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(s);
       setUser(s?.user ?? null);
       if (s?.user) {
+        try {
+          localStorage.setItem(RETURNING_KEY, "1");
+        } catch {
+          /* storage indisponível */
+        }
         setTimeout(() => void loadProfile(s.user.id), 0);
       } else {
         setProfile(null);
@@ -46,20 +55,52 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
       setUser(data.session?.user ?? null);
-      if (data.session?.user) void loadProfile(data.session.user.id);
+      if (data.session?.user) {
+        void loadProfile(data.session.user.id);
+      } else {
+        void trySilentSignIn();
+      }
       setLoading(false);
     });
     return () => sub.subscription.unsubscribe();
   }, []);
 
-  async function signInGoogle() {
+  async function trySilentSignIn() {
+    try {
+      if (localStorage.getItem(RETURNING_KEY) !== "1") return;
+      if (sessionStorage.getItem(SILENT_TRIED_KEY) === "1") return;
+      sessionStorage.setItem(SILENT_TRIED_KEY, "1");
+      await lovable.auth.signInWithOAuth("google", {
+        redirect_uri: window.location.origin,
+        extraParams: { prompt: "none" },
+      });
+    } catch {
+      /* login silencioso falhou: segue com o botão manual */
+    }
+  }
+
+  async function signInGoogle(redirectTo?: string) {
+    try {
+      const target = redirectTo ?? window.location.pathname + window.location.search;
+      if (target.startsWith("/") && !target.startsWith("//") && !target.startsWith("/auth")) {
+        sessionStorage.setItem(REDIRECT_KEY, target);
+      }
+    } catch {
+      /* storage indisponível */
+    }
     const result = await lovable.auth.signInWithOAuth("google", {
-      redirect_uri: window.location.origin + "/rotas",
+      redirect_uri: window.location.origin,
     });
     if (result.error) throw result.error;
   }
 
   async function signOut() {
+    try {
+      localStorage.removeItem(RETURNING_KEY);
+      sessionStorage.setItem(SILENT_TRIED_KEY, "1");
+    } catch {
+      /* storage indisponível */
+    }
     await supabase.auth.signOut();
   }
 
