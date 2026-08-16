@@ -211,7 +211,15 @@
   .section-reveal--media .section-reveal__media > img,
   .section-reveal--media .section-reveal__media > div {
     position: absolute;
-    height: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: auto;
+    height: auto;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center center;
   }
 }
 
