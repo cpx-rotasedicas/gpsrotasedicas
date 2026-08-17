@@ -1043,6 +1043,8 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
             })}
           </div>
         </div>
+        <CompanionPicker companions={companions} onChange={setCompanions} />
+
         <DialogFooter>
           <Button
             type="submit"
