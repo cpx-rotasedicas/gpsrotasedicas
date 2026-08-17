@@ -380,6 +380,39 @@ function RouteDetail() {
             </div>
           </div>
 
+          {companions.length > 0 && (
+            <section className="mt-6 rounded-lg border border-border bg-secondary/20 p-4">
+              <h2 className="flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground">
+                <Users className="h-4 w-4" /> Companheiros de passeio
+              </h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {companions.map((c) => {
+                  const wa = toWhatsAppNumber(c.phone);
+                  const chip = (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-sm text-accent">
+                      {c.name}
+                    </span>
+                  );
+                  return wa ? (
+                    <a
+                      key={c.id}
+                      href={`https://wa.me/${wa}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`Conversar com ${c.name} no WhatsApp`}
+                    >
+                      {chip}
+                    </a>
+                  ) : (
+                    <span key={c.id}>{chip}</span>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+
+
 
           {/* Comments */}
           <section id="comentarios" className="mt-10 scroll-mt-20">
