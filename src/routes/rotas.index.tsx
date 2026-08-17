@@ -231,7 +231,19 @@ function RotasPage() {
 
   async function shareRouteLink(r: RouteWithImage) {
     const url = `${window.location.origin}/rotas/${r.slug}`;
-    const text = `🏍️ *${r.title}*\n\n✨ Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
+    const names = (r.route_companions ?? []).map((c) => c.name).filter(Boolean);
+    const companionsLine = names.length ? `👥 Com: ${names.join(", ")}` : null;
+    const text = [
+      `🏍️ *${r.title}*`,
+      companionsLine,
+      "",
+      "✨ Veja a rota completa, baixe o GPX e leia os comentários:",
+      url,
+      "",
+      "_via gpsrotasedicas.com.br_",
+    ]
+      .filter((l) => l !== null)
+      .join("\n");
 
     // Build share card: photo first, then route data.
     try {
@@ -266,6 +278,7 @@ function RotasPage() {
       ]
         .filter(Boolean)
         .join("  •  ") || null,
+      companionsLine,
       "",
       "✨ Confira essa rota na comunidade GPS Rotas:",
       `👉 ${url}`,
