@@ -232,20 +232,21 @@ function RotasPage() {
   async function shareRouteLink(r: RouteWithImage) {
     const url = `${window.location.origin}/rotas/${r.slug}`;
     const names = (r.route_companions ?? []).map((c) => c.name).filter(Boolean);
-    const companionsLine = names.length ? `👥 Com: ${names.join(", ")}` : null;
-    const text = [
-      `🏍️ *${r.title}*`,
-      companionsLine,
-      "",
-      "✨ Veja a rota completa, baixe o GPX e leia os comentários:",
+    const base = {
+      title: r.title,
       url,
-      "",
-      "_via gpsrotasedicas.com.br_",
-    ]
-      .filter((l) => l !== null)
-      .join("\n");
+      region: r.region,
+      distanceKm: r.distance_km,
+      elevationM: r.elevation_m,
+      difficulty: r.difficulty,
+      rating: r.avg_rating,
+      ratingCount: r.rating_count,
+      vehicle: r.vehicle,
+      companions: names,
+    };
+    const text = buildRouteShareText(base);
 
-    // Build share card: photo first, then route data.
+    // Build share card: photo first (text goes as the image caption).
     try {
       const composed = await buildRouteShareImage({
         title: r.title,
@@ -259,7 +260,7 @@ function RotasPage() {
         imageUrl: r.image_url,
       });
       if (composed && navigator.canShare && navigator.canShare({ files: [composed] })) {
-        await navigator.share({ title: r.title, text, url, files: [composed] });
+        await navigator.share({ title: r.title, text, files: [composed] });
         return;
       }
     } catch (e) {
@@ -268,22 +269,10 @@ function RotasPage() {
     }
 
     // Fallback: data in text for WhatsApp Web
-    const dataLines = [
-      `🏍️ *${r.title}*`,
-      r.region ? `📍 ${r.region}` : null,
-      [
-        r.distance_km != null ? `🛣️ ${r.distance_km} km` : null,
-        r.elevation_m != null ? `⛰️ ${r.elevation_m} m` : null,
-        r.difficulty ? `⚡ ${r.difficulty}` : null,
-      ]
-        .filter(Boolean)
-        .join("  •  ") || null,
-      companionsLine,
-      "",
-      "✨ Confira essa rota na comunidade GPS Rotas:",
-      `👉 ${url}`,
-    ].filter((l) => l !== null);
-    window.open(`https://wa.me/?text=${encodeURIComponent(dataLines.join("\n"))}`, "_blank");
+    window.open(
+      `https://wa.me/?text=${encodeURIComponent(buildRouteShareText({ ...base, attachmentNote: true }))}`,
+      "_blank",
+    );
   }
 
 
