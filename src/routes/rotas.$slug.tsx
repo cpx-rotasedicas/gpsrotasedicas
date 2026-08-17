@@ -219,22 +219,21 @@ function RouteDetail() {
       imageUrl,
     });
 
-    const companionsLine = companions.length
-      ? `👥 Com: ${companions.map((c) => c.name).join(", ")}`
-      : null;
-    const text = [
-      `🏍️ *${title}*`,
-      companionsLine,
-      "",
-      "✨ Veja a rota completa, baixe o GPX e leia os comentários:",
+    const base = {
+      title,
       url,
-      "",
-      "_via gpsrotasedicas.com.br_",
-    ]
-      .filter((l) => l !== null)
-      .join("\n");
+      region: route.region,
+      distanceKm: route.distance_km,
+      elevationM: route.elevation_m,
+      difficulty: route.difficulty,
+      rating: avgRating,
+      ratingCount: rated.length,
+      vehicle: (route as RouteRow & { vehicle?: string | null }).vehicle ?? null,
+      companions: companions.map((c) => c.name),
+    };
+    const text = buildRouteShareText(base);
 
-    // Try Web Share API with the generated card image.
+    // Try Web Share API with the generated card image (text as caption).
     if (cardFile && typeof navigator !== "undefined" && "share" in navigator) {
       const navAny = navigator as Navigator & {
         canShare?: (data: { files?: File[] }) => boolean;
@@ -271,17 +270,10 @@ function RouteDetail() {
       }
     }
 
-    const region = route.region ? `📍 *${route.region}*` : "";
-    const distance = route.distance_km != null ? `📏 ${route.distance_km} km` : "";
-    const elevation = route.elevation_m != null ? `⛰️ ↑${route.elevation_m} m` : "";
-    const difficulty = route.difficulty ? `⚡ ${route.difficulty}` : "";
-    const details = [region, distance, elevation, difficulty]
-      .filter(Boolean)
-      .join("  •  ");
-    const fallbackText = `🏍️ *${title}*\n\n${details}${
-      companionsLine ? `\n${companionsLine}` : ""
-    }\n\n🔗 Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(fallbackText)}`, "_blank");
+    window.open(
+      `https://wa.me/?text=${encodeURIComponent(buildRouteShareText({ ...base, attachmentNote: !!cardFile }))}`,
+      "_blank",
+    );
   }
 
   if (loading) {
