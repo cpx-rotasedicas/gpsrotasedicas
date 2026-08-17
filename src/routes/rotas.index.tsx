@@ -805,21 +805,40 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         (user.user_metadata?.name as string | undefined) ||
         (user.email ?? "Anônimo");
 
-      const { error: insErr } = await supabase.from("routes").insert({
-        slug,
-        title: form.title.trim().slice(0, 200),
-        description: form.description.trim().slice(0, 2000) || null,
-        region: form.region.trim().slice(0, 120) || null,
-        difficulty: form.difficulty || null,
-        distance_km: form.distance_km ? Number(form.distance_km) : null,
-        elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
-        gpx_path: path,
-        image_path,
-        author_name: authorName.slice(0, 80),
-        user_id: user.id,
-        vehicle: form.vehicle,
-      });
+      const { data: inserted, error: insErr } = await supabase
+        .from("routes")
+        .insert({
+          slug,
+          title: form.title.trim().slice(0, 200),
+          description: form.description.trim().slice(0, 2000) || null,
+          region: form.region.trim().slice(0, 120) || null,
+          difficulty: form.difficulty || null,
+          distance_km: form.distance_km ? Number(form.distance_km) : null,
+          elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
+          gpx_path: path,
+          image_path,
+          author_name: authorName.slice(0, 80),
+          user_id: user.id,
+          vehicle: form.vehicle,
+        })
+        .select("id")
+        .single();
       if (insErr) throw insErr;
+
+      if (inserted && companions.length > 0) {
+        const { error: compErr } = await supabase.from("route_companions").insert(
+          companions.slice(0, MAX_COMPANIONS).map((c) => ({
+            route_id: inserted.id,
+            name: c.name.slice(0, 80),
+            phone: c.phone ? c.phone.slice(0, 20) : null,
+          })),
+        );
+        if (compErr) {
+          console.error(compErr);
+          toast.warning("Rota publicada, mas não foi possível salvar as marcações");
+        }
+      }
+
 
       toast.success("Rota publicada!");
       onSuccess();
