@@ -116,7 +116,9 @@ type RouteRow = {
   created_at: string;
   vehicle: Vehicle | null;
   route_comments: { count: number }[];
+  route_companions?: { name: string }[];
 };
+
 
 type RouteWithImage = RouteRow & {
   image_url: string | null;
