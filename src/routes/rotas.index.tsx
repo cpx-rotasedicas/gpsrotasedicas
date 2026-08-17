@@ -158,7 +158,7 @@ function RotasPage() {
     const [routesRes, ratingsRes] = await Promise.all([
       supabase
         .from("routes")
-        .select("*, route_comments(count)")
+        .select("*, route_comments(count), route_companions(name)")
         .order("created_at", { ascending: false }),
       supabase.from("route_comments").select("route_id, rating").not("rating", "is", null),
     ]);
