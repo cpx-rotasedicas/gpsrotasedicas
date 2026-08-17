@@ -226,63 +226,34 @@ function RotasPage() {
     await downloadRouteAs(path, slug, fmt);
   }
 
-  async function buildShareImage(imageUrl: string | null | undefined): Promise<File | null> {
-    try {
-      const loadImg = (src: string) =>
-        new Promise<HTMLImageElement>((resolve, reject) => {
-          const img = new Image();
-          img.crossOrigin = "anonymous";
-          img.onload = () => resolve(img);
-          img.onerror = reject;
-          img.src = src;
-        });
-
-      const logo = await loadImg(logoAsset.url);
-      const base = imageUrl ? await loadImg(imageUrl).catch(() => null) : null;
-
-      // Canvas dimensions (WhatsApp preview friendly)
-      const W = 1200;
-      const logoRatio = logo.height / logo.width;
-      const logoW = Math.min(W * 0.6, 720);
-      const logoH = logoW * logoRatio;
-      const logoPad = 32;
-      const logoBandH = Math.round(logoH + logoPad * 2);
-
-      let baseH = 0;
-      if (base) {
-        baseH = Math.round((base.height / base.width) * W);
-      }
-      const H = logoBandH + baseH;
-
-      const canvas = document.createElement("canvas");
-      canvas.width = W;
-      canvas.height = H || logoBandH;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return null;
-
-      // White band for logo
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, W, logoBandH);
-      const lx = (W - logoW) / 2;
-      ctx.drawImage(logo, lx, logoPad, logoW, logoH);
-
-      if (base) {
-        ctx.drawImage(base, 0, logoBandH, W, baseH);
-      }
-
-      const blob: Blob | null = await new Promise((resolve) =>
-        canvas.toBlob((b) => resolve(b), "image/jpeg", 0.9),
-      );
-      if (!blob) return null;
-      return new File([blob], "gpsrotas-share.jpg", { type: "image/jpeg" });
-    } catch {
-      return null;
-    }
-  }
-
   async function shareRouteLink(r: RouteWithImage) {
     const url = `${window.location.origin}/rotas/${r.slug}`;
-    const lines = [
+    const text = `🏍️ *${r.title}*\n\n✨ Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
+
+    // Build share card: photo first, then route data.
+    try {
+      const composed = await buildRouteShareImage({
+        title: r.title,
+        slug: r.slug,
+        region: r.region,
+        distanceKm: r.distance_km,
+        elevationM: r.elevation_m,
+        difficulty: r.difficulty,
+        rating: r.avg_rating,
+        ratingCount: r.rating_count,
+        imageUrl: r.image_url,
+      });
+      if (composed && navigator.canShare && navigator.canShare({ files: [composed] })) {
+        await navigator.share({ title: r.title, text, url, files: [composed] });
+        return;
+      }
+    } catch (e) {
+      if (e instanceof Error && e.name === "AbortError") return;
+      console.error(e);
+    }
+
+    // Fallback: data in text for WhatsApp Web
+    const dataLines = [
       `🏍️ *${r.title}*`,
       r.region ? `📍 ${r.region}` : null,
       [
@@ -296,25 +267,7 @@ function RotasPage() {
       "✨ Confira essa rota na comunidade GPS Rotas:",
       `👉 ${url}`,
     ].filter((l) => l !== null);
-    const text = lines.join("\n");
-
-    // Try native share with a composed image (logo on top + route photo)
-    try {
-      let files: File[] | undefined;
-      const composed = await buildShareImage(r.image_url);
-      if (composed && navigator.canShare && navigator.canShare({ files: [composed] })) {
-        files = [composed];
-      }
-      if (navigator.share) {
-        await navigator.share(files ? { title: r.title, text, url, files } : { title: r.title, text, url });
-        return;
-      }
-    } catch (e) {
-      if (e instanceof Error && e.name === "AbortError") return;
-      console.error(e);
-    }
-
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    window.open(`https://wa.me/?text=${encodeURIComponent(dataLines.join("\n"))}`, "_blank");
   }
 
 
