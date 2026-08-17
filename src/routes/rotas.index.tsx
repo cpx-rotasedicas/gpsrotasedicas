@@ -90,6 +90,7 @@ import { useAuth } from "@/lib/useAuth";
 import { parseRouteFile, downsample, encodePolyline } from "@/lib/gpx";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { buildRouteShareImage } from "@/lib/shareRouteImage";
+import { buildRouteShareText } from "@/lib/shareRouteText";
 import { CompanionPicker, MAX_COMPANIONS, type Companion } from "@/components/CompanionPicker";
 
 import { StarRating } from "@/components/StarRating";
