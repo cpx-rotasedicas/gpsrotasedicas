@@ -41,7 +41,6 @@ import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { buildRouteShareImage } from "@/lib/shareRouteImage";
 import { StarRating } from "@/components/StarRating";
-import logoAsset from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
 
 type RouteRow = {
   id: string;
