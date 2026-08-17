@@ -122,7 +122,14 @@ function RouteDetail() {
       .eq("route_id", (r as RouteRow).id)
       .order("created_at", { ascending: false });
     setComments((cs as Comment[]) ?? []);
+    const { data: comps } = await supabase
+      .from("route_companions")
+      .select("id, name, phone")
+      .eq("route_id", (r as RouteRow).id)
+      .order("created_at", { ascending: true });
+    setCompanions(comps ?? []);
     setLoading(false);
+
   }
 
   useEffect(() => {
