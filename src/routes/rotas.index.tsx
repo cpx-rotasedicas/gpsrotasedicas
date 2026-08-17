@@ -28,7 +28,6 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 import motoIconAsset from "@/assets/moto-icon.png.asset.json";
-import logoAsset from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
 
 
 function MotoIcon({ className }: { className?: string }) {
