@@ -43,7 +43,12 @@ import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { buildRouteShareImage } from "@/lib/shareRouteImage";
 import { StarRating } from "@/components/StarRating";
-import { toWhatsAppNumber } from "@/components/CompanionPicker";
+import {
+  CompanionPicker,
+  MAX_COMPANIONS,
+  toWhatsAppNumber,
+  type Companion,
+} from "@/components/CompanionPicker";
 
 
 type RouteRow = {
@@ -324,7 +329,7 @@ function RouteDetail() {
           </div>
           <div className="mt-2 flex items-start justify-between gap-3">
             <div className="flex-1" />
-            <h1 className="flex-1 text-center text-xl font-bold leading-tight break-words sm:text-2xl md:text-3xl lg:text-4xl">{route.title}</h1>
+            <h1 className="flex-1 truncate whitespace-nowrap text-center text-lg font-bold leading-tight sm:text-2xl md:text-3xl lg:text-4xl" title={route.title}>{route.title}</h1>
             <div className="flex flex-1 justify-end gap-2">
               <Button
                 size="icon"
@@ -535,7 +540,7 @@ function RouteDetail() {
       {/* Edit dialog */}
       {isOwner && (
         <Dialog open={editOpen} onOpenChange={setEditOpen}>
-          <EditDialog route={route} onSaved={() => { setEditOpen(false); void load(); }} />
+          <EditDialog route={route} initialCompanions={companions.map((c) => ({ name: c.name, phone: c.phone }))} onSaved={() => { setEditOpen(false); void load(); }} />
         </Dialog>
       )}
 
@@ -637,7 +642,15 @@ function CommentForm({ routeId, onSent }: { routeId: string; onSent: () => void 
   );
 }
 
-function EditDialog({ route, onSaved }: { route: RouteRow; onSaved: () => void }) {
+function EditDialog({
+  route,
+  initialCompanions,
+  onSaved,
+}: {
+  route: RouteRow;
+  initialCompanions: Companion[];
+  onSaved: () => void;
+}) {
   const [form, setForm] = useState({
     title: route.title,
     description: route.description ?? "",
@@ -646,8 +659,10 @@ function EditDialog({ route, onSaved }: { route: RouteRow; onSaved: () => void }
     distance_km: route.distance_km != null ? String(route.distance_km) : "",
     elevation_m: route.elevation_m != null ? String(route.elevation_m) : "",
   });
+  const [companions, setCompanions] = useState<Companion[]>(initialCompanions);
   const [photo, setPhoto] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
+
 
   function update<K extends keyof typeof form>(k: K, v: string) {
     setForm((f) => ({ ...f, [k]: v }));
@@ -690,6 +705,24 @@ function EditDialog({ route, onSaved }: { route: RouteRow; onSaved: () => void }
         })
         .eq("id", route.id);
       if (error) throw error;
+
+      // Sincroniza os companheiros marcados
+      const { error: delErr } = await supabase
+        .from("route_companions")
+        .delete()
+        .eq("route_id", route.id);
+      if (delErr) throw delErr;
+      if (companions.length > 0) {
+        const { error: compErr } = await supabase.from("route_companions").insert(
+          companions.slice(0, MAX_COMPANIONS).map((c) => ({
+            route_id: route.id,
+            name: c.name.slice(0, 80),
+            phone: c.phone ? c.phone.slice(0, 20) : null,
+          })),
+        );
+        if (compErr) throw compErr;
+      }
+
       toast.success("Rota atualizada!");
       onSaved();
     } catch (err) {
@@ -754,6 +787,7 @@ function EditDialog({ route, onSaved }: { route: RouteRow; onSaved: () => void }
           <Label htmlFor="e-photo">Trocar foto</Label>
           <Input id="e-photo" type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
         </div>
+        <CompanionPicker companions={companions} onChange={setCompanions} />
         <DialogFooter>
           <Button type="submit" disabled={saving}>
             {saving ? "Salvando..." : "Salvar alterações"}
