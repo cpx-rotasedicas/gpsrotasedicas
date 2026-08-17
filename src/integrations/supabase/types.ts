@@ -79,6 +79,38 @@ export type Database = {
           },
         ]
       }
+      route_companions: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          phone: string | null
+          route_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          phone?: string | null
+          route_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          phone?: string | null
+          route_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "route_companions_route_id_fkey"
+            columns: ["route_id"]
+            isOneToOne: false
+            referencedRelation: "routes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       routes: {
         Row: {
           author_name: string
