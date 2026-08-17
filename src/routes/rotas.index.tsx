@@ -647,6 +647,8 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
   });
   const [file, setFile] = useState<File | null>(null);
   const [filePoints, setFilePoints] = useState<number>(0);
+  const [companions, setCompanions] = useState<Companion[]>([]);
+
 
   function downloadSelectedFile() {
     if (!file) return;
