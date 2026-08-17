@@ -87,6 +87,10 @@ function RouteDetail() {
   const [route, setRoute] = useState<RouteRow | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
+  const [companions, setCompanions] = useState<
+    Array<{ id: string; name: string; phone: string | null }>
+  >([]);
+
   const [loading, setLoading] = useState(true);
   const [notFoundFlag, setNotFoundFlag] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
