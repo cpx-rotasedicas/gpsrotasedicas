@@ -535,7 +535,7 @@ function RouteDetail() {
       {/* Edit dialog */}
       {isOwner && (
         <Dialog open={editOpen} onOpenChange={setEditOpen}>
-          <EditDialog route={route} onSaved={() => { setEditOpen(false); void load(); }} />
+          <EditDialog route={route} initialCompanions={companions.map((c) => ({ name: c.name, phone: c.phone }))} onSaved={() => { setEditOpen(false); void load(); }} />
         </Dialog>
       )}
 
