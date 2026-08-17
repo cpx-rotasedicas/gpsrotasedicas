@@ -705,6 +705,24 @@ function EditDialog({
         })
         .eq("id", route.id);
       if (error) throw error;
+
+      // Sincroniza os companheiros marcados
+      const { error: delErr } = await supabase
+        .from("route_companions")
+        .delete()
+        .eq("route_id", route.id);
+      if (delErr) throw delErr;
+      if (companions.length > 0) {
+        const { error: compErr } = await supabase.from("route_companions").insert(
+          companions.slice(0, MAX_COMPANIONS).map((c) => ({
+            route_id: route.id,
+            name: c.name.slice(0, 80),
+            phone: c.phone ? c.phone.slice(0, 20) : null,
+          })),
+        );
+        if (compErr) throw compErr;
+      }
+
       toast.success("Rota atualizada!");
       onSaved();
     } catch (err) {
