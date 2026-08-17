@@ -9,7 +9,9 @@ import {
   MessageSquare,
   Pencil,
   Trash2,
+  Users,
   X,
+
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -41,6 +43,8 @@ import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { buildRouteShareImage } from "@/lib/shareRouteImage";
 import { StarRating } from "@/components/StarRating";
+import { toWhatsAppNumber } from "@/components/CompanionPicker";
+
 
 type RouteRow = {
   id: string;
@@ -83,6 +87,10 @@ function RouteDetail() {
   const [route, setRoute] = useState<RouteRow | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
+  const [companions, setCompanions] = useState<
+    Array<{ id: string; name: string; phone: string | null }>
+  >([]);
+
   const [loading, setLoading] = useState(true);
   const [notFoundFlag, setNotFoundFlag] = useState(false);
   const [editOpen, setEditOpen] = useState(false);
@@ -114,7 +122,14 @@ function RouteDetail() {
       .eq("route_id", (r as RouteRow).id)
       .order("created_at", { ascending: false });
     setComments((cs as Comment[]) ?? []);
+    const { data: comps } = await supabase
+      .from("route_companions")
+      .select("id, name, phone")
+      .eq("route_id", (r as RouteRow).id)
+      .order("created_at", { ascending: true });
+    setCompanions(comps ?? []);
     setLoading(false);
+
   }
 
   useEffect(() => {
@@ -198,7 +213,20 @@ function RouteDetail() {
       imageUrl,
     });
 
-    const text = `🏍️ *${title}*\n\n✨ Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
+    const companionsLine = companions.length
+      ? `👥 Com: ${companions.map((c) => c.name).join(", ")}`
+      : null;
+    const text = [
+      `🏍️ *${title}*`,
+      companionsLine,
+      "",
+      "✨ Veja a rota completa, baixe o GPX e leia os comentários:",
+      url,
+      "",
+      "_via gpsrotasedicas.com.br_",
+    ]
+      .filter((l) => l !== null)
+      .join("\n");
 
     // Try Web Share API with the generated card image.
     if (cardFile && typeof navigator !== "undefined" && "share" in navigator) {
@@ -244,7 +272,9 @@ function RouteDetail() {
     const details = [region, distance, elevation, difficulty]
       .filter(Boolean)
       .join("  •  ");
-    const fallbackText = `🏍️ *${title}*\n\n${details}\n\n🔗 Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
+    const fallbackText = `🏍️ *${title}*\n\n${details}${
+      companionsLine ? `\n${companionsLine}` : ""
+    }\n\n🔗 Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
     window.open(`https://wa.me/?text=${encodeURIComponent(fallbackText)}`, "_blank");
   }
 
@@ -379,6 +409,39 @@ function RouteDetail() {
               </p>
             </div>
           </div>
+
+          {companions.length > 0 && (
+            <section className="mt-6 rounded-lg border border-border bg-secondary/20 p-4">
+              <h2 className="flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground">
+                <Users className="h-4 w-4" /> Companheiros de passeio
+              </h2>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {companions.map((c) => {
+                  const wa = toWhatsAppNumber(c.phone);
+                  const chip = (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-sm text-accent">
+                      {c.name}
+                    </span>
+                  );
+                  return wa ? (
+                    <a
+                      key={c.id}
+                      href={`https://wa.me/${wa}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={`Conversar com ${c.name} no WhatsApp`}
+                    >
+                      {chip}
+                    </a>
+                  ) : (
+                    <span key={c.id}>{chip}</span>
+                  );
+                })}
+              </div>
+            </section>
+          )}
+
+
 
 
           {/* Comments */}

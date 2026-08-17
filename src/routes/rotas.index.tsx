@@ -90,6 +90,8 @@ import { useAuth } from "@/lib/useAuth";
 import { parseRouteFile, downsample, encodePolyline } from "@/lib/gpx";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { buildRouteShareImage } from "@/lib/shareRouteImage";
+import { CompanionPicker, MAX_COMPANIONS, type Companion } from "@/components/CompanionPicker";
+
 import { StarRating } from "@/components/StarRating";
 import {
   DropdownMenu,
@@ -114,7 +116,9 @@ type RouteRow = {
   created_at: string;
   vehicle: Vehicle | null;
   route_comments: { count: number }[];
+  route_companions?: { name: string }[];
 };
+
 
 type RouteWithImage = RouteRow & {
   image_url: string | null;
@@ -154,7 +158,7 @@ function RotasPage() {
     const [routesRes, ratingsRes] = await Promise.all([
       supabase
         .from("routes")
-        .select("*, route_comments(count)")
+        .select("*, route_comments(count), route_companions(name)")
         .order("created_at", { ascending: false }),
       supabase.from("route_comments").select("route_id, rating").not("rating", "is", null),
     ]);
@@ -227,7 +231,19 @@ function RotasPage() {
 
   async function shareRouteLink(r: RouteWithImage) {
     const url = `${window.location.origin}/rotas/${r.slug}`;
-    const text = `🏍️ *${r.title}*\n\n✨ Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
+    const names = (r.route_companions ?? []).map((c) => c.name).filter(Boolean);
+    const companionsLine = names.length ? `👥 Com: ${names.join(", ")}` : null;
+    const text = [
+      `🏍️ *${r.title}*`,
+      companionsLine,
+      "",
+      "✨ Veja a rota completa, baixe o GPX e leia os comentários:",
+      url,
+      "",
+      "_via gpsrotasedicas.com.br_",
+    ]
+      .filter((l) => l !== null)
+      .join("\n");
 
     // Build share card: photo first, then route data.
     try {
@@ -262,6 +278,7 @@ function RotasPage() {
       ]
         .filter(Boolean)
         .join("  •  ") || null,
+      companionsLine,
       "",
       "✨ Confira essa rota na comunidade GPS Rotas:",
       `👉 ${url}`,
@@ -647,6 +664,8 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
   });
   const [file, setFile] = useState<File | null>(null);
   const [filePoints, setFilePoints] = useState<number>(0);
+  const [companions, setCompanions] = useState<Companion[]>([]);
+
 
   function downloadSelectedFile() {
     if (!file) return;
@@ -801,21 +820,40 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         (user.user_metadata?.name as string | undefined) ||
         (user.email ?? "Anônimo");
 
-      const { error: insErr } = await supabase.from("routes").insert({
-        slug,
-        title: form.title.trim().slice(0, 200),
-        description: form.description.trim().slice(0, 2000) || null,
-        region: form.region.trim().slice(0, 120) || null,
-        difficulty: form.difficulty || null,
-        distance_km: form.distance_km ? Number(form.distance_km) : null,
-        elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
-        gpx_path: path,
-        image_path,
-        author_name: authorName.slice(0, 80),
-        user_id: user.id,
-        vehicle: form.vehicle,
-      });
+      const { data: inserted, error: insErr } = await supabase
+        .from("routes")
+        .insert({
+          slug,
+          title: form.title.trim().slice(0, 200),
+          description: form.description.trim().slice(0, 2000) || null,
+          region: form.region.trim().slice(0, 120) || null,
+          difficulty: form.difficulty || null,
+          distance_km: form.distance_km ? Number(form.distance_km) : null,
+          elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
+          gpx_path: path,
+          image_path,
+          author_name: authorName.slice(0, 80),
+          user_id: user.id,
+          vehicle: form.vehicle,
+        })
+        .select("id")
+        .single();
       if (insErr) throw insErr;
+
+      if (inserted && companions.length > 0) {
+        const { error: compErr } = await supabase.from("route_companions").insert(
+          companions.slice(0, MAX_COMPANIONS).map((c) => ({
+            route_id: inserted.id,
+            name: c.name.slice(0, 80),
+            phone: c.phone ? c.phone.slice(0, 20) : null,
+          })),
+        );
+        if (compErr) {
+          console.error(compErr);
+          toast.warning("Rota publicada, mas não foi possível salvar as marcações");
+        }
+      }
+
 
       toast.success("Rota publicada!");
       onSuccess();
@@ -1020,6 +1058,8 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
             })}
           </div>
         </div>
+        <CompanionPicker companions={companions} onChange={setCompanions} />
+
         <DialogFooter>
           <Button
             type="submit"
