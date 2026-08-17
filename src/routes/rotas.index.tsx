@@ -90,6 +90,7 @@ import { uniqueSlug } from "@/lib/slug";
 import { useAuth } from "@/lib/useAuth";
 import { parseRouteFile, downsample, encodePolyline } from "@/lib/gpx";
 import { downloadRouteAs } from "@/lib/routeDownload";
+import { buildRouteShareImage } from "@/lib/shareRouteImage";
 import { StarRating } from "@/components/StarRating";
 import {
   DropdownMenu,
