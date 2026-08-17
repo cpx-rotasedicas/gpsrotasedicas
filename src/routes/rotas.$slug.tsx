@@ -43,7 +43,12 @@ import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { buildRouteShareImage } from "@/lib/shareRouteImage";
 import { StarRating } from "@/components/StarRating";
-import { toWhatsAppNumber } from "@/components/CompanionPicker";
+import {
+  CompanionPicker,
+  MAX_COMPANIONS,
+  toWhatsAppNumber,
+  type Companion,
+} from "@/components/CompanionPicker";
 
 
 type RouteRow = {
