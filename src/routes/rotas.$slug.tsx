@@ -324,7 +324,7 @@ function RouteDetail() {
           </div>
           <div className="mt-2 flex items-start justify-between gap-3">
             <div className="flex-1" />
-            <h1 className="flex-1 text-center text-xl font-bold leading-tight break-words sm:text-2xl md:text-3xl lg:text-4xl">{route.title}</h1>
+            <h1 className="flex-1 truncate whitespace-nowrap text-center text-lg font-bold leading-tight sm:text-2xl md:text-3xl lg:text-4xl" title={route.title}>{route.title}</h1>
             <div className="flex flex-1 justify-end gap-2">
               <Button
                 size="icon"
