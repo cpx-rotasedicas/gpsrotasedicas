@@ -787,6 +787,7 @@ function EditDialog({
           <Label htmlFor="e-photo">Trocar foto</Label>
           <Input id="e-photo" type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
         </div>
+        <CompanionPicker companions={companions} onChange={setCompanions} />
         <DialogFooter>
           <Button type="submit" disabled={saving}>
             {saving ? "Salvando..." : "Salvar alterações"}
