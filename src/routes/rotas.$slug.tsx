@@ -39,8 +39,8 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
+import { buildRouteShareImage } from "@/lib/shareRouteImage";
 import { StarRating } from "@/components/StarRating";
-import logoAsset from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
 
 type RouteRow = {
   id: string;
@@ -178,12 +178,6 @@ function RouteDetail() {
     if (!route) return;
     const url = typeof window !== "undefined" ? window.location.href : "";
     const title = route.title;
-    const region = route.region ? `📍 *${route.region}*` : "";
-    const distance =
-      route.distance_km != null ? `📏 ${route.distance_km} km` : "";
-    const elevation =
-      route.elevation_m != null ? `⛰️ ↑${route.elevation_m} m` : "";
-    const difficulty = route.difficulty ? `⚡ ${route.difficulty}` : "";
 
     const rated = comments.filter((c) => c.rating != null);
     const avgRating =
@@ -191,56 +185,22 @@ function RouteDetail() {
         ? rated.reduce((s, c) => s + (c.rating ?? 0), 0) / rated.length
         : null;
 
-    const details = [region, distance, elevation, difficulty]
-      .filter(Boolean)
-      .join("  •  ");
+    // Build share card: photo first, then route data.
+    const cardFile = await buildRouteShareImage({
+      title,
+      slug: route.slug,
+      region: route.region,
+      distanceKm: route.distance_km,
+      elevationM: route.elevation_m,
+      difficulty: route.difficulty,
+      rating: avgRating,
+      ratingCount: rated.length,
+      imageUrl,
+    });
 
-    const text = `🏍️ *${title}*\n\n${details}\n\n🔗 Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
+    const text = `🏍️ *${title}*\n\n✨ Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
 
-    // Build shared image: logo band on top + route photo (same as listagem)
-    async function buildShareImage(): Promise<File | null> {
-      try {
-        const loadImg = (src: string) =>
-          new Promise<HTMLImageElement>((resolve, reject) => {
-            const img = new Image();
-            img.crossOrigin = "anonymous";
-            img.onload = () => resolve(img);
-            img.onerror = reject;
-            img.src = src;
-          });
-        const logo = await loadImg(logoAsset.url);
-        const base = imageUrl ? await loadImg(imageUrl).catch(() => null) : null;
-        const W = 1200;
-        const logoRatio = logo.height / logo.width;
-        const logoW = Math.min(W * 0.6, 720);
-        const logoH = logoW * logoRatio;
-        const logoPad = 32;
-        const logoBandH = Math.round(logoH + logoPad * 2);
-        let baseH = 0;
-        if (base) baseH = Math.round((base.height / base.width) * W);
-        const H = logoBandH + baseH;
-        const canvas = document.createElement("canvas");
-        canvas.width = W;
-        canvas.height = H || logoBandH;
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return null;
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, W, logoBandH);
-        ctx.drawImage(logo, (W - logoW) / 2, logoPad, logoW, logoH);
-        if (base) ctx.drawImage(base, 0, logoBandH, W, baseH);
-        const blob: Blob | null = await new Promise((resolve) =>
-          canvas.toBlob((b) => resolve(b), "image/jpeg", 0.9),
-        );
-        if (!blob) return null;
-        return new File([blob], `${route!.slug}-rota.jpg`, { type: "image/jpeg" });
-      } catch {
-        return null;
-      }
-    }
-
-    const cardFile = await buildShareImage();
-
-    // Try Web Share API with the generated card image (mobile/supported browsers).
+    // Try Web Share API with the generated card image.
     if (cardFile && typeof navigator !== "undefined" && "share" in navigator) {
       const navAny = navigator as Navigator & {
         canShare?: (data: { files?: File[] }) => boolean;
@@ -260,7 +220,7 @@ function RouteDetail() {
       }
     }
 
-    // Desktop fallback: baixa a imagem e abre WhatsApp Web com o texto.
+    // Desktop fallback: baixa a imagem e abre WhatsApp Web com os dados.
     if (cardFile) {
       try {
         const objUrl = URL.createObjectURL(cardFile);
@@ -277,7 +237,15 @@ function RouteDetail() {
       }
     }
 
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    const region = route.region ? `📍 *${route.region}*` : "";
+    const distance = route.distance_km != null ? `📏 ${route.distance_km} km` : "";
+    const elevation = route.elevation_m != null ? `⛰️ ↑${route.elevation_m} m` : "";
+    const difficulty = route.difficulty ? `⚡ ${route.difficulty}` : "";
+    const details = [region, distance, elevation, difficulty]
+      .filter(Boolean)
+      .join("  •  ");
+    const fallbackText = `🏍️ *${title}*\n\n${details}\n\n🔗 Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(fallbackText)}`, "_blank");
   }
 
   if (loading) {
