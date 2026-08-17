@@ -637,7 +637,15 @@ function CommentForm({ routeId, onSent }: { routeId: string; onSent: () => void 
   );
 }
 
-function EditDialog({ route, onSaved }: { route: RouteRow; onSaved: () => void }) {
+function EditDialog({
+  route,
+  initialCompanions,
+  onSaved,
+}: {
+  route: RouteRow;
+  initialCompanions: Companion[];
+  onSaved: () => void;
+}) {
   const [form, setForm] = useState({
     title: route.title,
     description: route.description ?? "",
@@ -646,8 +654,10 @@ function EditDialog({ route, onSaved }: { route: RouteRow; onSaved: () => void }
     distance_km: route.distance_km != null ? String(route.distance_km) : "",
     elevation_m: route.elevation_m != null ? String(route.elevation_m) : "",
   });
+  const [companions, setCompanions] = useState<Companion[]>(initialCompanions);
   const [photo, setPhoto] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
+
 
   function update<K extends keyof typeof form>(k: K, v: string) {
     setForm((f) => ({ ...f, [k]: v }));
