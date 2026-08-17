@@ -272,7 +272,9 @@ function RouteDetail() {
     const details = [region, distance, elevation, difficulty]
       .filter(Boolean)
       .join("  •  ");
-    const fallbackText = `🏍️ *${title}*\n\n${details}\n\n🔗 Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
+    const fallbackText = `🏍️ *${title}*\n\n${details}${
+      companionsLine ? `\n${companionsLine}` : ""
+    }\n\n🔗 Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
     window.open(`https://wa.me/?text=${encodeURIComponent(fallbackText)}`, "_blank");
   }
 
