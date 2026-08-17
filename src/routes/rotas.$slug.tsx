@@ -198,7 +198,20 @@ function RouteDetail() {
       imageUrl,
     });
 
-    const text = `🏍️ *${title}*\n\n✨ Veja a rota completa, baixe o GPX e leia os comentários:\n${url}\n\n_via gpsrotasedicas.com.br_`;
+    const companionsLine = companions.length
+      ? `👥 Com: ${companions.map((c) => c.name).join(", ")}`
+      : null;
+    const text = [
+      `🏍️ *${title}*`,
+      companionsLine,
+      "",
+      "✨ Veja a rota completa, baixe o GPX e leia os comentários:",
+      url,
+      "",
+      "_via gpsrotasedicas.com.br_",
+    ]
+      .filter((l) => l !== null)
+      .join("\n");
 
     // Try Web Share API with the generated card image.
     if (cardFile && typeof navigator !== "undefined" && "share" in navigator) {
