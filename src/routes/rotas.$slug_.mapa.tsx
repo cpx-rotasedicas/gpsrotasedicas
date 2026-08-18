@@ -272,9 +272,10 @@ function RouteMapPage() {
       )}
 
       {showScrollHint && (
-        <div className="fixed bottom-6 left-1/2 z-[9999] -translate-x-1/2 animate-bounce rounded-full bg-gradient-to-r from-primary to-accent px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_24px_rgba(0,102,204,0.45)] ring-2 ring-white/40 sm:hidden">
-          <span className="flex items-center gap-1.5">
-            <ChevronDown className="h-4 w-4" /> Deslize para ver mais
+        <div className="fixed bottom-8 left-1/2 z-[9999] -translate-x-1/2 rounded-2xl bg-white/95 px-5 py-3 text-sm font-bold text-primary shadow-[0_12px_32px_rgba(0,0,0,0.25)] ring-2 ring-primary/20 backdrop-blur-sm sm:hidden">
+          <span className="flex items-center gap-2">
+            <ChevronDown className="h-5 w-5 animate-bounce text-accent" />
+            Deslize para ver mais
           </span>
         </div>
       )}
