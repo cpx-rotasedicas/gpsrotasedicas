@@ -57,7 +57,7 @@ export function Footer() {
               <img
                 src={logo.url}
                 alt="GPS Rotas & Dicas"
-                className="block w-44 max-w-full object-contain lg:w-full"
+                className="block w-44 max-w-full bg-[#013F94] object-contain lg:w-full"
               />
             </div>
           </div>
