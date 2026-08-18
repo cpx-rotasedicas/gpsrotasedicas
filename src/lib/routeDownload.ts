@@ -4,6 +4,35 @@ import { parseRouteFile, pointsToGpx, pointsToKml } from "@/lib/gpx";
 
 export type RouteFormat = "gpx" | "kml";
 
+export type RouteFileMeta = {
+  title: string;
+  region?: string | null;
+  distanceKm?: number | null;
+  elevationM?: number | null;
+  difficulty?: string | null;
+  authorName?: string | null;
+  companions?: string[];
+  url?: string | null;
+};
+
+/** Texto de descrição embutido no arquivo exportado (destaque para participantes). */
+export function buildRouteFileDescription(meta: RouteFileMeta): string {
+  const lines: string[] = [];
+  lines.push(meta.title);
+  const names = (meta.companions ?? []).filter(Boolean);
+  if (names.length > 0) {
+    lines.push(`PARTICIPANTES: ${names.join(", ")}`);
+  }
+  if (meta.region) lines.push(`Região: ${meta.region}`);
+  if (meta.distanceKm != null) lines.push(`Distância: ${meta.distanceKm} km`);
+  if (meta.elevationM != null) lines.push(`Altimetria: ${meta.elevationM} m`);
+  if (meta.difficulty) lines.push(`Nível: ${meta.difficulty}`);
+  if (meta.authorName) lines.push(`Enviada por: ${meta.authorName}`);
+  if (meta.url) lines.push(meta.url);
+  lines.push("GPS Rotas & Dicas");
+  return lines.join("\n");
+}
+
 export function getStoredExt(path: string): RouteFormat {
   const ext = path.split(".").pop()?.toLowerCase();
   return ext === "kml" ? "kml" : "gpx";
@@ -22,6 +51,7 @@ export async function downloadRouteAs(
   storedPath: string,
   slug: string,
   desiredFormat: RouteFormat,
+  meta?: RouteFileMeta,
 ): Promise<void> {
   const { data, error } = await supabase.storage
     .from("gpx-files")
@@ -31,7 +61,8 @@ export async function downloadRouteAs(
     return;
   }
   const sourceFormat = getStoredExt(storedPath);
-  if (sourceFormat === desiredFormat) {
+  const desc = meta ? buildRouteFileDescription(meta) : undefined;
+  if (sourceFormat === desiredFormat && !desc) {
     trigger(data.signedUrl, `${slug}.${desiredFormat}`);
     return;
   }
@@ -40,13 +71,15 @@ export async function downloadRouteAs(
     const text = await res.text();
     const parsed = parseRouteFile(text, sourceFormat);
     if (!parsed) {
-      toast.error("Não foi possível converter o arquivo");
+      // Sem parse possível: entrega o arquivo original.
+      trigger(data.signedUrl, `${slug}.${sourceFormat}`);
       return;
     }
+    const name = meta?.title || slug;
     const out =
       desiredFormat === "gpx"
-        ? pointsToGpx(parsed.points, slug)
-        : pointsToKml(parsed.points, slug);
+        ? pointsToGpx(parsed.points, name, desc)
+        : pointsToKml(parsed.points, name, desc);
     const mime =
       desiredFormat === "gpx"
         ? "application/gpx+xml"
@@ -58,5 +91,21 @@ export async function downloadRouteAs(
   } catch (e) {
     console.error(e);
     toast.error("Falha ao converter formato");
+  }
+}
+
+/** Baixa e retorna o texto bruto do arquivo da rota armazenado. */
+export async function fetchRouteFileText(
+  storedPath: string,
+): Promise<{ text: string; ext: RouteFormat } | null> {
+  const { data, error } = await supabase.storage
+    .from("gpx-files")
+    .createSignedUrl(storedPath, 120);
+  if (error || !data) return null;
+  try {
+    const res = await fetch(data.signedUrl);
+    return { text: await res.text(), ext: getStoredExt(storedPath) };
+  } catch {
+    return null;
   }
 }
