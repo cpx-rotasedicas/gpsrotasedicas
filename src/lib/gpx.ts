@@ -26,6 +26,13 @@ export function parseXmlTolerant(xml: string): Document | null {
   return loose.body ? loose : null;
 }
 
+/** Nome da tag sem prefixo de namespace (o parser HTML mantém "gpxx:rpt"). */
+function tag(el: Element): string {
+  const n = el.localName || el.nodeName;
+  const i = n.indexOf(":");
+  return (i >= 0 ? n.slice(i + 1) : n).toLowerCase();
+}
+
 export function parseGpx(xml: string): GpxStats | null {
   const doc = parseXmlTolerant(xml);
   if (!doc) return null;
