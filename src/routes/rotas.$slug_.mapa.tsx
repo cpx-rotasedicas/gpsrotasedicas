@@ -200,7 +200,7 @@ function RouteMapPage() {
 
       <div className="mt-4 overflow-hidden rounded-xl border border-border bg-secondary/20">
         {loading ? (
-          <div className="flex h-[60vh] items-center justify-center text-muted-foreground">
+          <div className="flex h-[48vh] items-center justify-center text-muted-foreground sm:h-[60vh]">
             <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Lendo o arquivo da rota…
           </div>
         ) : error ? (
@@ -209,13 +209,13 @@ function RouteMapPage() {
           </div>
         ) : (
           <ClientOnly
-            fallback={<div className="h-[52vh] w-full animate-pulse bg-muted sm:h-[65vh]" />}
+            fallback={<div className="h-[48vh] w-full animate-pulse bg-muted sm:h-[60vh]" />}
           >
-            <Suspense fallback={<div className="h-[52vh] w-full animate-pulse bg-muted sm:h-[65vh]" />}>
+            <Suspense fallback={<div className="h-[48vh] w-full animate-pulse bg-muted sm:h-[60vh]" />}>
               <RouteLeafletMap
                 points={stats!.points}
                 pois={pois}
-                className="h-[52vh] w-full sm:h-[65vh] md:h-[70vh]"
+                className="h-[48vh] w-full sm:h-[60vh] md:h-[70vh]"
               />
             </Suspense>
           </ClientOnly>
