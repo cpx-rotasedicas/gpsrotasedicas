@@ -272,7 +272,7 @@ function RouteMapPage() {
       )}
 
       {showScrollHint && (
-        <div className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 animate-bounce rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-lg ring-2 ring-accent/40 sm:hidden">
+        <div className="fixed bottom-6 left-1/2 z-[9999] -translate-x-1/2 animate-bounce rounded-full bg-gradient-to-r from-primary to-accent px-4 py-2.5 text-xs font-bold text-white shadow-[0_8px_24px_rgba(0,102,204,0.45)] ring-2 ring-white/40 sm:hidden">
           <span className="flex items-center gap-1.5">
             <ChevronDown className="h-4 w-4" /> Deslize para ver mais
           </span>
