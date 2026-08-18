@@ -42,6 +42,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
+import { parseRouteFile, type GpxStats } from "@/lib/gpx";
 import { buildRouteShareImage } from "@/lib/shareRouteImage";
 import { buildRouteShareText } from "@/lib/shareRouteText";
 import { StarRating } from "@/components/StarRating";
@@ -420,15 +421,15 @@ function RouteDetail() {
           </div>
 
           {companions.length > 0 && (
-            <section className="mt-6 rounded-lg border border-border bg-secondary/20 p-4">
-              <h2 className="flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground">
-                <Users className="h-4 w-4" /> Companheiros de passeio
+            <section className="mt-6 rounded-xl border-2 border-accent/40 bg-accent/5 p-4 sm:p-5">
+              <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-accent">
+                <Users className="h-5 w-5 shrink-0" /> Participantes do passeio
               </h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {companions.map((c) => {
                   const wa = toWhatsAppNumber(c.phone);
                   const chip = (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-sm text-accent">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-accent/50 bg-accent/15 px-4 py-1.5 text-base font-semibold text-accent">
                       {c.name}
                     </span>
                   );
@@ -665,6 +666,8 @@ function EditDialog({
   });
   const [companions, setCompanions] = useState<Companion[]>(initialCompanions);
   const [photo, setPhoto] = useState<File | null>(null);
+  const [track, setTrack] = useState<{ file: File; stats: GpxStats } | null>(null);
+  const [trackError, setTrackError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
 
@@ -672,10 +675,42 @@ function EditDialog({
     setForm((f) => ({ ...f, [k]: v }));
   }
 
+  async function pickTrack(file: File | null) {
+    setTrack(null);
+    setTrackError(null);
+    if (!file) return;
+    const ext = (file.name.split(".").pop() || "").toLowerCase();
+    if (ext !== "gpx" && ext !== "kml") {
+      setTrackError("Use um arquivo .gpx ou .kml");
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      setTrackError("Arquivo muito grande (máx. 20MB)");
+      return;
+    }
+    try {
+      const stats = parseRouteFile(await file.text(), ext);
+      if (!stats) {
+        setTrackError("Não foi possível ler os pontos deste arquivo");
+        return;
+      }
+      setTrack({ file, stats });
+      update("distance_km", String(stats.distance_km));
+      update("elevation_m", String(stats.elevation_m));
+    } catch (err) {
+      console.error(err);
+      setTrackError("Falha ao processar o arquivo");
+    }
+  }
+
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (!form.title.trim()) {
       toast.error("Título obrigatório");
+      return;
+    }
+    if (trackError) {
+      toast.error(trackError);
       return;
     }
     setSaving(true);
@@ -696,6 +731,22 @@ function EditDialog({
         image_path = imgPath;
       }
 
+      // Substituição opcional do arquivo da rota (GPX/KML)
+      const oldPath = route.gpx_path;
+      let gpx_path = oldPath;
+      if (track) {
+        const ext = (track.file.name.split(".").pop() || "gpx").toLowerCase();
+        const newPath = `${route.user_id}/${route.slug}-${Date.now()}.${ext}`;
+        const { error: upErr } = await supabase.storage
+          .from("gpx-files")
+          .upload(newPath, track.file, {
+            contentType: ext === "kml" ? "application/vnd.google-earth.kml+xml" : "application/gpx+xml",
+            upsert: true,
+          });
+        if (upErr) throw upErr;
+        gpx_path = newPath;
+      }
+
       const { error } = await supabase
         .from("routes")
         .update({
@@ -706,9 +757,14 @@ function EditDialog({
           distance_km: form.distance_km ? Number(form.distance_km) : null,
           elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
           image_path,
+          gpx_path,
         })
         .eq("id", route.id);
       if (error) throw error;
+
+      if (track && gpx_path !== oldPath) {
+        await supabase.storage.from("gpx-files").remove([oldPath]);
+      }
 
       // Sincroniza os companheiros marcados
       const { error: delErr } = await supabase
@@ -790,6 +846,22 @@ function EditDialog({
         <div>
           <Label htmlFor="e-photo">Trocar foto</Label>
           <Input id="e-photo" type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
+        </div>
+        <div>
+          <Label htmlFor="e-track">Substituir arquivo GPX/KML (opcional)</Label>
+          <Input
+            id="e-track"
+            type="file"
+            accept=".gpx,.kml"
+            onChange={(e) => void pickTrack(e.target.files?.[0] ?? null)}
+          />
+          {trackError && <p className="mt-1 text-sm text-destructive">{trackError}</p>}
+          {track && (
+            <p className="mt-1 text-sm text-muted-foreground">
+              {track.file.name} — {track.stats.points.length.toLocaleString("pt-BR")} pontos,{" "}
+              {track.stats.distance_km} km, ↑ {track.stats.elevation_m} m
+            </p>
+          )}
         </div>
         <CompanionPicker companions={companions} onChange={setCompanions} />
         <DialogFooter>

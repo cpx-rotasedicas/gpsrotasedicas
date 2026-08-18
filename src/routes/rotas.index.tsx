@@ -14,6 +14,7 @@ import {
   Car,
   Share2,
   Map as MapIcon,
+  Users,
 } from "lucide-react";
 
 
@@ -490,6 +491,26 @@ function RotasPage() {
                     <div className="mt-1 flex items-center gap-1.5">
                       <StarRating value={0} readOnly size="sm" />
                       <span className="text-xs text-muted-foreground">Sem avaliações</span>
+                    </div>
+                  )}
+                  {(r.route_companions ?? []).length > 0 && (
+                    <div className="mt-2 flex min-w-0 flex-wrap items-center gap-1.5 rounded-lg border border-accent/30 bg-accent/5 px-2 py-1.5">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase text-muted-foreground">
+                        <Users className="h-3.5 w-3.5 shrink-0" /> Com
+                      </span>
+                      {(r.route_companions ?? []).slice(0, 4).map((c, i) => (
+                        <span
+                          key={`${r.id}-comp-${i}`}
+                          className="inline-flex max-w-[9rem] truncate rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent"
+                        >
+                          {c.name}
+                        </span>
+                      ))}
+                      {(r.route_companions ?? []).length > 4 && (
+                        <span className="text-xs font-medium text-muted-foreground">
+                          +{(r.route_companions ?? []).length - 4}
+                        </span>
+                      )}
                     </div>
                   )}
                   <div className="mt-2 flex flex-wrap items-center gap-2">
