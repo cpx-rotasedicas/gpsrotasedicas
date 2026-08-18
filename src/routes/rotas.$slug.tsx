@@ -665,11 +665,41 @@ function EditDialog({
   });
   const [companions, setCompanions] = useState<Companion[]>(initialCompanions);
   const [photo, setPhoto] = useState<File | null>(null);
+  const [track, setTrack] = useState<{ file: File; stats: GpxStats } | null>(null);
+  const [trackError, setTrackError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
 
   function update<K extends keyof typeof form>(k: K, v: string) {
     setForm((f) => ({ ...f, [k]: v }));
+  }
+
+  async function pickTrack(file: File | null) {
+    setTrack(null);
+    setTrackError(null);
+    if (!file) return;
+    const ext = (file.name.split(".").pop() || "").toLowerCase();
+    if (ext !== "gpx" && ext !== "kml") {
+      setTrackError("Use um arquivo .gpx ou .kml");
+      return;
+    }
+    if (file.size > 20 * 1024 * 1024) {
+      setTrackError("Arquivo muito grande (máx. 20MB)");
+      return;
+    }
+    try {
+      const stats = parseRouteFile(await file.text(), ext);
+      if (!stats) {
+        setTrackError("Não foi possível ler os pontos deste arquivo");
+        return;
+      }
+      setTrack({ file, stats });
+      update("distance_km", String(stats.distance_km));
+      update("elevation_m", String(stats.elevation_m));
+    } catch (err) {
+      console.error(err);
+      setTrackError("Falha ao processar o arquivo");
+    }
   }
 
   async function save(e: React.FormEvent) {
