@@ -14,7 +14,7 @@ import {
   Lightbulb,
   Compass,
 } from "lucide-react";
-import logo from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
+import logo from "@/assets/logo-rodape.png.asset.json";
 
 const navGroup1 = [
   { to: "/", label: "Home", icon: Home },
@@ -47,23 +47,17 @@ function NavLink({ to, label, icon: Icon }: { to: string; label: string; icon: t
 
 export function Footer() {
   return (
-    <footer className="mt-24 bg-[#013F94]">
-      <div className="container mx-auto px-4 py-14">
+    <footer className="mt-16 bg-[#013F94]">
+      <div className="container mx-auto px-4 py-8">
         {/* Main grid */}
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <div className="grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {/* Brand */}
-          <div className="flex flex-col items-center gap-4 text-center sm:items-start sm:text-left">
-            <div className="flex items-center justify-center rounded-2xl bg-white p-4 shadow-lg shadow-black/10">
-              <img
-                src={logo.url}
-                alt="GPS Rotas"
-                className="h-36 w-36 object-contain sm:h-44 sm:w-44"
-              />
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-white/80">
-              Plataforma dedicada a entusiastas de navegação. Mapas atualizados, tutoriais práticos e
-              suporte para os principais modelos de GPS Garmin.
-            </p>
+          <div className="flex justify-center sm:justify-start">
+            <img
+              src={logo.url}
+              alt="GPS Rotas & Dicas"
+              className="block w-44 max-w-full object-contain lg:w-full"
+            />
           </div>
 
           {/* Navegação — Mapas & Dispositivos */}
