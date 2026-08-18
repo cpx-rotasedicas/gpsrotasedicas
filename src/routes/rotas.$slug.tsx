@@ -421,15 +421,15 @@ function RouteDetail() {
           </div>
 
           {companions.length > 0 && (
-            <section className="mt-6 rounded-lg border border-border bg-secondary/20 p-4">
-              <h2 className="flex items-center gap-2 text-sm font-semibold uppercase text-muted-foreground">
-                <Users className="h-4 w-4" /> Companheiros de passeio
+            <section className="mt-6 rounded-xl border-2 border-accent/40 bg-accent/5 p-4 sm:p-5">
+              <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-accent">
+                <Users className="h-5 w-5 shrink-0" /> Participantes do passeio
               </h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {companions.map((c) => {
                   const wa = toWhatsAppNumber(c.phone);
                   const chip = (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-sm text-accent">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-accent/50 bg-accent/15 px-4 py-1.5 text-base font-semibold text-accent">
                       {c.name}
                     </span>
                   );
