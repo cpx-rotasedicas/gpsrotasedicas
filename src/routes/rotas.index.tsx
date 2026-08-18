@@ -13,6 +13,7 @@ import {
   Bike,
   Car,
   Share2,
+  Map as MapIcon,
 } from "lucide-react";
 
 
@@ -498,6 +499,14 @@ function RotasPage() {
                       className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary hover:bg-primary/20"
                     >
                       <RouteIcon className="h-3 w-3" /> Ver rota
+                    </Link>
+                    <Link
+                      to="/rotas/$slug/mapa"
+                      params={{ slug: r.slug }}
+                      className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 text-xs font-medium text-sky-700 hover:bg-sky-500/20"
+                      title="Ver mapa da rota"
+                    >
+                      <MapIcon className="h-3 w-3" /> Ver mapa
                     </Link>
                     <button
                       type="button"
