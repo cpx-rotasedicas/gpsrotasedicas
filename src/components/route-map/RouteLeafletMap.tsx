@@ -74,6 +74,7 @@ export default function RouteLeafletMap({ points, pois = [], className }: Props)
     cityLayer.current = L.layerGroup().addTo(map);
     poiLayer.current = L.layerGroup().addTo(map);
 
+    const compactLayers = window.matchMedia("(max-width: 640px)").matches;
     L.control
       .layers(
         { "Ruas (OpenStreetMap)": osm, "Relevo (OpenTopoMap)": topo },
@@ -82,7 +83,7 @@ export default function RouteLeafletMap({ points, pois = [], className }: Props)
           Cidades: cityLayer.current,
           Atrações: poiLayer.current,
         },
-        { collapsed: false },
+        { collapsed: compactLayers },
       )
       .addTo(map);
     L.control.scale({ imperial: false }).addTo(map);
@@ -160,15 +161,23 @@ export default function RouteLeafletMap({ points, pois = [], className }: Props)
           box-shadow: 0 2px 8px rgba(0,0,0,0.25) !important;
         }
         @media (max-width: 640px) {
-          .route-leaflet-map .leaflet-control-layers {
-            top: auto !important;
-            left: auto !important;
+          .route-leaflet-map .leaflet-top.leaflet-right {
+            top: 8px !important;
             right: 8px !important;
-            bottom: 44px !important;
+          }
+          .route-leaflet-map .leaflet-control-layers {
+            margin: 0 !important;
             max-width: 170px !important;
-            padding: 6px 8px !important;
             font-size: 11px !important;
             line-height: 1.35 !important;
+          }
+          .route-leaflet-map .leaflet-control-layers:not(.leaflet-control-layers-expanded) {
+            width: 34px !important;
+            height: 34px !important;
+            padding: 0 !important;
+          }
+          .route-leaflet-map .leaflet-control-layers-expanded {
+            padding: 6px 8px !important;
           }
           .route-leaflet-map .leaflet-control-layers-list label {
             display: flex !important;
