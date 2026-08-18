@@ -25,29 +25,24 @@ export function ScrollIndicator() {
   if (!visible) return null;
 
   return (
-    <>
-      {/* Trilho fixo na lateral direita — mais grosso em mobile */}
+    <div
+      className="fixed bottom-5 right-1.5 top-24 z-[9999] w-3.5 rounded-full border-2 border-accent bg-primary/25 shadow-[0_0_0_2px_var(--background),0_0_16px_var(--accent)] backdrop-blur-sm sm:right-2 sm:w-3"
+      aria-hidden="true"
+    >
       <div
-        className="fixed right-0 top-0 z-[9999] h-full w-2 bg-muted/80 backdrop-blur-sm sm:w-3.5"
-        aria-hidden="true"
+        className="absolute inset-x-0 h-16 rounded-full border border-primary-foreground/70 bg-gradient-to-b from-accent via-primary to-accent shadow-lg transition-[top,transform] duration-100 ease-out motion-reduce:transition-none"
+        style={{
+          top: `${progress}%`,
+          transform: `translateY(-${progress}%)`,
+        }}
       >
-        {/* Barra de progresso com brilho e pulso */}
-        <div
-          className="w-full bg-gradient-to-b from-accent via-primary to-accent shadow-[0_0_14px_rgba(255,149,0,0.8)]"
-          style={{ height: `${progress}%`, transition: "height 0.1s ease-out" }}
-        />
-      </div>
-
-      {/* Indicador flutuante: seta + percentual */}
-      <div
-        className="fixed right-2 top-1/2 z-[9999] flex -translate-y-1/2 flex-col items-center gap-0.5 sm:right-3"
-        aria-hidden="true"
-      >
-        <ChevronDown className="h-4 w-4 animate-bounce text-accent sm:h-5 sm:w-5" />
-        <div className="rounded-full bg-primary px-2 py-1 text-[10px] font-bold text-primary-foreground shadow-lg ring-2 ring-accent/40 sm:text-xs">
-          {Math.round(progress)}%
+        <div className="absolute right-4 top-1/2 flex -translate-y-1/2 items-center gap-1 rounded-full bg-primary px-2 py-1 text-[11px] font-bold text-primary-foreground shadow-lg ring-2 ring-accent sm:right-5 sm:text-xs">
+          {progress < 99 ? (
+            <ChevronDown className="h-3.5 w-3.5 animate-bounce text-accent motion-reduce:animate-none" />
+          ) : null}
+          <span>{Math.round(progress)}%</span>
         </div>
       </div>
-    </>
+    </div>
   );
 }
