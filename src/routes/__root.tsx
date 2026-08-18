@@ -17,7 +17,7 @@ import { Toaster } from "../components/ui/sonner";
 import { AuthProvider } from "../lib/useAuth";
 import { InstallPrompt } from "../components/InstallPrompt";
 import { BackToTop } from "../components/BackToTop";
-import { ScrollIndicator } from "../components/ScrollIndicator";
+
 
 function NotFoundComponent() {
   return (
