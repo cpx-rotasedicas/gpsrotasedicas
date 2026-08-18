@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { ArrowLeft, Loader2, MapPin, Share2, Users } from "lucide-react";
+import { ArrowLeft, ChevronDown, Loader2, MapPin, Share2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
@@ -57,6 +57,21 @@ function RouteMapPage() {
   const [loadingPois, setLoadingPois] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showScrollHint, setShowScrollHint] = useState(false);
+
+  useEffect(() => {
+    function checkScroll() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setShowScrollHint(docHeight > 24 && window.scrollY < 24);
+    }
+    checkScroll();
+    window.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll);
+    return () => {
+      window.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -185,7 +200,7 @@ function RouteMapPage() {
 
       <div className="mt-4 overflow-hidden rounded-xl border border-border bg-secondary/20">
         {loading ? (
-          <div className="flex h-[60vh] items-center justify-center text-muted-foreground">
+          <div className="flex h-[48vh] items-center justify-center text-muted-foreground sm:h-[60vh]">
             <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Lendo o arquivo da rota…
           </div>
         ) : error ? (
@@ -194,13 +209,13 @@ function RouteMapPage() {
           </div>
         ) : (
           <ClientOnly
-            fallback={<div className="h-[60vh] w-full animate-pulse bg-muted" />}
+            fallback={<div className="h-[48vh] w-full animate-pulse bg-muted sm:h-[60vh]" />}
           >
-            <Suspense fallback={<div className="h-[60vh] w-full animate-pulse bg-muted" />}>
+            <Suspense fallback={<div className="h-[48vh] w-full animate-pulse bg-muted sm:h-[60vh]" />}>
               <RouteLeafletMap
                 points={stats!.points}
                 pois={pois}
-                className="h-[60vh] w-full sm:h-[70vh]"
+                className="h-[48vh] w-full sm:h-[60vh] md:h-[70vh]"
               />
             </Suspense>
           </ClientOnly>
@@ -254,6 +269,15 @@ function RouteMapPage() {
             ))}
           </div>
         </section>
+      )}
+
+      {showScrollHint && (
+        <div className="fixed bottom-8 left-1/2 z-[9999] -translate-x-1/2 rounded-2xl bg-white/95 px-5 py-3 text-sm font-bold text-primary shadow-[0_12px_32px_rgba(0,0,0,0.25)] ring-2 ring-primary/20 backdrop-blur-sm sm:hidden">
+          <span className="flex items-center gap-2">
+            <ChevronDown className="h-5 w-5 animate-bounce text-accent" />
+            Deslize para ver mais
+          </span>
+        </div>
       )}
     </main>
   );
