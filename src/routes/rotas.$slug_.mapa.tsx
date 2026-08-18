@@ -270,6 +270,14 @@ function RouteMapPage() {
           </div>
         </section>
       )}
+
+      {showScrollHint && (
+        <div className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 animate-bounce rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-lg ring-2 ring-accent/40 sm:hidden">
+          <span className="flex items-center gap-1.5">
+            <ChevronDown className="h-4 w-4" /> Deslize para ver mais
+          </span>
+        </div>
+      )}
     </main>
   );
 }
