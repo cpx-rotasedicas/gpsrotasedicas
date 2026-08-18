@@ -55,16 +55,12 @@ export function Footer() {
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Brand */}
           <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center">
               <img
                 src={logo.url}
                 alt="GPS Rotas"
-                className="h-12 w-12 object-contain"
+                className="h-28 w-28 object-contain"
               />
-              <div>
-                <p className="text-base font-bold text-primary">GPS Rotas Dicas Atualizações</p>
-                <p className="text-xs text-muted-foreground">Mapas, dicas e suporte para o seu GPS</p>
-              </div>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               Plataforma dedicada a entusiastas de navegação. Mapas atualizados, tutoriais práticos e
