@@ -1,12 +1,16 @@
 // Client-side GPX/KML utilities: parse XML, compute distance/elevation,
 // downsample points, encode Google polyline, and convert between formats.
 
-export type GpxPoint = { lat: number; lon: number; ele?: number };
+export type GpxPoint = { lat: number; lon: number; ele?: number; time?: string };
 
 export type GpxStats = {
   points: GpxPoint[];
   distance_km: number;
   elevation_m: number;
+  elevation_loss_m: number;
+  elevation_min_m: number | null;
+  elevation_max_m: number | null;
+  duration_s: number | null;
   bbox: { minLat: number; maxLat: number; minLon: number; maxLon: number };
 };
 
@@ -21,12 +25,15 @@ export function parseGpx(xml: string): GpxStats | null {
       const lon = parseFloat(n.getAttribute("lon") || "");
       const eleNode = n.querySelector("ele");
       const ele = eleNode ? parseFloat(eleNode.textContent || "") : undefined;
-      return { lat, lon, ele: Number.isFinite(ele as number) ? ele : undefined };
+      const timeNode = n.querySelector("time");
+      const time = timeNode?.textContent?.trim() || undefined;
+      return { lat, lon, ele: Number.isFinite(ele as number) ? ele : undefined, time };
     })
     .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon));
   if (points.length < 2) return null;
   return buildStats(points);
 }
+
 
 export function parseKml(xml: string): GpxStats | null {
   const doc = new DOMParser().parseFromString(xml, "application/xml");
@@ -89,26 +96,49 @@ function buildStats(points: GpxPoint[]): GpxStats {
     maxLon = Math.max(maxLon, p.lon);
     if (i > 0) distance_km += haversineKm(points[i - 1], p);
   }
+  const eles = points
+    .map((p) => p.ele)
+    .filter((e): e is number => e != null && Number.isFinite(e));
+  const times = points
+    .map((p) => (p.time ? Date.parse(p.time) : NaN))
+    .filter((t) => Number.isFinite(t));
+  const gainLoss = computeElevationGainLoss(points);
   return {
     points,
     distance_km: Math.round(distance_km * 10) / 10,
-    elevation_m: computeElevationGain(points),
+    elevation_m: gainLoss.gain,
+    elevation_loss_m: gainLoss.loss,
+    elevation_min_m: eles.length ? Math.round(Math.min(...eles)) : null,
+    elevation_max_m: eles.length ? Math.round(Math.max(...eles)) : null,
+    duration_s:
+      times.length >= 2
+        ? Math.max(0, Math.round((times[times.length - 1] - times[0]) / 1000))
+        : null,
     bbox: { minLat, maxLat, minLon, maxLon },
   };
 }
 
+/** Formata segundos como "6h47min52s". */
+export function formatDuration(seconds: number | null): string | null {
+  if (seconds == null || !Number.isFinite(seconds) || seconds <= 0) return null;
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  const s = Math.floor(seconds % 60);
+  return `${h > 0 ? `${h}h` : ""}${m}min${s}s`;
+}
+
 /**
- * Ganho de elevação acumulado com suavização (média móvel) e limiar mínimo,
- * para descartar ruído do GPS/barômetro. Abordagem similar a Garmin/Strava:
+ * Ganho/perda de elevação acumulados com suavização (média móvel) e limiar
+ * mínimo, para descartar ruído do GPS/barômetro (abordagem Garmin/Strava):
  * 1) suaviza a série de elevações com janela móvel (5 pontos);
- * 2) só acumula subidas após variação >= 3 m desde o último ponto significativo.
+ * 2) só acumula após variação >= 3 m desde o último ponto significativo.
  */
-function computeElevationGain(points: GpxPoint[]): number {
+function computeElevationGainLoss(points: GpxPoint[]): { gain: number; loss: number } {
   const eles: number[] = [];
   for (const p of points) {
     if (p.ele != null && Number.isFinite(p.ele)) eles.push(p.ele as number);
   }
-  if (eles.length < 2) return 0;
+  if (eles.length < 2) return { gain: 0, loss: 0 };
 
   const window = 5;
   const smoothed: number[] = [];
@@ -122,6 +152,7 @@ function computeElevationGain(points: GpxPoint[]): number {
 
   const THRESHOLD = 3; // metros
   let gain = 0;
+  let loss = 0;
   let lastSignificant = smoothed[0];
   for (let i = 1; i < smoothed.length; i++) {
     const diff = smoothed[i] - lastSignificant;
@@ -129,11 +160,13 @@ function computeElevationGain(points: GpxPoint[]): number {
       gain += diff;
       lastSignificant = smoothed[i];
     } else if (diff <= -THRESHOLD) {
+      loss += -diff;
       lastSignificant = smoothed[i];
     }
   }
-  return Math.round(gain);
+  return { gain: Math.round(gain), loss: Math.round(loss) };
 }
+
 
 function haversineKm(a: GpxPoint, b: GpxPoint): number {
   const R = 6371;
@@ -190,29 +223,33 @@ function escXml(s: string): string {
   );
 }
 
-export function pointsToGpx(points: GpxPoint[], name: string): string {
+export function pointsToGpx(points: GpxPoint[], name: string, desc?: string): string {
   const trkpts = points
     .map(
       (p) =>
-        `<trkpt lat="${p.lat}" lon="${p.lon}">${p.ele != null ? `<ele>${p.ele}</ele>` : ""}</trkpt>`,
+        `<trkpt lat="${p.lat}" lon="${p.lon}">${p.ele != null ? `<ele>${p.ele}</ele>` : ""}${p.time ? `<time>${escXml(p.time)}</time>` : ""}</trkpt>`,
     )
     .join("");
+  const descTag = desc ? `<desc>${escXml(desc)}</desc>` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="GPS Rotas" xmlns="http://www.topografix.com/GPX/1/1">
-  <trk><name>${escXml(name)}</name><trkseg>${trkpts}</trkseg></trk>
+  <metadata><name>${escXml(name)}</name>${descTag}</metadata>
+  <trk><name>${escXml(name)}</name>${descTag}<trkseg>${trkpts}</trkseg></trk>
 </gpx>`;
 }
 
-export function pointsToKml(points: GpxPoint[], name: string): string {
+export function pointsToKml(points: GpxPoint[], name: string, desc?: string): string {
   const coords = points.map((p) => `${p.lon},${p.lat}${p.ele != null ? `,${p.ele}` : ",0"}`).join(" ");
+  const descTag = desc ? `<description>${escXml(desc)}</description>` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
-    <name>${escXml(name)}</name>
+    <name>${escXml(name)}</name>${descTag}
     <Placemark>
-      <name>${escXml(name)}</name>
+      <name>${escXml(name)}</name>${descTag}
       <LineString><tessellate>1</tessellate><coordinates>${coords}</coordinates></LineString>
     </Placemark>
   </Document>
 </kml>`;
 }
+
