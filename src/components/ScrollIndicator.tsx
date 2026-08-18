@@ -1,0 +1,44 @@
+import { useEffect, useState } from "react";
+
+export function ScrollIndicator() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    function update() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      setProgress(pct);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return (
+    <>
+      {/* Trilho fixo na lateral direita */}
+      <div
+        className="fixed right-0 top-0 z-[9999] h-full w-2 bg-muted/80 backdrop-blur-sm"
+        aria-hidden="true"
+      >
+        {/* Barra de progresso colorida e grossa */}
+        <div
+          className="w-full bg-gradient-to-b from-accent to-primary shadow-[0_0_10px_rgba(255,149,0,0.7)]"
+          style={{ height: `${progress}%`, transition: "height 0.1s ease-out" }}
+        />
+      </div>
+      {/* Indicador percentual flutuante */}
+      <div
+        className="fixed right-3 top-1/2 z-[9999] -translate-y-1/2 rounded-full bg-primary px-2 py-1 text-[10px] font-bold text-primary-foreground shadow-lg"
+        aria-hidden="true"
+      >
+        {Math.round(progress)}%
+      </div>
+    </>
+  );
+}
