@@ -151,5 +151,45 @@ export default function RouteLeafletMap({ points, pois = [], className }: Props)
     }
   }, [pois]);
 
-  return <div ref={holder} className={className} />;
+  return (
+    <>
+      <style>{`
+        .route-leaflet-map .leaflet-control-layers {
+          background: rgba(255, 255, 255, 0.96) !important;
+          border-radius: 8px !important;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.25) !important;
+        }
+        @media (max-width: 640px) {
+          .route-leaflet-map .leaflet-control-layers {
+            top: auto !important;
+            left: auto !important;
+            right: 8px !important;
+            bottom: 44px !important;
+            max-width: 170px !important;
+            padding: 6px 8px !important;
+            font-size: 11px !important;
+            line-height: 1.35 !important;
+          }
+          .route-leaflet-map .leaflet-control-layers-list label {
+            display: flex !important;
+            align-items: center !important;
+            gap: 4px !important;
+            margin-bottom: 2px !important;
+          }
+          .route-leaflet-map .leaflet-control-layers-separator {
+            margin: 4px 0 !important;
+          }
+          .route-leaflet-map .leaflet-control-layers-base input,
+          .route-leaflet-map .leaflet-control-layers-overlays input {
+            margin: 0 4px 0 0 !important;
+          }
+          .route-leaflet-map .leaflet-control-mouseposition,
+          .route-leaflet-map .leaflet-bottom.leaflet-left {
+            display: none !important;
+          }
+        }
+      `}</style>
+      <div ref={holder} className={`route-leaflet-map ${className ?? ""}`} />
+    </>
+  );
 }
