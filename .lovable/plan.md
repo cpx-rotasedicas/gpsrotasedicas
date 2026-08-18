@@ -41,3 +41,6 @@ Substituir a exibição atual do mapa (pôster estático gerado por MapLibre/can
 - Parser reaproveita `src/lib/gpx.ts` (já lê `<time>`, elevação mín./máx., ganho/perda e duração); nenhuma alteração de banco.
 - Novos/alterados: `src/routes/rotas.$slug.mapa.tsx`, `src/components/route-map/RouteLeafletMap.tsx`, `src/components/route-map/RouteStats.tsx`, `src/lib/overpassPois.ts`; remoção do pôster MapLibre (`RoutePoster.tsx`) e da dependência `maplibre-gl`.
 - Fluxo: GPX/KML → parser XML → lat/lon → GeoJSON/Polyline → Leaflet → OpenStreetMap → mapa interativo.
+
+## Observação
+O componente de pôster MapLibre em progresso (`RoutePoster.tsx`) está com erros de compilação e será removido na execução deste plano, o que resolve esses erros.
