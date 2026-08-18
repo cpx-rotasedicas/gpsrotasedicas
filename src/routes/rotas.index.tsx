@@ -498,7 +498,7 @@ function RotasPage() {
                       <span className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase text-muted-foreground">
                         <Users className="h-3.5 w-3.5 shrink-0" /> Com
                       </span>
-                      {(r.route_companions ?? []).slice(0, 4).map((c, i) => (
+                      {(r.route_companions ?? []).map((c, i) => (
                         <span
                           key={`${r.id}-comp-${i}`}
                           className="inline-flex max-w-[9rem] truncate rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent"
@@ -506,11 +506,6 @@ function RotasPage() {
                           {c.name}
                         </span>
                       ))}
-                      {(r.route_companions ?? []).length > 4 && (
-                        <span className="text-xs font-medium text-muted-foreground">
-                          +{(r.route_companions ?? []).length - 4}
-                        </span>
-                      )}
                     </div>
                   )}
                   <div className="mt-2 flex flex-wrap items-center gap-2">
