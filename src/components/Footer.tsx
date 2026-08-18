@@ -53,11 +53,11 @@ export function Footer() {
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Brand */}
           <div className="flex flex-col items-center gap-4 text-center sm:items-start sm:text-left">
-            <div className="flex items-center justify-center">
+            <div className="flex items-center justify-center rounded-2xl bg-white p-4 shadow-lg shadow-black/10">
               <img
                 src={logo.url}
                 alt="GPS Rotas"
-                className="h-40 w-40 object-contain sm:h-48 sm:w-48"
+                className="h-36 w-36 object-contain sm:h-44 sm:w-44"
               />
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-white/80">
