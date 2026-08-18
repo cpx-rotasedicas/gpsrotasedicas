@@ -328,8 +328,8 @@ function RotasPage() {
               <p className="text-sm font-semibold uppercase tracking-wider text-accent">Comunidade</p>
               <h1 className="mt-2 text-3xl font-bold md:text-5xl">Rotas GPX</h1>
               <p className="mt-3 text-muted-foreground md:text-lg">
-                Baixe rotas no formato <strong>.gpx</strong>&nbsp;ou klm, envie seus próprios trajetos
-                e comente os roteiros da comunidade. Login com Google para participar.
+                <strong>Visualize ROTAS INCRÍVEIS.</strong> Baixe rotas no formato <strong>.gpx</strong>&nbsp;ou klm, envie seus próprios trajetos
+                e comente os roteiros na comunidade. Inclua os amigos que estiveram com vc no roteiro.
               </p>
             </div>
             <Button
