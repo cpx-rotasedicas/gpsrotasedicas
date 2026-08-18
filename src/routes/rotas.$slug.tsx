@@ -709,6 +709,10 @@ function EditDialog({
       toast.error("Título obrigatório");
       return;
     }
+    if (trackError) {
+      toast.error(trackError);
+      return;
+    }
     setSaving(true);
     try {
       let image_path = route.image_path;
@@ -727,6 +731,22 @@ function EditDialog({
         image_path = imgPath;
       }
 
+      // Substituição opcional do arquivo da rota (GPX/KML)
+      const oldPath = route.gpx_path;
+      let gpx_path = oldPath;
+      if (track) {
+        const ext = (track.file.name.split(".").pop() || "gpx").toLowerCase();
+        const newPath = `${route.user_id}/${route.slug}-${Date.now()}.${ext}`;
+        const { error: upErr } = await supabase.storage
+          .from("gpx-files")
+          .upload(newPath, track.file, {
+            contentType: ext === "kml" ? "application/vnd.google-earth.kml+xml" : "application/gpx+xml",
+            upsert: true,
+          });
+        if (upErr) throw upErr;
+        gpx_path = newPath;
+      }
+
       const { error } = await supabase
         .from("routes")
         .update({
@@ -737,9 +757,14 @@ function EditDialog({
           distance_km: form.distance_km ? Number(form.distance_km) : null,
           elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
           image_path,
+          gpx_path,
         })
         .eq("id", route.id);
       if (error) throw error;
+
+      if (track && gpx_path !== oldPath) {
+        await supabase.storage.from("gpx-files").remove([oldPath]);
+      }
 
       // Sincroniza os companheiros marcados
       const { error: delErr } = await supabase
