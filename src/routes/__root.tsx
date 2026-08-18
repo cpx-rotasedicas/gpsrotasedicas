@@ -155,6 +155,7 @@ function RootComponent() {
         <Toaster />
         <InstallPrompt />
         <BackToTop />
+        <ScrollIndicator />
       </AuthProvider>
     </QueryClientProvider>
   );
