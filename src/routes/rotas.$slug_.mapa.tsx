@@ -57,6 +57,21 @@ function RouteMapPage() {
   const [loadingPois, setLoadingPois] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [showScrollHint, setShowScrollHint] = useState(false);
+
+  useEffect(() => {
+    function checkScroll() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setShowScrollHint(docHeight > 24 && window.scrollY < 24);
+    }
+    checkScroll();
+    window.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll);
+    return () => {
+      window.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -194,13 +209,13 @@ function RouteMapPage() {
           </div>
         ) : (
           <ClientOnly
-            fallback={<div className="h-[60vh] w-full animate-pulse bg-muted" />}
+            fallback={<div className="h-[52vh] w-full animate-pulse bg-muted sm:h-[65vh]" />}
           >
-            <Suspense fallback={<div className="h-[60vh] w-full animate-pulse bg-muted" />}>
+            <Suspense fallback={<div className="h-[52vh] w-full animate-pulse bg-muted sm:h-[65vh]" />}>
               <RouteLeafletMap
                 points={stats!.points}
                 pois={pois}
-                className="h-[60vh] w-full sm:h-[70vh]"
+                className="h-[52vh] w-full sm:h-[65vh] md:h-[70vh]"
               />
             </Suspense>
           </ClientOnly>
