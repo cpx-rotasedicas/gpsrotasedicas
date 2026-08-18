@@ -1,12 +1,16 @@
 // Client-side GPX/KML utilities: parse XML, compute distance/elevation,
 // downsample points, encode Google polyline, and convert between formats.
 
-export type GpxPoint = { lat: number; lon: number; ele?: number };
+export type GpxPoint = { lat: number; lon: number; ele?: number; time?: string };
 
 export type GpxStats = {
   points: GpxPoint[];
   distance_km: number;
   elevation_m: number;
+  elevation_loss_m: number;
+  elevation_min_m: number | null;
+  elevation_max_m: number | null;
+  duration_s: number | null;
   bbox: { minLat: number; maxLat: number; minLon: number; maxLon: number };
 };
 
@@ -21,12 +25,15 @@ export function parseGpx(xml: string): GpxStats | null {
       const lon = parseFloat(n.getAttribute("lon") || "");
       const eleNode = n.querySelector("ele");
       const ele = eleNode ? parseFloat(eleNode.textContent || "") : undefined;
-      return { lat, lon, ele: Number.isFinite(ele as number) ? ele : undefined };
+      const timeNode = n.querySelector("time");
+      const time = timeNode?.textContent?.trim() || undefined;
+      return { lat, lon, ele: Number.isFinite(ele as number) ? ele : undefined, time };
     })
     .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon));
   if (points.length < 2) return null;
   return buildStats(points);
 }
+
 
 export function parseKml(xml: string): GpxStats | null {
   const doc = new DOMParser().parseFromString(xml, "application/xml");
