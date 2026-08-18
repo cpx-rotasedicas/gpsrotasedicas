@@ -223,29 +223,33 @@ function escXml(s: string): string {
   );
 }
 
-export function pointsToGpx(points: GpxPoint[], name: string): string {
+export function pointsToGpx(points: GpxPoint[], name: string, desc?: string): string {
   const trkpts = points
     .map(
       (p) =>
-        `<trkpt lat="${p.lat}" lon="${p.lon}">${p.ele != null ? `<ele>${p.ele}</ele>` : ""}</trkpt>`,
+        `<trkpt lat="${p.lat}" lon="${p.lon}">${p.ele != null ? `<ele>${p.ele}</ele>` : ""}${p.time ? `<time>${escXml(p.time)}</time>` : ""}</trkpt>`,
     )
     .join("");
+  const descTag = desc ? `<desc>${escXml(desc)}</desc>` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="GPS Rotas" xmlns="http://www.topografix.com/GPX/1/1">
-  <trk><name>${escXml(name)}</name><trkseg>${trkpts}</trkseg></trk>
+  <metadata><name>${escXml(name)}</name>${descTag}</metadata>
+  <trk><name>${escXml(name)}</name>${descTag}<trkseg>${trkpts}</trkseg></trk>
 </gpx>`;
 }
 
-export function pointsToKml(points: GpxPoint[], name: string): string {
+export function pointsToKml(points: GpxPoint[], name: string, desc?: string): string {
   const coords = points.map((p) => `${p.lon},${p.lat}${p.ele != null ? `,${p.ele}` : ",0"}`).join(" ");
+  const descTag = desc ? `<description>${escXml(desc)}</description>` : "";
   return `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
-    <name>${escXml(name)}</name>
+    <name>${escXml(name)}</name>${descTag}
     <Placemark>
-      <name>${escXml(name)}</name>
+      <name>${escXml(name)}</name>${descTag}
       <LineString><tessellate>1</tessellate><coordinates>${coords}</coordinates></LineString>
     </Placemark>
   </Document>
 </kml>`;
 }
+
