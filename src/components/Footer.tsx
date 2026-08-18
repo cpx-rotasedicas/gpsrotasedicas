@@ -131,7 +131,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/20 pt-8 text-xs text-white/70 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/20 pt-5 text-xs text-white/70 sm:flex-row sm:items-center">
           <p>
             © {new Date().getFullYear()} GPS Rotas Dicas Atualizações. Todos os direitos reservados.
           </p>
