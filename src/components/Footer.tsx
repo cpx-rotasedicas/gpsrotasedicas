@@ -53,11 +53,13 @@ export function Footer() {
         <div className="grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {/* Brand */}
           <div className="flex justify-center sm:justify-start">
-            <img
-              src={logo.url}
-              alt="GPS Rotas & Dicas"
-              className="block w-44 max-w-full object-contain lg:w-full"
-            />
+            <div className="bg-[#013F94] p-2">
+              <img
+                src={logo.url}
+                alt="GPS Rotas & Dicas"
+                className="block w-44 max-w-full object-contain lg:w-full"
+              />
+            </div>
           </div>
 
           {/* Navegação — Mapas & Dispositivos */}
