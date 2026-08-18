@@ -508,6 +508,14 @@ function RotasPage() {
                       ))}
                     </div>
                   )}
+                  <Link
+                    to="/rotas/$slug/mapa"
+                    params={{ slug: r.slug }}
+                    className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-sky-600 to-sky-500 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-sky-900/20 ring-1 ring-sky-400/50 transition hover:from-sky-500 hover:to-sky-400 hover:shadow-lg hover:shadow-sky-900/25"
+                    title="Ver mapa interativo da rota"
+                  >
+                    <MapIcon className="h-5 w-5" /> Ver mapa interativo
+                  </Link>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     <Link
                       to="/rotas/$slug"
@@ -515,14 +523,6 @@ function RotasPage() {
                       className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary hover:bg-primary/20"
                     >
                       <RouteIcon className="h-3 w-3" /> Ver rota
-                    </Link>
-                    <Link
-                      to="/rotas/$slug/mapa"
-                      params={{ slug: r.slug }}
-                      className="inline-flex items-center gap-1 rounded-full bg-sky-500/10 px-2 py-0.5 text-xs font-medium text-sky-700 hover:bg-sky-500/20"
-                      title="Ver mapa da rota"
-                    >
-                      <MapIcon className="h-3 w-3" /> Ver mapa
                     </Link>
                     <button
                       type="button"
