@@ -42,6 +42,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
+import { parseRouteFile, type GpxStats } from "@/lib/gpx";
 import { buildRouteShareImage } from "@/lib/shareRouteImage";
 import { buildRouteShareText } from "@/lib/shareRouteText";
 import { StarRating } from "@/components/StarRating";
