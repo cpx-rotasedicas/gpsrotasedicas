@@ -10,6 +10,7 @@ import {
   Pencil,
   Trash2,
   Users,
+  Map as MapIcon,
   X,
 
 } from "lucide-react";
@@ -324,6 +325,16 @@ function RouteDetail() {
             <div className="flex-1" />
             <h1 className="flex-1 truncate whitespace-nowrap text-center text-lg font-bold leading-tight sm:text-2xl md:text-3xl lg:text-4xl" title={route.title}>{route.title}</h1>
             <div className="flex flex-1 justify-end gap-2">
+              <Button
+                asChild
+                size="sm"
+                variant="outline"
+                className="border-sky-600/40 text-sky-700 hover:bg-sky-600/10 hover:text-sky-700"
+              >
+                <Link to="/rotas/$slug/mapa" params={{ slug: route.slug }} title="Ver mapa da rota">
+                  <MapIcon className="mr-1 h-4 w-4" /> Ver mapa
+                </Link>
+              </Button>
               <Button
                 size="icon"
                 variant="outline"

@@ -14,18 +14,39 @@ export type GpxStats = {
   bbox: { minLat: number; maxLat: number; minLon: number; maxLon: number };
 };
 
+/**
+ * Faz o parse do XML tolerando arquivos com prefixos de namespace não
+ * declarados (comum em GPX exportado por Garmin/Tread): se o parser estrito
+ * falhar, reprocessa com o parser de HTML, que é tolerante.
+ */
+export function parseXmlTolerant(xml: string): Document | null {
+  const strict = new DOMParser().parseFromString(xml, "application/xml");
+  if (!strict.querySelector("parsererror")) return strict;
+  const loose = new DOMParser().parseFromString(xml, "text/html");
+  return loose.body ? loose : null;
+}
+
 export function parseGpx(xml: string): GpxStats | null {
-  const doc = new DOMParser().parseFromString(xml, "application/xml");
-  if (doc.querySelector("parsererror")) return null;
-  const ptNodes = Array.from(doc.querySelectorAll("trkpt, rtept, wpt"));
+  const doc = parseXmlTolerant(xml);
+  if (!doc) return null;
+
+  // Ordem do documento, incluindo os shape points de rotas Garmin
+  // (<gpxx:rpt>), que carregam a geometria real quando o GPX tem poucos
+  // <rtept> (apenas os via points).
+  const all = Array.from(doc.getElementsByTagName("*"));
+  const trkpts = all.filter((el) => tag(el) === "trkpt");
+  const routeNodes = all.filter((el) => tag(el) === "rtept" || tag(el) === "rpt");
+  const wpts = all.filter((el) => tag(el) === "wpt");
+  const ptNodes = trkpts.length >= 2 ? trkpts : routeNodes.length >= 2 ? routeNodes : wpts;
   if (ptNodes.length < 2) return null;
+
   const points: GpxPoint[] = ptNodes
     .map((n) => {
       const lat = parseFloat(n.getAttribute("lat") || "");
       const lon = parseFloat(n.getAttribute("lon") || "");
-      const eleNode = n.querySelector("ele");
+      const eleNode = Array.from(n.children).find((c) => tag(c) === "ele");
       const ele = eleNode ? parseFloat(eleNode.textContent || "") : undefined;
-      const timeNode = n.querySelector("time");
+      const timeNode = Array.from(n.children).find((c) => tag(c) === "time");
       const time = timeNode?.textContent?.trim() || undefined;
       return { lat, lon, ele: Number.isFinite(ele as number) ? ele : undefined, time };
     })
@@ -35,9 +56,10 @@ export function parseGpx(xml: string): GpxStats | null {
 }
 
 
+
 export function parseKml(xml: string): GpxStats | null {
-  const doc = new DOMParser().parseFromString(xml, "application/xml");
-  if (doc.querySelector("parsererror")) return null;
+  const doc = parseXmlTolerant(xml);
+  if (!doc) return null;
   const points: GpxPoint[] = [];
   // <coordinates>lon,lat[,alt] lon,lat[,alt] ...</coordinates>
   const coordNodes = Array.from(doc.getElementsByTagName("coordinates"));
