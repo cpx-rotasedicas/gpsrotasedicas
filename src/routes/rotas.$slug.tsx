@@ -847,6 +847,22 @@ function EditDialog({
           <Label htmlFor="e-photo">Trocar foto</Label>
           <Input id="e-photo" type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
         </div>
+        <div>
+          <Label htmlFor="e-track">Substituir arquivo GPX/KML (opcional)</Label>
+          <Input
+            id="e-track"
+            type="file"
+            accept=".gpx,.kml"
+            onChange={(e) => void pickTrack(e.target.files?.[0] ?? null)}
+          />
+          {trackError && <p className="mt-1 text-sm text-destructive">{trackError}</p>}
+          {track && (
+            <p className="mt-1 text-sm text-muted-foreground">
+              {track.file.name} — {track.stats.points.length.toLocaleString("pt-BR")} pontos,{" "}
+              {track.stats.distance_km} km, ↑ {track.stats.elevation_m} m
+            </p>
+          )}
+        </div>
         <CompanionPicker companions={companions} onChange={setCompanions} />
         <DialogFooter>
           <Button type="submit" disabled={saving}>
