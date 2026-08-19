@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Menu, LogOut, ChevronDown } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,8 +27,14 @@ type NavItem = {
 };
 
 const nav: NavItem[] = [
-  { to: "/mapas", label: "Mapas" },
-  { to: "/rotas", label: "Rotas GPX" },
+  {
+    to: "/rotas",
+    label: "Rotas GPX",
+    children: [
+      { to: "/rotas", label: "Rotas GPX" },
+      { to: "/mapas", label: "Mapas" },
+    ],
+  },
   { to: "/comunidade", label: "Comunidade" },
   {
     to: "/dicas",
@@ -107,30 +113,7 @@ export function Header() {
         <nav className="hidden items-center justify-center gap-1 lg:flex">
           {nav.map((item) =>
             item.children ? (
-              <DropdownMenu key={item.to}>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary data-[state=open]:bg-secondary data-[state=open]:text-primary"
-                  >
-                    {item.label} <ChevronDown className="h-4 w-4" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="min-w-[12rem]">
-                  {item.children.map((child) => (
-                    <DropdownMenuItem key={child.to} asChild>
-                      <Link
-                        to={child.to}
-                        className="w-full cursor-pointer"
-                        activeProps={{ className: "font-semibold text-primary" }}
-                        activeOptions={{ exact: child.to === "/" }}
-                      >
-                        {child.label}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <NavDropdown key={item.to} item={item} />
             ) : (
               <Link
                 key={item.to}
@@ -219,6 +202,65 @@ export function Header() {
     </header>
     <div className="h-24 md:h-28" aria-hidden="true" />
     </>
+  );
+}
+
+function NavDropdown({ item }: { item: NavItem }) {
+  const [open, setOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const scheduleClose = () => {
+    closeTimer.current = setTimeout(() => setOpen(false), 150);
+  };
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+  const handleEnter = () => {
+    cancelClose();
+    setOpen(true);
+  };
+  const handleLeave = () => {
+    scheduleClose();
+  };
+
+  return (
+    <DropdownMenu open={open} onOpenChange={setOpen}>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          onMouseEnter={handleEnter}
+          onMouseLeave={handleLeave}
+          className="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary data-[state=open]:bg-secondary data-[state=open]:text-primary"
+        >
+          {item.label}{" "}
+          <ChevronDown
+            className={`h-4 w-4 text-[var(--logo-light-blue)] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="start"
+        className="min-w-[12rem]"
+        onMouseEnter={handleEnter}
+        onMouseLeave={handleLeave}
+      >
+        {item.children!.map((child) => (
+          <DropdownMenuItem key={child.to} asChild>
+            <Link
+              to={child.to}
+              className="w-full cursor-pointer"
+              activeProps={{ className: "font-semibold text-primary" }}
+              activeOptions={{ exact: child.to === "/" }}
+            >
+              {child.label}
+            </Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
