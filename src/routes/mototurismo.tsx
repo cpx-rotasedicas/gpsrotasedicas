@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import type { LucideIcon } from "lucide-react";
-import { Compass, Route, Users, Mountain, ArrowRight, MapPin } from "lucide-react";
+import { Compass, Route as RouteIcon, Users, Mountain, ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/guia-hero.jpg.asset.json";
 import guiaImg from "@/assets/guia-documentos.jpg.asset.json";
