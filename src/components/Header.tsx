@@ -27,8 +27,14 @@ type NavItem = {
 };
 
 const nav: NavItem[] = [
-  { to: "/mapas", label: "Mapas" },
-  { to: "/rotas", label: "Rotas GPX" },
+  {
+    to: "/rotas",
+    label: "Rotas GPX",
+    children: [
+      { to: "/rotas", label: "Rotas GPX" },
+      { to: "/mapas", label: "Mapas" },
+    ],
+  },
   { to: "/comunidade", label: "Comunidade" },
   {
     to: "/dicas",
