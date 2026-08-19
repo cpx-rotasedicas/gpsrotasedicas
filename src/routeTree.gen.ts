@@ -30,6 +30,7 @@ import { Route as GuiaDocumentosRouteImport } from './routes/guia.documentos'
 import { Route as GuiaChecklistsRouteImport } from './routes/guia.checklists'
 import { Route as DicasSlugRouteImport } from './routes/dicas.$slug'
 import { Route as ApiExtractRouteRouteImport } from './routes/api/extract-route'
+import { Route as GuiaRotaEmGrupoIndexRouteImport } from './routes/guia.rota-em-grupo.index'
 import { Route as RotasSlugMapaRouteImport } from './routes/rotas.$slug_.mapa'
 
 const SuporteRoute = SuporteRouteImport.update({
@@ -137,6 +138,11 @@ const ApiExtractRouteRoute = ApiExtractRouteRouteImport.update({
   path: '/api/extract-route',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuiaRotaEmGrupoIndexRoute = GuiaRotaEmGrupoIndexRouteImport.update({
+  id: '/guia/rota-em-grupo/',
+  path: '/guia/rota-em-grupo/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RotasSlugMapaRoute = RotasSlugMapaRouteImport.update({
   id: '/rotas/$slug_/mapa',
   path: '/rotas/$slug/mapa',
@@ -166,6 +172,7 @@ export interface FileRoutesByFullPath {
   '/guia/': typeof GuiaIndexRoute
   '/rotas/': typeof RotasIndexRoute
   '/rotas/$slug/mapa': typeof RotasSlugMapaRoute
+  '/guia/rota-em-grupo/': typeof GuiaRotaEmGrupoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -190,6 +197,7 @@ export interface FileRoutesByTo {
   '/guia': typeof GuiaIndexRoute
   '/rotas': typeof RotasIndexRoute
   '/rotas/$slug/mapa': typeof RotasSlugMapaRoute
+  '/guia/rota-em-grupo': typeof GuiaRotaEmGrupoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -215,6 +223,7 @@ export interface FileRoutesById {
   '/guia/': typeof GuiaIndexRoute
   '/rotas/': typeof RotasIndexRoute
   '/rotas/$slug_/mapa': typeof RotasSlugMapaRoute
+  '/guia/rota-em-grupo/': typeof GuiaRotaEmGrupoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -241,6 +250,7 @@ export interface FileRouteTypes {
     | '/guia/'
     | '/rotas/'
     | '/rotas/$slug/mapa'
+    | '/guia/rota-em-grupo/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -265,6 +275,7 @@ export interface FileRouteTypes {
     | '/guia'
     | '/rotas'
     | '/rotas/$slug/mapa'
+    | '/guia/rota-em-grupo'
   id:
     | '__root__'
     | '/'
@@ -289,6 +300,7 @@ export interface FileRouteTypes {
     | '/guia/'
     | '/rotas/'
     | '/rotas/$slug_/mapa'
+    | '/guia/rota-em-grupo/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -314,6 +326,7 @@ export interface RootRouteChildren {
   GuiaIndexRoute: typeof GuiaIndexRoute
   RotasIndexRoute: typeof RotasIndexRoute
   RotasSlugMapaRoute: typeof RotasSlugMapaRoute
+  GuiaRotaEmGrupoIndexRoute: typeof GuiaRotaEmGrupoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -465,6 +478,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiExtractRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guia/rota-em-grupo/': {
+      id: '/guia/rota-em-grupo/'
+      path: '/guia/rota-em-grupo'
+      fullPath: '/guia/rota-em-grupo/'
+      preLoaderRoute: typeof GuiaRotaEmGrupoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rotas/$slug_/mapa': {
       id: '/rotas/$slug_/mapa'
       path: '/rotas/$slug/mapa'
@@ -498,6 +518,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuiaIndexRoute: GuiaIndexRoute,
   RotasIndexRoute: RotasIndexRoute,
   RotasSlugMapaRoute: RotasSlugMapaRoute,
+  GuiaRotaEmGrupoIndexRoute: GuiaRotaEmGrupoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
