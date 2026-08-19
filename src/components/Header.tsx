@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Menu, LogOut } from "lucide-react";
+import { Menu, LogOut, ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -11,21 +11,56 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import logoMobile from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
 import { useAuth } from "@/lib/useAuth";
 
-const nav = [
+type NavItem = {
+  to: string;
+  label: string;
+  children?: NavItem[];
+};
+
+const nav: NavItem[] = [
   { to: "/mapas", label: "Mapas" },
   { to: "/rotas", label: "Rotas GPX" },
-  { to: "/guia", label: "Guia do Viajante" },
-  { to: "/expedicao", label: "Expedição" },
   { to: "/comunidade", label: "Comunidade" },
-  { to: "/dicas", label: "Dicas & Tutoriais" },
-  { to: "/faq", label: "FAQ" },
-  { to: "/suporte", label: "Suporte" },
-  { to: "/contato", label: "Contato" },
+  {
+    to: "/dicas",
+    label: "Dicas & Tutoriais",
+    children: [
+      { to: "/dicas", label: "Dicas & Tutoriais" },
+      { to: "/faq", label: "FAQ" },
+      { to: "/expedicao", label: "Expedição" },
+    ],
+  },
+  {
+    to: "/mototurismo",
+    label: "Mototurismo",
+    children: [
+      { to: "/mototurismo", label: "Mototurismo" },
+      { to: "/guia", label: "Guia do Viajante" },
+    ],
+  },
+  {
+    to: "/contato",
+    label: "Contato",
+    children: [
+      { to: "/contato", label: "Contato" },
+      { to: "/suporte", label: "Suporte" },
+    ],
+  },
 ];
+
+function isActivePath(to: string, pathname: string) {
+  if (to === "/") return pathname === "/";
+  return pathname === to || pathname.startsWith(`${to}/`);
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -70,17 +105,44 @@ export function Header() {
         </Link>
 
         <nav className="hidden items-center justify-center gap-1 lg:flex">
-          {nav.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className="whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary"
-              activeProps={{ className: "whitespace-nowrap rounded-md px-3 py-2 text-base font-semibold text-primary bg-secondary" }}
-              activeOptions={{ exact: item.to === "/" }}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {nav.map((item) =>
+            item.children ? (
+              <DropdownMenu key={item.to}>
+                <DropdownMenuTrigger asChild>
+                  <button
+                    type="button"
+                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary data-[state=open]:bg-secondary data-[state=open]:text-primary"
+                  >
+                    {item.label} <ChevronDown className="h-4 w-4" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="min-w-[12rem]">
+                  {item.children.map((child) => (
+                    <DropdownMenuItem key={child.to} asChild>
+                      <Link
+                        to={child.to}
+                        className="w-full cursor-pointer"
+                        activeProps={{ className: "font-semibold text-primary" }}
+                        activeOptions={{ exact: child.to === "/" }}
+                      >
+                        {child.label}
+                      </Link>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary"
+                activeProps={{ className: "whitespace-nowrap rounded-md px-3 py-2 text-base font-semibold text-primary bg-secondary" }}
+                activeOptions={{ exact: item.to === "/" }}
+              >
+                {item.label}
+              </Link>
+            )
+          )}
         </nav>
 
         <div className="flex items-center justify-end gap-2">
@@ -124,18 +186,22 @@ export function Header() {
             <SheetContent side="right" className="w-72">
               <SheetTitle className="sr-only">Menu de navegação</SheetTitle>
               <div className="mt-8 flex flex-col gap-1">
-                {nav.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary"
-                    activeProps={{ className: "rounded-md px-3 py-3 text-base font-semibold text-primary bg-secondary" }}
-                    activeOptions={{ exact: item.to === "/" }}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+                {nav.map((item) =>
+                  item.children ? (
+                    <MobileNavGroup key={item.to} item={item} onNavigate={() => setOpen(false)} />
+                  ) : (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={() => setOpen(false)}
+                      className="rounded-md px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary"
+                      activeProps={{ className: "rounded-md px-3 py-3 text-base font-semibold text-primary bg-secondary" }}
+                      activeOptions={{ exact: item.to === "/" }}
+                    >
+                      {item.label}
+                    </Link>
+                  )
+                )}
                 {!user && (
                   <Link
                     to="/auth"
@@ -153,5 +219,39 @@ export function Header() {
     </header>
     <div className="h-24 md:h-28" aria-hidden="true" />
     </>
+  );
+}
+
+function MobileNavGroup({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+      <CollapsibleTrigger asChild>
+        <button
+          type="button"
+          className="flex w-full items-center justify-between rounded-md px-3 py-3 text-base font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary"
+        >
+          {item.label}
+          <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
+        </button>
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <div className="flex flex-col gap-1 border-l-2 border-border pl-4 ml-3">
+          {item.children?.map((child) => (
+            <Link
+              key={child.to}
+              to={child.to}
+              onClick={onNavigate}
+              className="rounded-md px-3 py-2.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-primary"
+              activeProps={{ className: "rounded-md px-3 py-2.5 text-sm font-semibold text-primary bg-secondary" }}
+              activeOptions={{ exact: child.to === "/" }}
+            >
+              {child.label}
+            </Link>
+          ))}
+        </div>
+      </CollapsibleContent>
+    </Collapsible>
   );
 }

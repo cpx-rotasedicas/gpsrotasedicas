@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as MototurismoRouteImport } from './routes/mototurismo'
 import { Route as MapasRouteImport } from './routes/mapas'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ExpedicaoRouteImport } from './routes/expedicao'
@@ -39,6 +40,11 @@ const SuporteRoute = SuporteRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MototurismoRoute = MototurismoRouteImport.update({
+  id: '/mototurismo',
+  path: '/mototurismo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapasRoute = MapasRouteImport.update({
@@ -146,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
+  '/mototurismo': typeof MototurismoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
@@ -169,6 +176,7 @@ export interface FileRoutesByTo {
   '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
+  '/mototurismo': typeof MototurismoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
@@ -193,6 +201,7 @@ export interface FileRoutesById {
   '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
+  '/mototurismo': typeof MototurismoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
@@ -218,6 +227,7 @@ export interface FileRouteTypes {
     | '/expedicao'
     | '/faq'
     | '/mapas'
+    | '/mototurismo'
     | '/sitemap.xml'
     | '/suporte'
     | '/api/extract-route'
@@ -241,6 +251,7 @@ export interface FileRouteTypes {
     | '/expedicao'
     | '/faq'
     | '/mapas'
+    | '/mototurismo'
     | '/sitemap.xml'
     | '/suporte'
     | '/api/extract-route'
@@ -264,6 +275,7 @@ export interface FileRouteTypes {
     | '/expedicao'
     | '/faq'
     | '/mapas'
+    | '/mototurismo'
     | '/sitemap.xml'
     | '/suporte'
     | '/api/extract-route'
@@ -288,6 +300,7 @@ export interface RootRouteChildren {
   ExpedicaoRoute: typeof ExpedicaoRoute
   FaqRoute: typeof FaqRoute
   MapasRoute: typeof MapasRoute
+  MototurismoRoute: typeof MototurismoRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuporteRoute: typeof SuporteRoute
   ApiExtractRouteRoute: typeof ApiExtractRouteRoute
@@ -317,6 +330,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mototurismo': {
+      id: '/mototurismo'
+      path: '/mototurismo'
+      fullPath: '/mototurismo'
+      preLoaderRoute: typeof MototurismoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mapas': {
@@ -464,6 +484,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExpedicaoRoute: ExpedicaoRoute,
   FaqRoute: FaqRoute,
   MapasRoute: MapasRoute,
+  MototurismoRoute: MototurismoRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuporteRoute: SuporteRoute,
   ApiExtractRouteRoute: ApiExtractRouteRoute,
