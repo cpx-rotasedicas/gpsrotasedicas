@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import type { LucideIcon } from "lucide-react";
 import { Compass, Route, Users, Mountain, ArrowRight, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/guia-hero.jpg.asset.json";
@@ -46,7 +47,15 @@ export const Route = createFileRoute("/mototurismo")({
   component: MototurismoPage,
 });
 
-const blocks = [
+interface Block {
+  to: string;
+  icon: LucideIcon;
+  title: string;
+  text: string;
+  image: string;
+}
+
+const blocks: Block[] = [
   {
     to: "/guia",
     icon: Compass,
@@ -75,7 +84,7 @@ const blocks = [
     text: "O projeto completo de São Paulo a Calgary: roteiro, orçamento e PDF para download.",
     image: heroImg.url,
   },
-] as const;
+];
 
 function MototurismoPage() {
   return (
