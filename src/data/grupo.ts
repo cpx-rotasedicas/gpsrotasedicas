@@ -1,10 +1,10 @@
-import estradaReal from "@/assets/trip-estrada-real.jpg.asset.json";
-import canastra from "@/assets/trip-canastra.jpg.asset.json";
-import capitolio from "@/assets/trip-capitolio.jpg.asset.json";
-import corumbau from "@/assets/trip-corumbau.jpg.asset.json";
-import rioDoRastro from "@/assets/trip-rio-do-rastro.jpg.asset.json";
-import chapada from "@/assets/trip-chapada.jpg.asset.json";
-import grupoHero from "@/assets/grupo-hero.jpg.asset.json";
+import estradaReal from "@/assets/trip-estrada-real.jpg";
+import canastra from "@/assets/trip-canastra.jpg";
+import capitolio from "@/assets/trip-capitolio.jpg";
+import corumbau from "@/assets/trip-corumbau.jpg";
+import rioDoRastro from "@/assets/trip-rio-do-rastro.jpg";
+import chapada from "@/assets/trip-chapada.jpg";
+import grupoHero from "@/assets/grupo-hero.jpg";
 
 export const RIDING_STYLES = [
   "On-road",
@@ -64,18 +64,18 @@ export const MONTHS = [
 ] as const;
 
 export const tripImages: Record<string, string> = {
-  "estrada-real": estradaReal.url,
-  "serra-da-canastra": canastra.url,
-  capitolio: capitolio.url,
-  corumbau: corumbau.url,
-  "serra-do-rio-do-rastro": rioDoRastro.url,
-  "chapada-diamantina": chapada.url,
+  "estrada-real": estradaReal,
+  "serra-da-canastra": canastra,
+  capitolio: capitolio,
+  corumbau: corumbau,
+  "serra-do-rio-do-rastro": rioDoRastro,
+  "chapada-diamantina": chapada,
 };
 
-export const grupoHeroImage = grupoHero.url;
+export const grupoHeroImage = grupoHero;
 
 export function tripImage(slug: string | null | undefined) {
-  return (slug && tripImages[slug]) || grupoHero.url;
+  return (slug && tripImages[slug]) || grupoHero;
 }
 
 export const DISCLAIMER =
