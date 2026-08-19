@@ -137,6 +137,17 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} GPS Rotas Dicas Atualizações. Todos os direitos reservados.
           </p>
+          <p>
+            Desenvolvido por{" "}
+            <a
+              href="https://gpsdata.com.br/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white transition-colors hover:text-white/90 hover:underline"
+            >
+              GPSdata Sistemas
+            </a>
+          </p>
           <div className="flex gap-6">
             <a href="#" className="transition-colors hover:text-white">
               Privacidade
