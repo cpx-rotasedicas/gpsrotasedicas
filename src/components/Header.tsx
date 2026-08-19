@@ -205,6 +205,65 @@ export function Header() {
   );
 }
 
+function NavDropdown({ item }: { item: NavItem }) {
+  const [open, setOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const scheduleClose = () => {
+    closeTimer.current = setTimeout(() => setOpen(false), 150);
+  };
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+  const handleEnter = () => {
+    cancelClose();
+    setOpen(true);
+  };
+  const handleLeave = () => {
+    scheduleClose();
+  };
+
+  return (
+    <DropdownMenu open={open} onOpenChange={setOpen}>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          onMouseEnter={handleEnter}
+          onMouseLeave={handleLeave}
+          className="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary data-[state=open]:bg-secondary data-[state=open]:text-primary"
+        >
+          {item.label}{" "}
+          <ChevronDown
+            className={`h-4 w-4 text-[var(--logo-light-blue)] transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        align="start"
+        className="min-w-[12rem]"
+        onMouseEnter={handleEnter}
+        onMouseLeave={handleLeave}
+      >
+        {item.children!.map((child) => (
+          <DropdownMenuItem key={child.to} asChild>
+            <Link
+              to={child.to}
+              className="w-full cursor-pointer"
+              activeProps={{ className: "font-semibold text-primary" }}
+              activeOptions={{ exact: child.to === "/" }}
+            >
+              {child.label}
+            </Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function MobileNavGroup({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
   const [isOpen, setIsOpen] = useState(false);
 
