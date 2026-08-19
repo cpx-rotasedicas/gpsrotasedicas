@@ -65,7 +65,7 @@ const blocks: Block[] = [
   },
   {
     to: "/rotas",
-    icon: Route,
+    icon: RouteIcon,
     title: "Rotas GPX",
     text: "Baixe traçados prontos para o seu GPS e descubra estradas incríveis para moto.",
     image: rotasImg.url,
