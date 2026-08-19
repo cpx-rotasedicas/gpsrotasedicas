@@ -16,27 +16,57 @@ export type Database = {
     Tables: {
       profiles: {
         Row: {
+          availability: string | null
           avatar_url: string | null
+          bike_category: string | null
+          bike_model: string | null
           bio: string | null
+          city: string | null
           created_at: string
           display_name: string | null
+          experience_level: string | null
           id: string
+          interests: string | null
+          pace: string | null
+          public_listing: boolean
+          riding_style: string | null
+          state: string | null
           updated_at: string
         }
         Insert: {
+          availability?: string | null
           avatar_url?: string | null
+          bike_category?: string | null
+          bike_model?: string | null
           bio?: string | null
+          city?: string | null
           created_at?: string
           display_name?: string | null
+          experience_level?: string | null
           id: string
+          interests?: string | null
+          pace?: string | null
+          public_listing?: boolean
+          riding_style?: string | null
+          state?: string | null
           updated_at?: string
         }
         Update: {
+          availability?: string | null
           avatar_url?: string | null
+          bike_category?: string | null
+          bike_model?: string | null
           bio?: string | null
+          city?: string | null
           created_at?: string
           display_name?: string | null
+          experience_level?: string | null
           id?: string
+          interests?: string | null
+          pace?: string | null
+          public_listing?: boolean
+          riding_style?: string | null
+          state?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -159,6 +189,234 @@ export type Database = {
           title?: string
           user_id?: string | null
           vehicle?: string
+        }
+        Relationships: []
+      }
+      trip_checklist_progress: {
+        Row: {
+          checked: boolean
+          item_id: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          checked?: boolean
+          item_id: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          checked?: boolean
+          item_id?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      trip_join_requests: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          id: string
+          message: string | null
+          status: string
+          trip_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          message?: string | null
+          status?: string
+          trip_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          message?: string | null
+          status?: string
+          trip_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trip_join_requests_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "trips"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trip_participants: {
+        Row: {
+          created_at: string
+          display_name: string | null
+          id: string
+          role: string
+          trip_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          role?: string
+          trip_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          display_name?: string | null
+          id?: string
+          role?: string
+          trip_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trip_participants_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "trips"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trip_stops: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          kind: string
+          name: string
+          position: number
+          trip_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          kind?: string
+          name: string
+          position?: number
+          trip_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          kind?: string
+          name?: string
+          position?: number
+          trip_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trip_stops_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "trips"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trips: {
+        Row: {
+          bike_recommendation: string | null
+          created_at: string
+          description: string | null
+          destination: string
+          distance_km: number | null
+          end_date: string | null
+          experience_level: string | null
+          fuel_plan: string | null
+          id: string
+          is_demo: boolean
+          lodging: string | null
+          max_participants: number
+          notes: string | null
+          organizer_id: string | null
+          organizer_name: string | null
+          origin_city: string | null
+          origin_state: string | null
+          pace: string | null
+          region: string | null
+          regroup_points: string | null
+          riding_style: string
+          rules: string | null
+          seed_participants: number
+          slug: string | null
+          start_date: string
+          status: string
+          terrain: string | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          bike_recommendation?: string | null
+          created_at?: string
+          description?: string | null
+          destination: string
+          distance_km?: number | null
+          end_date?: string | null
+          experience_level?: string | null
+          fuel_plan?: string | null
+          id?: string
+          is_demo?: boolean
+          lodging?: string | null
+          max_participants?: number
+          notes?: string | null
+          organizer_id?: string | null
+          organizer_name?: string | null
+          origin_city?: string | null
+          origin_state?: string | null
+          pace?: string | null
+          region?: string | null
+          regroup_points?: string | null
+          riding_style?: string
+          rules?: string | null
+          seed_participants?: number
+          slug?: string | null
+          start_date: string
+          status?: string
+          terrain?: string | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          bike_recommendation?: string | null
+          created_at?: string
+          description?: string | null
+          destination?: string
+          distance_km?: number | null
+          end_date?: string | null
+          experience_level?: string | null
+          fuel_plan?: string | null
+          id?: string
+          is_demo?: boolean
+          lodging?: string | null
+          max_participants?: number
+          notes?: string | null
+          organizer_id?: string | null
+          organizer_name?: string | null
+          origin_city?: string | null
+          origin_state?: string | null
+          pace?: string | null
+          region?: string | null
+          regroup_points?: string | null
+          riding_style?: string
+          rules?: string | null
+          seed_participants?: number
+          slug?: string | null
+          start_date?: string
+          status?: string
+          terrain?: string | null
+          title?: string
+          updated_at?: string
         }
         Relationships: []
       }
