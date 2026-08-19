@@ -113,30 +113,7 @@ export function Header() {
         <nav className="hidden items-center justify-center gap-1 lg:flex">
           {nav.map((item) =>
             item.children ? (
-              <DropdownMenu key={item.to}>
-                <DropdownMenuTrigger asChild>
-                  <button
-                    type="button"
-                    className="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary data-[state=open]:bg-secondary data-[state=open]:text-primary"
-                  >
-                    {item.label} <ChevronDown className="h-4 w-4" />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="min-w-[12rem]">
-                  {item.children.map((child) => (
-                    <DropdownMenuItem key={child.to} asChild>
-                      <Link
-                        to={child.to}
-                        className="w-full cursor-pointer"
-                        activeProps={{ className: "font-semibold text-primary" }}
-                        activeOptions={{ exact: child.to === "/" }}
-                      >
-                        {child.label}
-                      </Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <NavDropdown key={item.to} item={item} />
             ) : (
               <Link
                 key={item.to}
