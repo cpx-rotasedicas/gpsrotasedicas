@@ -148,7 +148,7 @@ type RiderRow = {
 
 function RotaEmGrupoPage() {
   const { q, mes, estilo } = Route.useSearch();
-  const navigate = useNavigate({ from: "/guia/rota-em-grupo" });
+  const navigate = useNavigate({ from: "/guia/rota-em-grupo/" });
   const { user, profile, signInGoogle } = useAuth();
   const queryClient = useQueryClient();
 
