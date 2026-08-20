@@ -1,7 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import { z } from "zod";
 import { toast } from "sonner";
 import {
@@ -63,13 +62,13 @@ import {
 } from "@/data/grupo";
 
 const searchSchema = z.object({
-  q: fallback(z.string(), "").default(""),
-  mes: fallback(z.string(), "").default(""),
-  estilo: fallback(z.string(), "").default(""),
+  q: z.string().catch("").default(""),
+  mes: z.string().catch("").default(""),
+  estilo: z.string().catch("").default(""),
 });
 
 export const Route = createFileRoute("/guia/rota-em-grupo/")({
-  validateSearch: zodValidator(searchSchema),
+  validateSearch: (search: Record<string, unknown>) => searchSchema.parse(search),
   head: () => ({
     meta: [
       { title: "Rota em Grupo — Encontre companheiros para viajar de moto" },
@@ -149,7 +148,7 @@ type RiderRow = {
 
 function RotaEmGrupoPage() {
   const { q, mes, estilo } = Route.useSearch();
-  const navigate = useNavigate({ from: "/guia/rota-em-grupo" });
+  const navigate = useNavigate({ from: "/guia/rota-em-grupo/" });
   const { user, profile, signInGoogle } = useAuth();
   const queryClient = useQueryClient();
 

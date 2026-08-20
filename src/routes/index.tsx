@@ -201,22 +201,23 @@ function Index() {
 
 
 
-      {/* TEASER EXPEDIÇÃO PAN-AMERICANA */}
+      {/* TEASER ROTA EM GRUPO */}
       <section
-        id="expedicao"
+        id="rota-em-grupo"
         className="section-reveal py-16 md:py-24"
-        style={{ "--reveal-bg": `url(${expedicaoBg.url})` } as React.CSSProperties}
+        style={{ "--reveal-bg": `url(${grupoHeroImage})` } as React.CSSProperties}
       >
         <div className="container relative mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-              <Bike className="h-3.5 w-3.5" /> Expedição
+              <Users className="h-3.5 w-3.5" /> Rota em Grupo
             </span>
             <h2 className="mt-5 text-3xl font-extrabold text-white md:text-5xl">
-              Pan-Americana Brasil–Canadá de Motocicleta
+              Sua próxima grande rota começa em boa companhia
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-white/85 md:text-xl">
-              Uma expedição terrestre realista de São Paulo a Calgary, atravessando a América do Sul, Central e os Estados Unidos — com travessia marítima da moto entre Colômbia e Panamá.
+              Encontre motociclistas com o mesmo estilo de pilotagem, entre em viagens já organizadas ou crie a
+              sua: destino, datas, ritmo, paradas, pontos de reagrupamento e checklist do grupo.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
               <Button
@@ -224,19 +225,9 @@ function Index() {
                 size="lg"
                 className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-[var(--shadow-glow)] gap-2"
               >
-                <Link to="/expedicao">
-                  Conheça a expedição <ArrowRight className="h-4 w-4" />
+                <Link to="/guia/rota-em-grupo" search={{ q: "", mes: "", estilo: "" }}>
+                  Encontrar meu grupo <ArrowRight className="h-4 w-4" />
                 </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white gap-2"
-              >
-                <a href={expedicaoPdf.url} target="_blank" rel="noopener noreferrer" download>
-                  <FileDown className="h-5 w-5" /> Baixar PDF
-                </a>
               </Button>
             </div>
           </div>
