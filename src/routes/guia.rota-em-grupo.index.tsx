@@ -62,13 +62,13 @@ import {
 } from "@/data/grupo";
 
 const searchSchema = z.object({
-  q: fallback(z.string(), "").default(""),
-  mes: fallback(z.string(), "").default(""),
-  estilo: fallback(z.string(), "").default(""),
+  q: z.string().catch("").default(""),
+  mes: z.string().catch("").default(""),
+  estilo: z.string().catch("").default(""),
 });
 
 export const Route = createFileRoute("/guia/rota-em-grupo/")({
-  validateSearch: zodValidator(searchSchema),
+  validateSearch: (search: Record<string, unknown>) => searchSchema.parse(search),
   head: () => ({
     meta: [
       { title: "Rota em Grupo — Encontre companheiros para viajar de moto" },
