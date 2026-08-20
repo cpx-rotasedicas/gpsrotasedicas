@@ -213,7 +213,7 @@ function TripDetailPage() {
     }
     toast.success("Viagem excluída.");
     void queryClient.invalidateQueries({ queryKey: ["group-trips"] });
-    void navigate({ to: "/guia/rota-em-grupo" });
+    void navigate({ to: "/guia/rota-em-grupo", search: { q: "", mes: "", estilo: "" } });
   }
 
   if (tripQuery.isLoading) {
@@ -229,7 +229,7 @@ function TripDetailPage() {
       <div className="container mx-auto px-4 py-24 text-center">
         <p className="text-muted-foreground">Viagem não encontrada.</p>
         <Button asChild variant="outline" className="mt-6">
-          <Link to="/guia/rota-em-grupo">Voltar para Rota em Grupo</Link>
+          <Link to="/guia/rota-em-grupo" search={{ q: "", mes: "", estilo: "" }}>Voltar para Rota em Grupo</Link>
         </Button>
       </div>
     );
@@ -250,7 +250,7 @@ function TripDetailPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/20" />
         <div className="container relative mx-auto -mt-24 px-4">
           <Button asChild variant="ghost" size="sm" className="mb-3">
-            <Link to="/guia/rota-em-grupo">
+            <Link to="/guia/rota-em-grupo" search={{ q: "", mes: "", estilo: "" }}>
               <ArrowLeft className="mr-2 h-4 w-4" /> Rota em Grupo
             </Link>
           </Button>
