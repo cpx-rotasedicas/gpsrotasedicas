@@ -17,6 +17,7 @@ const staticPaths = [
   "/guia/pois",
   "/guia/checklists",
   "/guia/estradas",
+  "/guia/rota-em-grupo",
   "/comunidade",
   "/suporte",
   "/contato",

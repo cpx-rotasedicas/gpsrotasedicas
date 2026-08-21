@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { FileText, MapPin, ListChecks, CloudSun, ArrowRight, Compass } from "lucide-react";
+import { FileText, MapPin, ListChecks, CloudSun, ArrowRight, Compass, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/guia-hero.jpg.asset.json";
 import documentosImg from "@/assets/guia-documentos.jpg.asset.json";
 import poisImg from "@/assets/guia-pois.jpg.asset.json";
 import checklistsImg from "@/assets/guia-checklists.jpg.asset.json";
 import estradasImg from "@/assets/guia-estradas.jpg.asset.json";
+import rotaEmGrupoImg from "@/assets/guia-rota-em-grupo.jpg";
 
 const ogImage = `https://gpsrotasedicas.lovable.app${heroImg.url}`;
 
@@ -61,6 +62,15 @@ const blocks = [
     text: "Passos andinos, BR-319, Transamazônica e o diretório de contatos de SOS por país.",
     image: estradasImg.url,
   },
+  {
+    to: "/guia/rota-em-grupo",
+    icon: Users,
+    title: "Rota em Grupo",
+    text: "Encontre companheiros de estrada, entre em viagens já organizadas ou crie o seu próprio grupo.",
+    image: rotaEmGrupoImg,
+    cta: "Encontrar meu grupo",
+    search: { q: "", mes: "", estilo: "" },
+  },
 ] as const;
 
 function GuiaIndex() {
@@ -93,6 +103,7 @@ function GuiaIndex() {
             <Link
               key={b.to}
               to={b.to}
+              search={"search" in b ? b.search : undefined}
               className="group relative flex min-h-[260px] flex-col justify-end overflow-hidden rounded-2xl border border-white/15 bg-cover bg-center p-6 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:min-h-[300px] md:p-8"
               style={{ backgroundImage: `url(${b.image})` }}
             >
@@ -104,7 +115,7 @@ function GuiaIndex() {
                 <h2 className="mt-4 text-xl font-bold text-white md:text-2xl">{b.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-white/85 md:text-base">{b.text}</p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-all group-hover:gap-2.5">
-                  Acessar <ArrowRight className="h-4 w-4" />
+                  {"cta" in b ? b.cta : "Acessar"} <ArrowRight className="h-4 w-4" />
                 </span>
               </div>
             </Link>
