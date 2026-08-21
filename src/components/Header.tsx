@@ -51,6 +51,7 @@ const nav: NavItem[] = [
     children: [
       { to: "/mototurismo", label: "Mototurismo" },
       { to: "/guia", label: "Guia do Viajante" },
+      { to: "/guia/rota-em-grupo", label: "Rota em Grupo" },
     ],
   },
   {
