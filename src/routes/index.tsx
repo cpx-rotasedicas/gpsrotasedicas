@@ -1,12 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, FileDown } from "lucide-react";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, FileDown, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 import imgGps from "@/assets/img_gps.png.asset.json";
 import tracksourceImg from "@/assets/projeto-tracksource.png.asset.json";
-import expedicaoBg from "@/assets/expedicao-bg.jpg.asset.json";
-import expedicaoPdf from "@/assets/expedicao-pan-americana.pdf.asset.json";
+import grupoHeroImage from "@/assets/grupo-hero.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
