@@ -425,7 +425,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_route_companions_private: {
+        Args: { _route_id: string }
+        Returns: {
+          id: string
+          name: string
+          phone: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
