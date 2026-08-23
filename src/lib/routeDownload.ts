@@ -1,6 +1,7 @@
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 import { parseRouteFile, pointsToGpx, pointsToKml } from "@/lib/gpx";
+import { signRouteFile } from "@/lib/routeFiles.functions";
+
 
 export type RouteFormat = "gpx" | "kml";
 
