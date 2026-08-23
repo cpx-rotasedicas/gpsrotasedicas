@@ -47,19 +47,29 @@ function trigger(url: string, filename: string) {
   a.remove();
 }
 
+async function signPath(storedPath: string, expiresIn = 120): Promise<string | null> {
+  try {
+    const res = await signRouteFile({ data: { path: storedPath, expiresIn } });
+    return res.signedUrl;
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+
 export async function downloadRouteAs(
   storedPath: string,
   slug: string,
   desiredFormat: RouteFormat,
   meta?: RouteFileMeta,
 ): Promise<void> {
-  const { data, error } = await supabase.storage
-    .from("gpx-files")
-    .createSignedUrl(storedPath, 60);
-  if (error || !data) {
+  const signedUrl = await signPath(storedPath, 60);
+  if (!signedUrl) {
     toast.error("Não foi possível gerar o link de download");
     return;
   }
+  const data = { signedUrl };
+
   const sourceFormat = getStoredExt(storedPath);
   const desc = meta ? buildRouteFileDescription(meta) : undefined;
   if (sourceFormat === desiredFormat && !desc) {
