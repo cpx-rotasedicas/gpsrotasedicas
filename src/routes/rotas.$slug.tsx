@@ -160,7 +160,8 @@ function RouteDetail() {
 
   useEffect(() => {
     void load();
-  }, [slug]);
+  }, [slug, user?.id]);
+
 
   function requireAuth(action: string): boolean {
     if (user) return true;
