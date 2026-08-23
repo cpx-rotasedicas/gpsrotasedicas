@@ -132,10 +132,28 @@ function RouteDetail() {
     setComments((cs as Comment[]) ?? []);
     const { data: comps } = await supabase
       .from("route_companions")
-      .select("id, name, phone")
+      .select("id, name")
       .eq("route_id", (r as RouteRow).id)
       .order("created_at", { ascending: true });
-    setCompanions(comps ?? []);
+    let list: Array<{ id: string; name: string; phone: string | null }> = (
+      comps ?? []
+    ).map((c) => ({ id: c.id, name: c.name, phone: null }));
+    // Telefones só ficam disponíveis para o dono da rota.
+    if (user && (r as RouteRow).user_id === user.id) {
+      const { data: priv } = await (
+        supabase as unknown as {
+          rpc: (
+            fn: string,
+            args: Record<string, unknown>,
+          ) => Promise<{
+            data: Array<{ id: string; name: string; phone: string | null }> | null;
+          }>;
+        }
+      ).rpc("get_route_companions_private", { _route_id: (r as RouteRow).id });
+      if (priv) list = priv;
+    }
+    setCompanions(list);
+
     setLoading(false);
 
   }
