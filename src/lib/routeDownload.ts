@@ -109,13 +109,12 @@ export async function downloadRouteAs(
 export async function fetchRouteFileText(
   storedPath: string,
 ): Promise<{ text: string; ext: RouteFormat } | null> {
-  const { data, error } = await supabase.storage
-    .from("gpx-files")
-    .createSignedUrl(storedPath, 120);
-  if (error || !data) return null;
+  const signedUrl = await signPath(storedPath, 120);
+  if (!signedUrl) return null;
   try {
-    const res = await fetch(data.signedUrl);
+    const res = await fetch(signedUrl);
     return { text: await res.text(), ext: getStoredExt(storedPath) };
+
   } catch {
     return null;
   }
