@@ -9,74 +9,34 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SuporteRouteImport } from './routes/suporte'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as MototurismoRouteImport } from './routes/mototurismo'
-import { Route as MapasRouteImport } from './routes/mapas'
-import { Route as FaqRouteImport } from './routes/faq'
-import { Route as ExpedicaoRouteImport } from './routes/expedicao'
-import { Route as DicaDoDiaRouteImport } from './routes/dica-do-dia'
-import { Route as ContatoRouteImport } from './routes/contato'
-import { Route as ComunidadeRouteImport } from './routes/comunidade'
-import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as RotasIndexRouteImport } from './routes/rotas.index'
-import { Route as GuiaIndexRouteImport } from './routes/guia.index'
-import { Route as DicasIndexRouteImport } from './routes/dicas.index'
-import { Route as RotasSlugRouteImport } from './routes/rotas.$slug'
-import { Route as GuiaPoisRouteImport } from './routes/guia.pois'
-import { Route as GuiaEstradasRouteImport } from './routes/guia.estradas'
-import { Route as GuiaDocumentosRouteImport } from './routes/guia.documentos'
-import { Route as GuiaChecklistsRouteImport } from './routes/guia.checklists'
-import { Route as DicasSlugRouteImport } from './routes/dicas.$slug'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ComunidadeRouteImport } from './routes/comunidade'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as DicaDoDiaRouteImport } from './routes/dica-do-dia'
+import { Route as ExpedicaoRouteImport } from './routes/expedicao'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as MapasRouteImport } from './routes/mapas'
+import { Route as MototurismoRouteImport } from './routes/mototurismo'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as ApiExtractRouteRouteImport } from './routes/api/extract-route'
+import { Route as DicasIndexRouteImport } from './routes/dicas.index'
+import { Route as DicasSlugRouteImport } from './routes/dicas.$slug'
+import { Route as GuiaIndexRouteImport } from './routes/guia.index'
+import { Route as GuiaChecklistsRouteImport } from './routes/guia.checklists'
+import { Route as GuiaDocumentosRouteImport } from './routes/guia.documentos'
+import { Route as GuiaEstradasRouteImport } from './routes/guia.estradas'
+import { Route as GuiaPoisRouteImport } from './routes/guia.pois'
+import { Route as RotasIndexRouteImport } from './routes/rotas.index'
+import { Route as RotasSlugRouteImport } from './routes/rotas.$slug'
 import { Route as GuiaRotaEmGrupoIndexRouteImport } from './routes/guia.rota-em-grupo.index'
-import { Route as RotasSlugMapaRouteImport } from './routes/rotas.$slug_.mapa'
 import { Route as GuiaRotaEmGrupoIdRouteImport } from './routes/guia.rota-em-grupo.$id'
+import { Route as RotasSlugMapaRouteImport } from './routes/rotas.$slug_.mapa'
 
-const SuporteRoute = SuporteRouteImport.update({
-  id: '/suporte',
-  path: '/suporte',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MototurismoRoute = MototurismoRouteImport.update({
-  id: '/mototurismo',
-  path: '/mototurismo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MapasRoute = MapasRouteImport.update({
-  id: '/mapas',
-  path: '/mapas',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqRoute = FaqRouteImport.update({
-  id: '/faq',
-  path: '/faq',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExpedicaoRoute = ExpedicaoRouteImport.update({
-  id: '/expedicao',
-  path: '/expedicao',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DicaDoDiaRoute = DicaDoDiaRouteImport.update({
-  id: '/dica-do-dia',
-  path: '/dica-do-dia',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContatoRoute = ContatoRouteImport.update({
-  id: '/contato',
-  path: '/contato',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ComunidadeRoute = ComunidadeRouteImport.update({
-  id: '/comunidade',
-  path: '/comunidade',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -84,54 +44,49 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ComunidadeRoute = ComunidadeRouteImport.update({
+  id: '/comunidade',
+  path: '/comunidade',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RotasIndexRoute = RotasIndexRouteImport.update({
-  id: '/rotas/',
-  path: '/rotas/',
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuiaIndexRoute = GuiaIndexRouteImport.update({
-  id: '/guia/',
-  path: '/guia/',
+const DicaDoDiaRoute = DicaDoDiaRouteImport.update({
+  id: '/dica-do-dia',
+  path: '/dica-do-dia',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DicasIndexRoute = DicasIndexRouteImport.update({
-  id: '/dicas/',
-  path: '/dicas/',
+const ExpedicaoRoute = ExpedicaoRouteImport.update({
+  id: '/expedicao',
+  path: '/expedicao',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RotasSlugRoute = RotasSlugRouteImport.update({
-  id: '/rotas/$slug',
-  path: '/rotas/$slug',
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuiaPoisRoute = GuiaPoisRouteImport.update({
-  id: '/guia/pois',
-  path: '/guia/pois',
+const MapasRoute = MapasRouteImport.update({
+  id: '/mapas',
+  path: '/mapas',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuiaEstradasRoute = GuiaEstradasRouteImport.update({
-  id: '/guia/estradas',
-  path: '/guia/estradas',
+const MototurismoRoute = MototurismoRouteImport.update({
+  id: '/mototurismo',
+  path: '/mototurismo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuiaDocumentosRoute = GuiaDocumentosRouteImport.update({
-  id: '/guia/documentos',
-  path: '/guia/documentos',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuiaChecklistsRoute = GuiaChecklistsRouteImport.update({
-  id: '/guia/checklists',
-  path: '/guia/checklists',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DicasSlugRoute = DicasSlugRouteImport.update({
-  id: '/dicas/$slug',
-  path: '/dicas/$slug',
+const SuporteRoute = SuporteRouteImport.update({
+  id: '/suporte',
+  path: '/suporte',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiExtractRouteRoute = ApiExtractRouteRouteImport.update({
@@ -139,19 +94,64 @@ const ApiExtractRouteRoute = ApiExtractRouteRouteImport.update({
   path: '/api/extract-route',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DicasIndexRoute = DicasIndexRouteImport.update({
+  id: '/dicas/',
+  path: '/dicas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DicasSlugRoute = DicasSlugRouteImport.update({
+  id: '/dicas/$slug',
+  path: '/dicas/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiaIndexRoute = GuiaIndexRouteImport.update({
+  id: '/guia/',
+  path: '/guia/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiaChecklistsRoute = GuiaChecklistsRouteImport.update({
+  id: '/guia/checklists',
+  path: '/guia/checklists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiaDocumentosRoute = GuiaDocumentosRouteImport.update({
+  id: '/guia/documentos',
+  path: '/guia/documentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiaEstradasRoute = GuiaEstradasRouteImport.update({
+  id: '/guia/estradas',
+  path: '/guia/estradas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiaPoisRoute = GuiaPoisRouteImport.update({
+  id: '/guia/pois',
+  path: '/guia/pois',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RotasIndexRoute = RotasIndexRouteImport.update({
+  id: '/rotas/',
+  path: '/rotas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RotasSlugRoute = RotasSlugRouteImport.update({
+  id: '/rotas/$slug',
+  path: '/rotas/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuiaRotaEmGrupoIndexRoute = GuiaRotaEmGrupoIndexRouteImport.update({
   id: '/guia/rota-em-grupo/',
   path: '/guia/rota-em-grupo/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RotasSlugMapaRoute = RotasSlugMapaRouteImport.update({
-  id: '/rotas/$slug_/mapa',
-  path: '/rotas/$slug/mapa',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const GuiaRotaEmGrupoIdRoute = GuiaRotaEmGrupoIdRouteImport.update({
   id: '/guia/rota-em-grupo/$id',
   path: '/guia/rota-em-grupo/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RotasSlugMapaRoute = RotasSlugMapaRouteImport.update({
+  id: '/rotas/$slug_/mapa',
+  path: '/rotas/$slug/mapa',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -344,67 +344,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/suporte': {
-      id: '/suporte'
-      path: '/suporte'
-      fullPath: '/suporte'
-      preLoaderRoute: typeof SuporteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mototurismo': {
-      id: '/mototurismo'
-      path: '/mototurismo'
-      fullPath: '/mototurismo'
-      preLoaderRoute: typeof MototurismoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mapas': {
-      id: '/mapas'
-      path: '/mapas'
-      fullPath: '/mapas'
-      preLoaderRoute: typeof MapasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faq': {
-      id: '/faq'
-      path: '/faq'
-      fullPath: '/faq'
-      preLoaderRoute: typeof FaqRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/expedicao': {
-      id: '/expedicao'
-      path: '/expedicao'
-      fullPath: '/expedicao'
-      preLoaderRoute: typeof ExpedicaoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dica-do-dia': {
-      id: '/dica-do-dia'
-      path: '/dica-do-dia'
-      fullPath: '/dica-do-dia'
-      preLoaderRoute: typeof DicaDoDiaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contato': {
-      id: '/contato'
-      path: '/contato'
-      fullPath: '/contato'
-      preLoaderRoute: typeof ContatoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/comunidade': {
-      id: '/comunidade'
-      path: '/comunidade'
-      fullPath: '/comunidade'
-      preLoaderRoute: typeof ComunidadeRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -414,74 +358,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/comunidade': {
+      id: '/comunidade'
+      path: '/comunidade'
+      fullPath: '/comunidade'
+      preLoaderRoute: typeof ComunidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/rotas/': {
-      id: '/rotas/'
-      path: '/rotas'
-      fullPath: '/rotas/'
-      preLoaderRoute: typeof RotasIndexRouteImport
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/guia/': {
-      id: '/guia/'
-      path: '/guia'
-      fullPath: '/guia/'
-      preLoaderRoute: typeof GuiaIndexRouteImport
+    '/dica-do-dia': {
+      id: '/dica-do-dia'
+      path: '/dica-do-dia'
+      fullPath: '/dica-do-dia'
+      preLoaderRoute: typeof DicaDoDiaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/dicas/': {
-      id: '/dicas/'
-      path: '/dicas'
-      fullPath: '/dicas/'
-      preLoaderRoute: typeof DicasIndexRouteImport
+    '/expedicao': {
+      id: '/expedicao'
+      path: '/expedicao'
+      fullPath: '/expedicao'
+      preLoaderRoute: typeof ExpedicaoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/rotas/$slug': {
-      id: '/rotas/$slug'
-      path: '/rotas/$slug'
-      fullPath: '/rotas/$slug'
-      preLoaderRoute: typeof RotasSlugRouteImport
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/guia/pois': {
-      id: '/guia/pois'
-      path: '/guia/pois'
-      fullPath: '/guia/pois'
-      preLoaderRoute: typeof GuiaPoisRouteImport
+    '/mapas': {
+      id: '/mapas'
+      path: '/mapas'
+      fullPath: '/mapas'
+      preLoaderRoute: typeof MapasRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/guia/estradas': {
-      id: '/guia/estradas'
-      path: '/guia/estradas'
-      fullPath: '/guia/estradas'
-      preLoaderRoute: typeof GuiaEstradasRouteImport
+    '/mototurismo': {
+      id: '/mototurismo'
+      path: '/mototurismo'
+      fullPath: '/mototurismo'
+      preLoaderRoute: typeof MototurismoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/guia/documentos': {
-      id: '/guia/documentos'
-      path: '/guia/documentos'
-      fullPath: '/guia/documentos'
-      preLoaderRoute: typeof GuiaDocumentosRouteImport
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/guia/checklists': {
-      id: '/guia/checklists'
-      path: '/guia/checklists'
-      fullPath: '/guia/checklists'
-      preLoaderRoute: typeof GuiaChecklistsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dicas/$slug': {
-      id: '/dicas/$slug'
-      path: '/dicas/$slug'
-      fullPath: '/dicas/$slug'
-      preLoaderRoute: typeof DicasSlugRouteImport
+    '/suporte': {
+      id: '/suporte'
+      path: '/suporte'
+      fullPath: '/suporte'
+      preLoaderRoute: typeof SuporteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/extract-route': {
@@ -491,6 +428,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiExtractRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dicas/': {
+      id: '/dicas/'
+      path: '/dicas'
+      fullPath: '/dicas/'
+      preLoaderRoute: typeof DicasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dicas/$slug': {
+      id: '/dicas/$slug'
+      path: '/dicas/$slug'
+      fullPath: '/dicas/$slug'
+      preLoaderRoute: typeof DicasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia/': {
+      id: '/guia/'
+      path: '/guia'
+      fullPath: '/guia/'
+      preLoaderRoute: typeof GuiaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia/checklists': {
+      id: '/guia/checklists'
+      path: '/guia/checklists'
+      fullPath: '/guia/checklists'
+      preLoaderRoute: typeof GuiaChecklistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia/documentos': {
+      id: '/guia/documentos'
+      path: '/guia/documentos'
+      fullPath: '/guia/documentos'
+      preLoaderRoute: typeof GuiaDocumentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia/estradas': {
+      id: '/guia/estradas'
+      path: '/guia/estradas'
+      fullPath: '/guia/estradas'
+      preLoaderRoute: typeof GuiaEstradasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guia/pois': {
+      id: '/guia/pois'
+      path: '/guia/pois'
+      fullPath: '/guia/pois'
+      preLoaderRoute: typeof GuiaPoisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rotas/': {
+      id: '/rotas/'
+      path: '/rotas'
+      fullPath: '/rotas/'
+      preLoaderRoute: typeof RotasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rotas/$slug': {
+      id: '/rotas/$slug'
+      path: '/rotas/$slug'
+      fullPath: '/rotas/$slug'
+      preLoaderRoute: typeof RotasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guia/rota-em-grupo/': {
       id: '/guia/rota-em-grupo/'
       path: '/guia/rota-em-grupo'
@@ -498,18 +498,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuiaRotaEmGrupoIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/rotas/$slug_/mapa': {
-      id: '/rotas/$slug_/mapa'
-      path: '/rotas/$slug/mapa'
-      fullPath: '/rotas/$slug/mapa'
-      preLoaderRoute: typeof RotasSlugMapaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/guia/rota-em-grupo/$id': {
       id: '/guia/rota-em-grupo/$id'
       path: '/guia/rota-em-grupo/$id'
       fullPath: '/guia/rota-em-grupo/$id'
       preLoaderRoute: typeof GuiaRotaEmGrupoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rotas/$slug_/mapa': {
+      id: '/rotas/$slug_/mapa'
+      path: '/rotas/$slug/mapa'
+      fullPath: '/rotas/$slug/mapa'
+      preLoaderRoute: typeof RotasSlugMapaRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
