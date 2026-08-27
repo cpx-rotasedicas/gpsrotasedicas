@@ -84,7 +84,11 @@ export default function RouteLeafletMap({ points, pois = [], className }: Props)
     const compactLayers = window.matchMedia("(max-width: 640px)").matches;
     L.control
       .layers(
-        { "Ruas (OpenStreetMap)": osm, "Relevo (OpenTopoMap)": topo },
+        {
+          "Ruas (OpenStreetMap)": osm,
+          "Relevo (OpenTopoMap)": topo,
+          Satélite: satellite,
+        },
         {
           Rota: track,
           Cidades: cityLayer.current,
