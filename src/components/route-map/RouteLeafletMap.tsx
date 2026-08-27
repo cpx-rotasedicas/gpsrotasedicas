@@ -54,6 +54,13 @@ export default function RouteLeafletMap({ points, pois = [], className }: Props)
       attribution:
         'Mapa: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA), dados &copy; OpenStreetMap',
     });
+    const satellite = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {
+        maxZoom: 19,
+        attribution: "Imagens &copy; Esri, Maxar, Earthstar Geographics",
+      },
+    );
 
     const latlngs = points.map((p) => [p.lat, p.lon] as [number, number]);
     // Contorno branco por baixo + traçado colorido por cima.
