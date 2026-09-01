@@ -199,7 +199,82 @@ function Index() {
         </section>
       </div>
 
-
+      {/* RADARES / VELOCIDADE MÉDIA */}
+      <section className="relative overflow-hidden bg-[image:var(--gradient-primary)] py-16 text-primary-foreground md:py-24">
+        <div className="container relative mx-auto px-4">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                <AlertCircle className="h-3.5 w-3.5" /> Novidade no GPS
+              </span>
+              <h2 className="mt-5 text-3xl font-extrabold text-white md:text-5xl">
+                Não tome mais multa por radar
+              </h2>
+              <p className="mt-4 max-w-xl text-lg text-primary-foreground/90 md:text-xl">
+                Agora nossos POIs de radares também identificam os trechos de Velocidade Média, com aviso de início e fim da medição. Você pilota. O GPS avisa.
+              </p>
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  <span className="font-medium text-white">Mais informação</span>
+                </li>
+                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  <span className="font-medium text-white">Mais segurança</span>
+                </li>
+                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  <span className="font-medium text-white">Menos multas</span>
+                </li>
+                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  <span className="font-medium text-white">Radares de todo o Brasil</span>
+                </li>
+              </ul>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button
+                  asChild
+                  size="lg"
+                  className="gap-2 bg-[#22C55E] text-white hover:bg-[#16A34A] shadow-lg"
+                >
+                  <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">
+                    <MessageSquare className="h-5 w-5" /> Atualizar meu GPS
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+                >
+                  <Link to="/mapas">Ver mapas e POIs</Link>
+                </Button>
+              </div>
+              <p className="mt-4 text-sm text-primary-foreground/75">
+                Arquivo POI com radares de todo o Brasil. Atualize seu GPS: 31 99263-6979
+              </p>
+            </div>
+            <div className="relative">
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5" />
+              <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-white/5" />
+              <img
+                src={radaresHeroImg.url}
+                alt="Motociclista em estrada com GPS Garmin exibindo alertas de velocidade média e radares"
+                loading="lazy"
+                className="relative w-full rounded-2xl border border-white/15 shadow-[var(--shadow-elegant)]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* TEASER ROTA EM GRUPO */}
       <section
