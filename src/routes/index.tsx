@@ -200,7 +200,7 @@ function Index() {
       </div>
 
       {/* RADARES / VELOCIDADE MÉDIA */}
-      <section className="relative overflow-hidden bg-[image:var(--gradient-primary)] py-16 text-primary-foreground md:py-24">
+      <section id="radares" className="relative overflow-hidden bg-[image:var(--gradient-primary)] py-16 text-primary-foreground md:py-24">
         <div className="container relative mx-auto px-4">
           <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
