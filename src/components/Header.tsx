@@ -36,6 +36,7 @@ const nav: NavItem[] = [
     ],
   },
   { to: "/comunidade", label: "Comunidade" },
+  { to: "/mapas", label: "Radares" },
   {
     to: "/dicas",
     label: "Dicas & Tutoriais",

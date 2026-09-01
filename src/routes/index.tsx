@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users } from "lucide-react";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users, Check, AlertCircle } from "lucide-react";
+import radaresHeroImg from "@/assets/radares-hero.png.asset.json";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
@@ -198,7 +199,85 @@ function Index() {
         </section>
       </div>
 
-
+      {/* RADARES / VELOCIDADE MÉDIA */}
+      <section className="relative overflow-hidden bg-[image:var(--gradient-primary)] py-16 text-primary-foreground md:py-24">
+        <div className="container relative mx-auto px-4">
+          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                <AlertCircle className="h-3.5 w-3.5" /> Novidade no GPS
+              </span>
+              <h2 className="mt-5 text-3xl font-extrabold text-white md:text-5xl">
+                Não tome mais multa por radar
+              </h2>
+              <p className="mt-4 max-w-xl text-lg text-primary-foreground/90 md:text-xl">
+                Agora nossos POIs de radares também identificam os trechos de Velocidade Média, com aviso de início e fim da medição. Você pilota. O GPS avisa.
+              </p>
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  <span className="font-medium text-white">Mais informação</span>
+                </li>
+                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  <span className="font-medium text-white">Mais segurança</span>
+                </li>
+                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  <span className="font-medium text-white">Menos multas</span>
+                </li>
+                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
+                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
+                    <Check className="h-4 w-4" />
+                  </span>
+                  <span className="font-medium text-white">Radares de todo o Brasil</span>
+                </li>
+              </ul>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Button
+                  asChild
+                  size="lg"
+                  className="gap-2 bg-[#22C55E] text-white hover:bg-[#16A34A] shadow-lg"
+                >
+                  <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004c-1.21 0-2.399-.305-3.459-.883l-.247-.146-2.554.67 1.831-1.684-.191-.303c-1.836-2.931-1.704-6.69.462-9.469 2.165-2.779 5.744-3.96 9.051-3.066 3.308.895 5.723 3.617 6.356 6.986.633 3.369-.596 6.809-3.214 9.079-2.05 1.78-4.793 2.816-7.091 2.816m11.162-11.617c-.75-3.45-3.345-6.553-6.764-7.629-3.419-1.076-7.181-.136-9.851 2.469-2.671 2.605-3.834 6.316-3.066 9.94l-2.546 7.344 7.493-1.998c3.419 1.83 7.522 1.41 10.519-1.079 2.998-2.489 4.359-6.45 3.215-10.047z" />
+                    </svg>
+                    Atualizar meu GPS
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="border-white/30 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white"
+                >
+                  <Link to="/mapas">Ver mapas e POIs</Link>
+                </Button>
+              </div>
+              <p className="mt-4 text-sm text-primary-foreground/75">
+                Arquivo POI com radares de todo o Brasil. Atualize seu GPS: 31 99263-6979
+              </p>
+            </div>
+            <div className="relative">
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5" />
+              <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-white/5" />
+              <img
+                src={radaresHeroImg.url}
+                alt="Motociclista em estrada com GPS Garmin exibindo alertas de velocidade média e radares"
+                loading="lazy"
+                className="relative w-full rounded-2xl border border-white/15 shadow-[var(--shadow-elegant)]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* TEASER ROTA EM GRUPO */}
       <section
