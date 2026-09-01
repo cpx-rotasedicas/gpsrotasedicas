@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users } from "lucide-react";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users, Check, AlertCircle } from "lucide-react";
+import radaresHeroImg from "@/assets/radares-hero.png.asset.json";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
