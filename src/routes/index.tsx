@@ -254,7 +254,7 @@ function Index() {
                 </Button>
               </div>
               <p className="mt-4 text-sm text-primary-foreground/75">
-                Arquivo POI com radares de todo o Brasil. Atualize seu GPS: 31 99263-6979
+                 Arquivo POI com radares de todo o Brasil.  
               </p>
             </div>
             <div className="relative">
