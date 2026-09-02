@@ -410,7 +410,11 @@ function Index() {
                 <Link to="/mapas">Ver mapas</Link>
               </Button>
               <Button asChild size="lg" className="bg-green-600 text-white hover:bg-green-700">
-                <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">
+                <a
+                  href="https://wa.me/5531992636979?text=Ol%C3%A1%21%20Vi%20no%20site%20e%20gostaria%20de%20tirar%20d%C3%BAvidas%20sobre%20mapas%20e%20atualiza%C3%A7%C3%B5es%20de%20GPS."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Falar no WhatsApp
                 </a>
               </Button>
