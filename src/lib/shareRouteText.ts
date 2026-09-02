@@ -18,19 +18,26 @@ const VEHICLE_LABEL: Record<string, string> = {
   carro: "Carro",
 };
 
+const VEHICLE_EMOJI: Record<string, string> = {
+  moto: "🏍️",
+  bicicleta: "🚴",
+  carro: "🚗",
+};
+
 function num(n: number): string {
   return new Intl.NumberFormat("pt-BR").format(n);
 }
 
 export function buildRouteShareText(d: ShareRouteTextData): string {
   const names = (d.companions ?? []).filter(Boolean);
+  const vehicleEmoji = VEHICLE_EMOJI[d.vehicle ?? ""] ?? "🏍️";
   const lines: (string | null)[] = [
     d.attachmentNote ? "🖼️ Foto da rota em anexo" : null,
     d.attachmentNote ? "" : null,
-    `🏍️ *${d.title}*`,
+    `${vehicleEmoji} *${d.title}*`,
     d.region ? `📍 ${d.region}` : null,
     d.distanceKm != null ? `🛣️ Distância: ${num(d.distanceKm)} km` : null,
-    d.elevationM != null ? `⛰️ Altimetria: ${num(d.elevationM)} m` : null,
+    d.elevationM != null ? `⛰️ Elevação: ${num(d.elevationM)} m` : null,
     d.difficulty ? `⚡ Nível: ${d.difficulty}` : null,
     d.rating != null
       ? `⭐ Avaliação: ${d.rating.toFixed(1)}${d.ratingCount ? ` (${d.ratingCount})` : ""}`
