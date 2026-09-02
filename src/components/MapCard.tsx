@@ -101,7 +101,11 @@ export function MapCard({ map }: { map: MapRegion }) {
               Fechar
             </Button>
             <Button asChild className="bg-green-600 text-white hover:bg-green-700">
-              <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://wa.me/5531992636979?text=Ol%C3%A1%21%20Tenho%20interesse%20no%20mapa%20para%20GPS.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Falar no WhatsApp <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>

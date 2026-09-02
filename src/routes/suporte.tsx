@@ -72,7 +72,11 @@ function SuportePage() {
                 Nossa equipe responde dúvidas técnicas em até 24h.
               </p>
               <Button asChild className="mt-4 w-full bg-green-600 text-white hover:bg-green-700">
-                <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">
+                <a
+                  href="https://wa.me/5531992636979?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20t%C3%A9cnica%20com%20meu%20GPS."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <MessageSquare className="mr-2 h-4 w-4" /> Falar no WhatsApp
                 </a>
               </Button>

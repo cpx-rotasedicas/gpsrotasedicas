@@ -92,7 +92,11 @@ function PostPage() {
             Fale com a gente — respondemos dúvidas sobre mapas, atualizações e suporte técnico.
           </p>
           <Button asChild variant="secondary" className="mt-4 bg-green-600 text-white hover:bg-green-700">
-            <a href="https://wa.me/5531992636979" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://wa.me/5531992636979?text=Ol%C3%A1%21%20Li%20o%20artigo%20no%20site%20e%20tenho%20d%C3%BAvidas%20sobre%20meu%20GPS."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Falar no WhatsApp <ArrowRight className="ml-2 h-4 w-4" />
             </a>
           </Button>
