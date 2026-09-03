@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/useAuth";
 import { signPoiRadarFile } from "@/lib/poiFiles.functions";
-import radaresPoiImg from "@/assets/radares-poi-vm.png.asset.json";
+import radaresPoiImg from "@/assets/radares-poi-novos.png.asset.json";
 
 const TITLE = "POI de Radares grátis para membros — GPS Rotas Dicas";
 const DESCRIPTION =
