@@ -1,0 +1,188 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { AlertCircle, Check, Download, Loader2, Lock, ShieldCheck } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { useAuth } from "@/lib/useAuth";
+import { signPoiRadarFile } from "@/lib/poiFiles.functions";
+import radaresPoiImg from "@/assets/radares-poi-vm.png.asset.json";
+
+const TITLE = "POI de Radares grátis para membros — GPS Rotas Dicas";
+const DESCRIPTION =
+  "Baixe gratuitamente o arquivo POI com radares de todo o Brasil, incluindo trechos de Velocidade Média com aviso de início e fim da medição. Exclusivo para membros da comunidade.";
+
+export const Route = createFileRoute("/poi-radar")({
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: PoiRadarPage,
+});
+
+const BENEFITS = [
+  "Radares fixos, móveis e lombadas eletrônicas de todo o Brasil",
+  "Trechos de Velocidade Média com aviso de início (VM I) e fim (VM F)",
+  "Compatível com GPS Garmin (arquivo .gpi)",
+  "Base revisada e atualizada periodicamente",
+];
+
+const STEPS = [
+  "Baixe o arquivo POI_Radar_Brasil.gpi nesta página.",
+  "Conecte o GPS Garmin ao computador com o cabo USB.",
+  "Abra a unidade do GPS e localize (ou crie) a pasta POI.",
+  "Copie o arquivo .gpi para dentro da pasta POI.",
+  "Desconecte com segurança e ligue o GPS: os alertas aparecem em Pontos de Interesse Personalizados.",
+];
+
+function PoiRadarPage() {
+  const { user, loading, signInGoogle } = useAuth();
+  const sign = useServerFn(signPoiRadarFile);
+  const [downloading, setDownloading] = useState(false);
+
+  async function handleDownload() {
+    setDownloading(true);
+    try {
+      const { signedUrl } = await sign({ data: undefined });
+      window.location.href = signedUrl;
+    } catch {
+      toast.error("Não foi possível gerar o download. Faça login novamente e tente de novo.");
+    } finally {
+      setDownloading(false);
+    }
+  }
+
+  return (
+    <main className="pb-20">
+      <section className="bg-[image:var(--gradient-primary)] py-14 text-primary-foreground md:py-20">
+        <div className="container mx-auto px-4">
+          <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
+                <ShieldCheck className="h-3.5 w-3.5" /> Área de membros
+              </span>
+              <h1 className="mt-5 text-3xl font-extrabold text-white md:text-5xl">
+                POI de Radares do Brasil — grátis para membros
+              </h1>
+              <p className="mt-4 max-w-xl text-lg text-primary-foreground/90">
+                {DESCRIPTION}
+              </p>
+
+              <ul className="mt-8 grid gap-3">
+                {BENEFITS.map((b) => (
+                  <li
+                    key={b}
+                    className="flex items-start gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm"
+                  >
+                    <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
+                      <Check className="h-4 w-4" />
+                    </span>
+                    <span className="font-medium text-white">{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 rounded-xl border-2 border-[#22C55E] bg-[#22C55E]/15 p-5 backdrop-blur-sm">
+                {loading ? (
+                  <p className="text-sm text-primary-foreground/85">Verificando sua conta…</p>
+                ) : user ? (
+                  <>
+                    <Button
+                      size="lg"
+                      onClick={handleDownload}
+                      disabled={downloading}
+                      className="w-full gap-2 bg-[#22C55E] text-white hover:bg-[#16A34A] sm:w-auto"
+                    >
+                      {downloading ? (
+                        <Loader2 className="h-5 w-5 animate-spin" />
+                      ) : (
+                        <Download className="h-5 w-5" />
+                      )}
+                      Baixar POI de Radares (.gpi)
+                    </Button>
+                    <p className="mt-3 text-sm text-primary-foreground/85">
+                      Arquivo POI_Radar_Brasil.gpi — cerca de 2,9 MB. Link de download válido por
+                      poucos minutos, gerado só para você.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="flex items-center gap-2 text-base font-bold text-white">
+                      <Lock className="h-4 w-4" /> Conteúdo exclusivo para membros
+                    </p>
+                    <p className="mt-1 text-sm text-primary-foreground/85">
+                      Entre com sua conta Google (é grátis) para liberar o download.
+                    </p>
+                    <Button
+                      size="lg"
+                      onClick={() => void signInGoogle("/poi-radar")}
+                      className="mt-4 w-full gap-2 bg-white text-primary hover:bg-white/90 sm:w-auto"
+                    >
+                      Entrar para baixar
+                    </Button>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-md">
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
+              <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-[#22C55E]/25 blur-3xl" />
+              <img
+                src={radaresPoiImg.url}
+                alt="Novos POIs de radares de Velocidade Média para GPS Garmin, com aviso de início e fim do trecho"
+                className="relative w-full rounded-3xl border border-white/20 shadow-[var(--shadow-elegant)]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container mx-auto px-4 py-14">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-2xl font-bold md:text-3xl">Como instalar no seu Garmin</h2>
+          <ol className="mt-6 space-y-4">
+            {STEPS.map((s, i) => (
+              <li key={s} className="flex gap-4 rounded-xl border border-border bg-card p-4">
+                <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary font-bold text-primary-foreground">
+                  {i + 1}
+                </span>
+                <span className="text-muted-foreground">{s}</span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-8 flex items-start gap-3 rounded-xl border border-accent/40 bg-accent/10 p-4">
+            <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-accent" />
+            <p className="text-sm text-muted-foreground">
+              Os alertas são informativos e não substituem a sinalização da via. Respeite sempre os
+              limites de velocidade.
+            </p>
+          </div>
+
+          <div className="mt-8 rounded-xl border border-border bg-card p-6 text-center">
+            <p className="font-semibold">Precisa de ajuda para instalar?</p>
+            <Button
+              asChild
+              className="mt-4 gap-2 bg-[#22C55E] text-white hover:bg-[#16A34A]"
+            >
+              <a
+                href="https://wa.me/5531992636979?text=Ol%C3%A1%21%20Baixei%20o%20POI%20de%20radares%20no%20site%20e%20preciso%20de%20ajuda%20para%20instalar%20no%20meu%20GPS."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Falar no WhatsApp
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

@@ -7,6 +7,7 @@ const BASE_URL = "";
 const staticPaths = [
   "/",
   "/mapas",
+  "/poi-radar",
   "/rotas",
   "/dicas",
   "/faq",

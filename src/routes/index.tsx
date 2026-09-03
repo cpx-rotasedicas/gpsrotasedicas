@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users, Check, AlertCircle } from "lucide-react";
-import radaresHeroImg from "@/assets/radares-hero.png.asset.json";
+import radaresPoiImg from "@/assets/radares-poi-vm.png.asset.json";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
@@ -239,7 +239,29 @@ function Index() {
                   <span className="font-medium text-white">Radares de todo o Brasil</span>
                 </li>
               </ul>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex items-start gap-3 rounded-xl border-2 border-[#22C55E] bg-[#22C55E]/15 p-4 backdrop-blur-sm">
+                <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
+                  <Download className="h-4 w-4" />
+                </span>
+                <div>
+                  <p className="text-base font-bold text-white md:text-lg">
+                    POI Gratuito para membros da comunidade.
+                  </p>
+                  <p className="mt-1 text-sm text-primary-foreground/85">
+                    Faça login e baixe o arquivo de radares direto na área de membros.
+                  </p>
+                  <Button
+                    asChild
+                    size="sm"
+                    className="mt-3 gap-2 bg-white text-primary hover:bg-white/90"
+                  >
+                    <Link to="/poi-radar">
+                      Baixar POI grátis <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Button
                   asChild
                   size="lg"
@@ -261,15 +283,25 @@ function Index() {
                  Arquivo POI com radares de todo o Brasil.  
               </p>
             </div>
-            <div className="relative">
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/5" />
-              <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-white/5" />
-              <img
-                src={radaresHeroImg.url}
-                alt="Motociclista em estrada com GPS Garmin exibindo alertas de velocidade média e radares"
-                loading="lazy"
-                className="relative w-full rounded-2xl border border-white/15 shadow-[var(--shadow-elegant)]"
-              />
+            <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
+              <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
+              <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-[#22C55E]/25 blur-3xl" />
+              <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-white/5 p-2 shadow-[var(--shadow-elegant)] backdrop-blur-sm">
+                <img
+                  src={radaresPoiImg.url}
+                  alt="Arte com os novos POIs de radares de Velocidade Média para GPS Garmin, com aviso de início e fim do trecho"
+                  loading="lazy"
+                  className="w-full rounded-2xl"
+                />
+                <div className="pointer-events-none absolute inset-x-2 bottom-2 rounded-b-2xl bg-gradient-to-t from-black/70 to-transparent p-4 pt-10">
+                  <p className="text-sm font-semibold text-white">
+                    Novos POIs de Velocidade Média — início e fim do trecho
+                  </p>
+                </div>
+              </div>
+              <span className="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-[#22C55E] px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-lg">
+                <Download className="h-3.5 w-3.5" /> Grátis para membros
+              </span>
             </div>
           </div>
         </div>

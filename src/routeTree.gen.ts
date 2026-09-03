@@ -18,6 +18,7 @@ import { Route as ExpedicaoRouteImport } from './routes/expedicao'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as MapasRouteImport } from './routes/mapas'
 import { Route as MototurismoRouteImport } from './routes/mototurismo'
+import { Route as PoiRadarRouteImport } from './routes/poi-radar'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as ApiExtractRouteRouteImport } from './routes/api/extract-route'
@@ -77,6 +78,11 @@ const MapasRoute = MapasRouteImport.update({
 const MototurismoRoute = MototurismoRouteImport.update({
   id: '/mototurismo',
   path: '/mototurismo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoiRadarRoute = PoiRadarRouteImport.update({
+  id: '/poi-radar',
+  path: '/poi-radar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -165,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
   '/mototurismo': typeof MototurismoRoute
+  '/poi-radar': typeof PoiRadarRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
@@ -191,6 +198,7 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
   '/mototurismo': typeof MototurismoRoute
+  '/poi-radar': typeof PoiRadarRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
@@ -218,6 +226,7 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/mapas': typeof MapasRoute
   '/mototurismo': typeof MototurismoRoute
+  '/poi-radar': typeof PoiRadarRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
@@ -246,6 +255,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/mapas'
     | '/mototurismo'
+    | '/poi-radar'
     | '/sitemap.xml'
     | '/suporte'
     | '/api/extract-route'
@@ -272,6 +282,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/mapas'
     | '/mototurismo'
+    | '/poi-radar'
     | '/sitemap.xml'
     | '/suporte'
     | '/api/extract-route'
@@ -298,6 +309,7 @@ export interface FileRouteTypes {
     | '/faq'
     | '/mapas'
     | '/mototurismo'
+    | '/poi-radar'
     | '/sitemap.xml'
     | '/suporte'
     | '/api/extract-route'
@@ -325,6 +337,7 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   MapasRoute: typeof MapasRoute
   MototurismoRoute: typeof MototurismoRoute
+  PoiRadarRoute: typeof PoiRadarRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SuporteRoute: typeof SuporteRoute
   ApiExtractRouteRoute: typeof ApiExtractRouteRoute
@@ -405,6 +418,13 @@ declare module '@tanstack/react-router' {
       path: '/mototurismo'
       fullPath: '/mototurismo'
       preLoaderRoute: typeof MototurismoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/poi-radar': {
+      id: '/poi-radar'
+      path: '/poi-radar'
+      fullPath: '/poi-radar'
+      preLoaderRoute: typeof PoiRadarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -525,6 +545,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   MapasRoute: MapasRoute,
   MototurismoRoute: MototurismoRoute,
+  PoiRadarRoute: PoiRadarRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SuporteRoute: SuporteRoute,
   ApiExtractRouteRoute: ApiExtractRouteRoute,
