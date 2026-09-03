@@ -74,7 +74,8 @@ function AuthPage() {
             Entrar com Google
           </Button>
           <p className="text-center text-xs text-muted-foreground">
-            Ao entrar você concorda em compartilhar nome e foto do perfil com a comunidade.
+            Seu cadastro é criado automaticamente ao entrar com Google — não precisa de senha. Ao
+            entrar você concorda em compartilhar nome e foto do perfil com a comunidade.
           </p>
         </CardContent>
       </Card>
