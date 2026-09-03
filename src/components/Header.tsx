@@ -36,7 +36,14 @@ const nav: NavItem[] = [
     ],
   },
   { to: "/comunidade", label: "Comunidade" },
-  { to: "/#radares", label: "Radares" },
+  {
+    to: "/#radares",
+    label: "Radares",
+    children: [
+      { to: "/#radares", label: "Radares" },
+      { to: "/poi-radar", label: "POI de Radar (grátis)" },
+    ],
+  },
   {
     to: "/dicas",
     label: "Dicas & Tutoriais",
