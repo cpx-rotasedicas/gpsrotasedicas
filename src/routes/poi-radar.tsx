@@ -114,18 +114,26 @@ function PoiRadarPage() {
                 ) : (
                   <>
                     <p className="flex items-center gap-2 text-base font-bold text-white">
-                      <Lock className="h-4 w-4" /> Conteúdo exclusivo para membros
+                      <Lock className="h-4 w-4" /> Conteúdo exclusivo para membros da comunidade
                     </p>
                     <p className="mt-1 text-sm text-primary-foreground/85">
-                      Entre com sua conta Google (é grátis) para liberar o download.
+                      Cadastre-se grátis e faça parte da comunidade GPS Rotas para liberar o
+                      download — além de enviar suas rotas GPX e comentar nos roteiros.
                     </p>
                     <Button
                       size="lg"
                       onClick={() => void signInGoogle("/poi-radar")}
                       className="mt-4 w-full gap-2 bg-white text-primary hover:bg-white/90 sm:w-auto"
                     >
-                      Entrar para baixar
+                      Cadastre-se grátis com Google
                     </Button>
+                    <p className="mt-3 text-center text-xs text-primary-foreground/75 sm:text-left">
+                      Já é membro?{" "}
+                      <a href="/auth" className="font-semibold text-white underline underline-offset-2">
+                        Entre aqui
+                      </a>
+                      {" "}— sem senha, só com sua conta Google.
+                    </p>
                   </>
                 )}
               </div>
