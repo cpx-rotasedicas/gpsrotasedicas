@@ -22,7 +22,7 @@ A proteção continua igual: só membros logados conseguem baixar; visitante vê
 1. **Arquivos no backend (bucket privado `poi-files`)**:
    - Apagar o arquivo antigo `radar/POI_Radar_Brasil.gpi` do bucket.
    - Enviar os dois novos arquivos enviados pelo usuário: `radar/Radar_72px.gpi` e `radar/Radar_24px.gpi`.
-2. **`src/lib/poiFiles.functions.ts`**: `signPoiRadarFile` passa a receber a variante (`"72px" | "24px"`), validada com zod, e devolve a URL assinada (2 min) do arquivo correspondente. Continua exigindo login no servidor.
+2. **`src/lib/poiFiles.functions.ts`**: `signPoiRadarFile` passa a receber a variante (`"72px" | "24px"`), validada com zod, e devolve a URL assinada (2 min) do arquivo correspondente, junto com a data de última atualização do arquivo (metadado `updated_at` do storage). Continua exigindo login no servidor.
 3. **`src/routes/poi-radar.tsx`**:
    - Substituir o botão único por um quadro com 2 cards de opção (título, público-alvo, nome/tamanho do arquivo e botão de download).
    - Estado `downloading: "72px" | "24px" | null` — enquanto um download está em andamento, o outro botão fica desabilitado (um download por vez).
