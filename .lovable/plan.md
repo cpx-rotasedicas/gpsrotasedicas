@@ -7,6 +7,8 @@ Na página `/poi-radar`, o bloco de download deixa de ter um botão único e pas
 1. **Radares com ícones grandes (XT e XT2)** — arquivo `Radar_72px.gpi` (~2,9 MB)
 2. **Radares com ícones pequenos (GPS mais antigos)** — arquivo `Radar_24px.gpi` (~2,9 MB)
 
+Cada opção exibe a **data da última atualização** do arquivo (data de modificação lida do armazenamento no momento da geração do link).
+
 Abaixo das opções, um quadro de **AVISO** em destaque (laranja, mesmo estilo do aviso já existente na página):
 
 > Os GPS mais antigos não aceitam os arquivos com ícone grande; já os mais novos e modernos, tipo da linha XT, aceitam formatos maiores.
