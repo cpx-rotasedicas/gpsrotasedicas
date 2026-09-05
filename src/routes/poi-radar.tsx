@@ -40,7 +40,7 @@ export const Route = createFileRoute("/poi-radar")({
 });
 
 const BENEFITS = [
-  "Radares fixos, móveis e lombadas eletrônicas de todo o Brasil",
+  "Mais segurança, menos multas",
   "Trechos de Velocidade Média com aviso de início (VM I) e fim (VM F)",
   "Compatível com GPS Garmin (arquivo .gpi)",
   "Base revisada e atualizada periodicamente",
