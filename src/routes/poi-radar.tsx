@@ -1,11 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { AlertCircle, Check, Download, Loader2, Lock, ShieldCheck } from "lucide-react";
+import {
+  AlertCircle,
+  AlertTriangle,
+  Check,
+  Download,
+  Loader2,
+  Lock,
+  ShieldCheck,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/useAuth";
-import { signPoiRadarFile } from "@/lib/poiFiles.functions";
+import {
+  getPoiRadarInfo,
+  signPoiRadarFile,
+  type PoiRadarVariant,
+} from "@/lib/poiFiles.functions";
 import radaresPoiImg from "@/assets/radares-poi-novos.png.asset.json";
 
 const TITLE = "POI de Radares grátis para membros — GPS Rotas Dicas";
@@ -23,6 +35,7 @@ export const Route = createFileRoute("/poi-radar")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
+  loader: () => getPoiRadarInfo(),
   component: PoiRadarPage,
 });
 
@@ -34,27 +47,63 @@ const BENEFITS = [
 ];
 
 const STEPS = [
-  "Baixe o arquivo POI_Radar_Brasil.gpi nesta página.",
+  "Escolha e baixe uma das duas opções de arquivo .gpi nesta página.",
   "Conecte o GPS Garmin ao computador com o cabo USB.",
   "Abra a unidade do GPS e localize (ou crie) a pasta POI.",
   "Copie o arquivo .gpi para dentro da pasta POI.",
   "Desconecte com segurança e ligue o GPS: os alertas aparecem em Pontos de Interesse Personalizados.",
 ];
 
+const OPTIONS: {
+  variant: PoiRadarVariant;
+  title: string;
+  subtitle: string;
+  fileName: string;
+}[] = [
+  {
+    variant: "72px",
+    title: "Radares com ícones grandes",
+    subtitle: "Para GPS modernos da linha XT e XT2",
+    fileName: "Radar_72px.gpi",
+  },
+  {
+    variant: "24px",
+    title: "Radares com ícones pequenos",
+    subtitle: "Para GPS mais antigos",
+    fileName: "Radar_24px.gpi",
+  },
+];
+
+function formatSize(bytes: number | null) {
+  if (!bytes) return null;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function formatDate(iso: string | null) {
+  if (!iso) return null;
+  return new Date(iso).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+}
+
 function PoiRadarPage() {
+  const info = Route.useLoaderData();
   const { user, loading, signInGoogle } = useAuth();
   const sign = useServerFn(signPoiRadarFile);
-  const [downloading, setDownloading] = useState(false);
+  const [downloading, setDownloading] = useState<PoiRadarVariant | null>(null);
 
-  async function handleDownload() {
-    setDownloading(true);
+  async function handleDownload(variant: PoiRadarVariant) {
+    if (downloading) return;
+    setDownloading(variant);
     try {
-      const { signedUrl } = await sign({ data: undefined });
+      const { signedUrl } = await sign({ data: { variant } });
       window.location.href = signedUrl;
     } catch {
       toast.error("Não foi possível gerar o download. Faça login novamente e tente de novo.");
     } finally {
-      setDownloading(false);
+      setDownloading(null);
     }
   }
 
@@ -70,9 +119,7 @@ function PoiRadarPage() {
               <h1 className="mt-5 text-3xl font-extrabold text-white md:text-5xl">
                 POI de Radares do Brasil — grátis para membros
               </h1>
-              <p className="mt-4 max-w-xl text-lg text-primary-foreground/90">
-                {DESCRIPTION}
-              </p>
+              <p className="mt-4 max-w-xl text-lg text-primary-foreground/90">{DESCRIPTION}</p>
 
               <ul className="mt-8 grid gap-3">
                 {BENEFITS.map((b) => (
@@ -87,56 +134,6 @@ function PoiRadarPage() {
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-8 rounded-xl border-2 border-[#22C55E] bg-[#22C55E]/15 p-5 backdrop-blur-sm">
-                {loading ? (
-                  <p className="text-sm text-primary-foreground/85">Verificando sua conta…</p>
-                ) : user ? (
-                  <>
-                    <Button
-                      size="lg"
-                      onClick={handleDownload}
-                      disabled={downloading}
-                      className="w-full gap-2 bg-[#22C55E] text-white hover:bg-[#16A34A] sm:w-auto"
-                    >
-                      {downloading ? (
-                        <Loader2 className="h-5 w-5 animate-spin" />
-                      ) : (
-                        <Download className="h-5 w-5" />
-                      )}
-                      Baixar POI de Radares (.gpi)
-                    </Button>
-                    <p className="mt-3 text-sm text-primary-foreground/85">
-                      Arquivo POI_Radar_Brasil.gpi — cerca de 2,9 MB. Link de download válido por
-                      poucos minutos, gerado só para você.
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="flex items-center gap-2 text-base font-bold text-white">
-                      <Lock className="h-4 w-4" /> Conteúdo exclusivo para membros da comunidade
-                    </p>
-                    <p className="mt-1 text-sm text-primary-foreground/85">
-                      Cadastre-se grátis e faça parte da comunidade GPS Rotas para liberar o
-                      download — além de enviar suas rotas GPX e comentar nos roteiros.
-                    </p>
-                    <Button
-                      size="lg"
-                      onClick={() => void signInGoogle("/poi-radar")}
-                      className="mt-4 w-full gap-2 bg-white text-primary hover:bg-white/90 sm:w-auto"
-                    >
-                      Cadastre-se grátis com Google
-                    </Button>
-                    <p className="mt-3 text-center text-xs text-primary-foreground/75 sm:text-left">
-                      Já é membro?{" "}
-                      <a href="/auth" className="font-semibold text-white underline underline-offset-2">
-                        Entre aqui
-                      </a>
-                      {" "}— sem senha, só com sua conta Google.
-                    </p>
-                  </>
-                )}
-              </div>
             </div>
 
             <div className="relative mx-auto w-full max-w-md">
@@ -153,6 +150,79 @@ function PoiRadarPage() {
       </section>
 
       <section className="container mx-auto px-4 py-14">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="text-center text-2xl font-bold md:text-3xl">
+            Escolha o arquivo certo para o seu GPS
+          </h2>
+
+          <div className="mt-6 flex items-start gap-3 rounded-xl border-2 border-accent bg-accent/10 p-4">
+            <AlertTriangle className="mt-0.5 h-5 w-5 flex-shrink-0 text-accent" />
+            <p className="text-sm text-foreground">
+              <strong>AVISO:</strong> os GPS mais antigos não aceitam os arquivos com ícone grande.
+              Já os mais novos e modernos, tipo da linha XT, aceitam formatos maiores.{" "}
+              <strong>Só é permitido um único download por vez.</strong>
+            </p>
+          </div>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {OPTIONS.map((opt) => {
+              const meta = info[opt.variant];
+              const size = formatSize(meta.size);
+              const date = formatDate(meta.updatedAt);
+              const isBusy = downloading === opt.variant;
+              return (
+                <div
+                  key={opt.variant}
+                  className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-[var(--shadow-elegant)]"
+                >
+                  <h3 className="text-lg font-bold">{opt.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{opt.subtitle}</p>
+                  <p className="mt-3 font-mono text-sm text-primary">{opt.fileName}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {size ? `${size} · ` : ""}
+                    Última atualização: {date ?? "—"}
+                  </p>
+
+                  <div className="mt-5 pt-1">
+                    {loading ? (
+                      <p className="text-sm text-muted-foreground">Verificando sua conta…</p>
+                    ) : user ? (
+                      <Button
+                        onClick={() => void handleDownload(opt.variant)}
+                        disabled={downloading !== null}
+                        className="w-full gap-2 bg-[#22C55E] text-white hover:bg-[#16A34A]"
+                      >
+                        {isBusy ? (
+                          <Loader2 className="h-5 w-5 animate-spin" />
+                        ) : (
+                          <Download className="h-5 w-5" />
+                        )}
+                        Baixar este arquivo
+                      </Button>
+                    ) : (
+                      <Button
+                        onClick={() => void signInGoogle("/poi-radar")}
+                        className="w-full gap-2"
+                      >
+                        <Lock className="h-4 w-4" /> Entrar para baixar
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {!user && !loading && (
+            <p className="mt-5 text-center text-sm text-muted-foreground">
+              Cadastre-se grátis e faça parte da comunidade GPS Rotas para liberar o download — além
+              de enviar suas rotas GPX e comentar nos roteiros.
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="container mx-auto px-4 pb-4">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-2xl font-bold md:text-3xl">Como instalar no seu Garmin</h2>
           <ol className="mt-6 space-y-4">
@@ -176,10 +246,7 @@ function PoiRadarPage() {
 
           <div className="mt-8 rounded-xl border border-border bg-card p-6 text-center">
             <p className="font-semibold">Precisa de ajuda para instalar?</p>
-            <Button
-              asChild
-              className="mt-4 gap-2 bg-[#22C55E] text-white hover:bg-[#16A34A]"
-            >
+            <Button asChild className="mt-4 gap-2 bg-[#22C55E] text-white hover:bg-[#16A34A]">
               <a
                 href="https://wa.me/5531992636979?text=Ol%C3%A1%21%20Baixei%20o%20POI%20de%20radares%20no%20site%20e%20preciso%20de%20ajuda%20para%20instalar%20no%20meu%20GPS."
                 target="_blank"
