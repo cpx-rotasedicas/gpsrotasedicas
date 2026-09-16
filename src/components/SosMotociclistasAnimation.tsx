@@ -1,6 +1,5 @@
 import sosMotociclistasImg from "@/assets/sos-motociclistas.png.asset.json";
-import sosMotociclistasTransparentVideo from "@/assets/sos-motociclistas-loop-transparent.webm.asset.json";
-import sosMotociclistasVideo from "@/assets/sos-motociclistas-loop.mp4.asset.json";
+import sosMotociclistasVideo from "@/assets/sos-motociclistas-clean-v2.webm.asset.json";
 
 export function SosMotociclistasAnimation() {
   return (
@@ -14,8 +13,7 @@ export function SosMotociclistasAnimation() {
         preload="metadata"
         aria-label="Botão SOS sendo pressionado e enviando um pedido de ajuda pelo Brasil"
       >
-        <source src={sosMotociclistasTransparentVideo.url} type="video/webm" />
-        <source src={sosMotociclistasVideo.url} type="video/mp4" />
+        <source src={sosMotociclistasVideo.url} type="video/webm" />
       </video>
       <img
         src={sosMotociclistasImg.url}
