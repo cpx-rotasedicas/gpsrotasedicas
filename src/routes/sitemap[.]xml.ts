@@ -20,6 +20,7 @@ const staticPaths = [
   "/guia/estradas",
   "/guia/rota-em-grupo",
   "/comunidade",
+  "/sos-motociclistas",
   "/suporte",
   "/contato",
 ];
