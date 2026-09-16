@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users, Check, AlertCircle } from "lucide-react";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users, Check, AlertCircle, Siren, Navigation } from "lucide-react";
 import radaresPoiImg from "@/assets/radares-poi-novos.png.asset.json";
+import sosMotociclistasImg from "@/assets/sos-motociclistas.png.asset.json";
 import { Button } from "@/components/ui/button";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
@@ -302,6 +303,57 @@ function Index() {
               <span className="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-[#22C55E] px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-lg">
                 <Download className="h-3.5 w-3.5" /> Grátis para membros
               </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SOS MOTOCICLISTAS */}
+      <section id="sos-motociclistas" className="scroll-mt-28 border-y border-border bg-card py-16 md:py-24">
+        <div className="container mx-auto px-4">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:gap-16">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-destructive/25 bg-destructive/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-destructive">
+                <Siren className="h-3.5 w-3.5" /> Rede de apoio nacional
+              </span>
+              <h2 className="mt-5 text-3xl font-extrabold md:text-5xl">SOS Motociclistas</h2>
+              <p className="mt-4 max-w-2xl text-lg text-muted-foreground md:text-xl">
+                O grupo S.O.S Motociclista BR foi criado para pedidos de socorro em qualquer cidade do Brasil. Caso precise de ajuda, compartilhe sua localização.
+              </p>
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                <div className="flex items-start gap-3 border-l-4 border-destructive bg-background p-4">
+                  <Navigation className="mt-0.5 h-5 w-5 flex-shrink-0 text-destructive" />
+                  <div>
+                    <p className="font-bold">Mostre sua coordenada</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Motociclistas próximos poderão localizar você e oferecer ajuda.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 border-l-4 border-primary bg-background p-4">
+                  <Users className="mt-0.5 h-5 w-5 flex-shrink-0 text-primary" />
+                  <div>
+                    <p className="font-bold">Ajuda entre irmãos</p>
+                    <p className="mt-1 text-sm text-muted-foreground">Uma rede colaborativa para apoiar motociclistas na estrada.</p>
+                  </div>
+                </div>
+              </div>
+              <p className="mt-6 font-extrabold uppercase text-destructive">Não é necessário se apresentar.</p>
+              <Button asChild size="lg" className="mt-6 gap-2">
+                <a
+                  href="https://chat.whatsapp.com/LmcpY2zxosoIlVAJj4EQSg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Participar do grupo SOS <ArrowRight className="h-4 w-4" />
+                </a>
+              </Button>
+            </div>
+            <div className="mx-auto flex w-full max-w-sm items-center justify-center">
+              <img
+                src={sosMotociclistasImg.url}
+                alt="Botão vermelho SOS Motociclistas para pedidos de ajuda"
+                loading="lazy"
+                className="aspect-square w-full object-contain"
+              />
             </div>
           </div>
         </div>
