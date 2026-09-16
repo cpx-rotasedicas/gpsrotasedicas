@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users, Check, AlertCircle, Siren, Navigation } from "lucide-react";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users, Check, AlertCircle, Siren, Navigation, Share2 } from "lucide-react";
 import radaresPoiImg from "@/assets/radares-poi-novos.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { SosMotociclistasAnimation } from "@/components/SosMotociclistasAnimation";
@@ -8,6 +8,7 @@ import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 import imgGps from "@/assets/img_gps.png.asset.json";
 import tracksourceImg from "@/assets/projeto-tracksource.png.asset.json";
 import grupoHeroImage from "@/assets/grupo-hero.jpg";
+import { SOS_WHATSAPP_SHARE_URL } from "@/lib/sosShare";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -366,15 +367,22 @@ function Index() {
                 </p>
                 <p className="mt-4 text-sm font-semibold text-muted-foreground">Vinicius Bessa — Ribeirão Preto/SP</p>
               </div>
-              <Button asChild size="lg" className="mt-6 gap-2">
-                <a
-                  href="https://chat.whatsapp.com/LmcpY2zxosoIlVAJj4EQSg"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Participar do grupo SOS <ArrowRight className="h-4 w-4" />
-                </a>
-              </Button>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Button asChild size="lg" className="gap-2">
+                  <a
+                    href="https://chat.whatsapp.com/LmcpY2zxosoIlVAJj4EQSg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Participar do grupo SOS <ArrowRight className="h-4 w-4" />
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline">
+                  <a href={SOS_WHATSAPP_SHARE_URL} target="_blank" rel="noopener noreferrer">
+                    <Share2 className="mr-2 h-4 w-4" /> Compartilhar SOS
+                  </a>
+                </Button>
+              </div>
             </div>
             <SosMotociclistasAnimation />
           </div>
