@@ -52,7 +52,7 @@ function SosMotociclistasPage() {
               <div className="flex items-start gap-3 border-l-4 border-destructive bg-background p-4">
                 <Navigation className="mt-0.5 h-5 w-5 flex-shrink-0 text-destructive" />
                 <div>
-                  <p className="font-bold">Mostre sua coordenada</p>
+                  <p className="font-bold">Mostre sua localização</p>
                   <p className="mt-1 text-sm text-muted-foreground">Motociclistas próximos poderão localizar você e oferecer ajuda.</p>
                 </div>
               </div>
