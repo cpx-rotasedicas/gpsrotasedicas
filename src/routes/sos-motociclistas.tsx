@@ -2,10 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Navigation, Siren, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SosMotociclistasAnimation } from "@/components/SosMotociclistasAnimation";
-import sosMotociclistasImg from "@/assets/sos-motociclistas.png.asset.json";
+import sosShareImg from "@/assets/sos-motociclistas-compartilhamento-v3.jpg.asset.json";
 
 const PAGE_URL = "https://www.gpsrotasedicas.com.br/sos-motociclistas";
-const IMAGE_URL = `https://www.gpsrotasedicas.com.br${sosMotociclistasImg.url}`;
+const IMAGE_URL = `https://www.gpsrotasedicas.com.br${sosShareImg.url}`;
 
 export const Route = createFileRoute("/sos-motociclistas")({
   head: () => ({
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/sos-motociclistas")({
         name: "description",
         content: "Participe do S.O.S Motociclista BR, grupo de apoio para pedidos de socorro a motociclistas em qualquer cidade do Brasil.",
       },
-      { property: "og:title", content: "SOS Motociclistas — Rede de apoio nacional" },
+      { property: "og:title", content: "SOS Motociclistas | Ajuda em todo o Brasil" },
       {
         property: "og:description",
         content: "Compartilhe sua localização e encontre motociclistas próximos que possam ajudar em qualquer cidade do Brasil.",
@@ -23,13 +23,25 @@ export const Route = createFileRoute("/sos-motociclistas")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: PAGE_URL },
       { property: "og:image", content: IMAGE_URL },
+      { property: "og:image:secure_url", content: IMAGE_URL },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "SOS Motociclistas, rede nacional para pedir ajuda e compartilhar sua localização",
+      },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "SOS Motociclistas — Rede de apoio nacional" },
+      { name: "twitter:title", content: "SOS Motociclistas | Ajuda em todo o Brasil" },
       {
         name: "twitter:description",
         content: "Rede de apoio para pedidos de socorro a motociclistas em todo o Brasil.",
       },
       { name: "twitter:image", content: IMAGE_URL },
+      {
+        name: "twitter:image:alt",
+        content: "SOS Motociclistas, rede nacional para pedir ajuda e compartilhar sua localização",
+      },
     ],
     links: [{ rel: "canonical", href: PAGE_URL }],
   }),
