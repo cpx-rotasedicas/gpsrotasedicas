@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users, Check, AlertCircle, Siren, Navigation } from "lucide-react";
 import radaresPoiImg from "@/assets/radares-poi-novos.png.asset.json";
-import sosMotociclistasImg from "@/assets/sos-motociclistas.png.asset.json";
 import { Button } from "@/components/ui/button";
+import { SosMotociclistasAnimation } from "@/components/SosMotociclistasAnimation";
 import heroImg from "@/assets/hero.jpg";
 import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 import imgGps from "@/assets/img_gps.png.asset.json";
@@ -376,14 +376,7 @@ function Index() {
                 </a>
               </Button>
             </div>
-            <div className="mx-auto flex w-full max-w-sm items-center justify-center">
-              <img
-                src={sosMotociclistasImg.url}
-                alt="Botão vermelho SOS Motociclistas para pedidos de ajuda"
-                loading="lazy"
-                className="aspect-square w-full object-contain"
-              />
-            </div>
+            <SosMotociclistasAnimation />
           </div>
         </div>
       </section>
