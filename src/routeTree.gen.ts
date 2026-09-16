@@ -20,6 +20,7 @@ import { Route as MapasRouteImport } from './routes/mapas'
 import { Route as MototurismoRouteImport } from './routes/mototurismo'
 import { Route as PoiRadarRouteImport } from './routes/poi-radar'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SosMotociclistasRouteImport } from './routes/sos-motociclistas'
 import { Route as SuporteRouteImport } from './routes/suporte'
 import { Route as ApiExtractRouteRouteImport } from './routes/api/extract-route'
 import { Route as DicasIndexRouteImport } from './routes/dicas.index'
@@ -88,6 +89,11 @@ const PoiRadarRoute = PoiRadarRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SosMotociclistasRoute = SosMotociclistasRouteImport.update({
+  id: '/sos-motociclistas',
+  path: '/sos-motociclistas',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SuporteRoute = SuporteRouteImport.update({
@@ -173,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/mototurismo': typeof MototurismoRoute
   '/poi-radar': typeof PoiRadarRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sos-motociclistas': typeof SosMotociclistasRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
   '/dicas/$slug': typeof DicasSlugRoute
@@ -200,6 +207,7 @@ export interface FileRoutesByTo {
   '/mototurismo': typeof MototurismoRoute
   '/poi-radar': typeof PoiRadarRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sos-motociclistas': typeof SosMotociclistasRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
   '/dicas/$slug': typeof DicasSlugRoute
@@ -228,6 +236,7 @@ export interface FileRoutesById {
   '/mototurismo': typeof MototurismoRoute
   '/poi-radar': typeof PoiRadarRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sos-motociclistas': typeof SosMotociclistasRoute
   '/suporte': typeof SuporteRoute
   '/api/extract-route': typeof ApiExtractRouteRoute
   '/dicas/$slug': typeof DicasSlugRoute
@@ -257,6 +266,7 @@ export interface FileRouteTypes {
     | '/mototurismo'
     | '/poi-radar'
     | '/sitemap.xml'
+    | '/sos-motociclistas'
     | '/suporte'
     | '/api/extract-route'
     | '/dicas/$slug'
@@ -284,6 +294,7 @@ export interface FileRouteTypes {
     | '/mototurismo'
     | '/poi-radar'
     | '/sitemap.xml'
+    | '/sos-motociclistas'
     | '/suporte'
     | '/api/extract-route'
     | '/dicas/$slug'
@@ -311,6 +322,7 @@ export interface FileRouteTypes {
     | '/mototurismo'
     | '/poi-radar'
     | '/sitemap.xml'
+    | '/sos-motociclistas'
     | '/suporte'
     | '/api/extract-route'
     | '/dicas/$slug'
@@ -339,6 +351,7 @@ export interface RootRouteChildren {
   MototurismoRoute: typeof MototurismoRoute
   PoiRadarRoute: typeof PoiRadarRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SosMotociclistasRoute: typeof SosMotociclistasRoute
   SuporteRoute: typeof SuporteRoute
   ApiExtractRouteRoute: typeof ApiExtractRouteRoute
   DicasSlugRoute: typeof DicasSlugRoute
@@ -432,6 +445,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sos-motociclistas': {
+      id: '/sos-motociclistas'
+      path: '/sos-motociclistas'
+      fullPath: '/sos-motociclistas'
+      preLoaderRoute: typeof SosMotociclistasRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/suporte': {
@@ -547,6 +567,7 @@ const rootRouteChildren: RootRouteChildren = {
   MototurismoRoute: MototurismoRoute,
   PoiRadarRoute: PoiRadarRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SosMotociclistasRoute: SosMotociclistasRoute,
   SuporteRoute: SuporteRoute,
   ApiExtractRouteRoute: ApiExtractRouteRoute,
   DicasSlugRoute: DicasSlugRoute,
