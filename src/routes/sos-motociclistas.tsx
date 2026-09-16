@@ -65,6 +65,35 @@ function SosMotociclistasPage() {
               </div>
             </div>
             <p className="mt-6 font-extrabold uppercase text-destructive">Não é necessário se apresentar.</p>
+            <div className="mt-6 border border-border bg-background p-5 md:p-6">
+              <h2 className="text-xl font-extrabold">Regras do grupo</h2>
+              <div className="mt-4 grid gap-6 md:grid-cols-2">
+                <div>
+                  <p className="font-bold">Ao pedir ajuda, informe:</p>
+                  <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                    <li>• Modelo da moto</li>
+                    <li>• Cidade e estado</li>
+                    <li>• Ponto de referência</li>
+                    <li>• Breve descrição da ocorrência</li>
+                  </ul>
+                  <p className="mt-4 text-sm text-muted-foreground">
+                    Pedidos de apoio para pernoite são permitidos, sempre usando o bom senso.
+                  </p>
+                </div>
+                <div>
+                  <p className="font-bold text-destructive">É proibido:</p>
+                  <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                    <li>🔴 Pornografia</li>
+                    <li>🔴 Mensagens de “bom dia”</li>
+                    <li>🔴 Vídeos e fotos de qualquer tipo</li>
+                  </ul>
+                </div>
+              </div>
+              <p className="mt-5 border-l-4 border-destructive pl-4 text-sm font-extrabold uppercase">
+                Não respondam nem comentem nada além de pedidos de socorro. O grupo é exclusivamente uma central de ajuda.
+              </p>
+              <p className="mt-4 text-sm font-semibold text-muted-foreground">Vinicius Bessa — Ribeirão Preto/SP</p>
+            </div>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild size="lg" className="gap-2">
                 <a href="https://chat.whatsapp.com/LmcpY2zxosoIlVAJj4EQSg" target="_blank" rel="noopener noreferrer">
