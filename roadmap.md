@@ -1,0 +1,1 @@
+- [ ] Usar um quadro do vídeo enviado como foto principal da prévia social do SOS
