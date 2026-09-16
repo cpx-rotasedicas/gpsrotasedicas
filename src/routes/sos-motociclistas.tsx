@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Navigation, Siren, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SosMotociclistasAnimation } from "@/components/SosMotociclistasAnimation";
 import sosMotociclistasImg from "@/assets/sos-motociclistas.png.asset.json";
 
 const PAGE_URL = "https://www.gpsrotasedicas.com.br/sos-motociclistas";
@@ -107,13 +108,7 @@ function SosMotociclistasPage() {
               </Button>
             </div>
           </div>
-          <div className="mx-auto flex w-full max-w-sm items-center justify-center">
-            <img
-              src={sosMotociclistasImg.url}
-              alt="Botão vermelho SOS Motociclistas para pedidos de ajuda"
-              className="aspect-square w-full object-contain"
-            />
-          </div>
+          <SosMotociclistasAnimation />
         </div>
       </div>
     </main>
