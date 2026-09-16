@@ -1,10 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Navigation, Siren, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Navigation, Share2, Siren, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SosMotociclistasAnimation } from "@/components/SosMotociclistasAnimation";
 import sosShareImg from "@/assets/sos-motociclistas-compartilhamento-v3.jpg.asset.json";
+import { SOS_PUBLIC_URL, SOS_WHATSAPP_SHARE_URL } from "@/lib/sosShare";
 
-const PAGE_URL = "https://www.gpsrotasedicas.com.br/sos-motociclistas";
+const PAGE_URL = SOS_PUBLIC_URL;
 const IMAGE_URL = `https://www.gpsrotasedicas.com.br${sosShareImg.url}`;
 
 export const Route = createFileRoute("/sos-motociclistas")({
@@ -117,6 +118,11 @@ function SosMotociclistasPage() {
                 <Link to="/">
                   <ArrowLeft className="mr-2 h-4 w-4" /> Voltar ao início
                 </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={SOS_WHATSAPP_SHARE_URL} target="_blank" rel="noopener noreferrer">
+                  <Share2 className="mr-2 h-4 w-4" /> Compartilhar SOS
+                </a>
               </Button>
             </div>
           </div>
