@@ -8,6 +8,7 @@ import {
   Download,
   Loader2,
   Lock,
+  Share2,
   ShieldCheck,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -19,21 +20,44 @@ import {
   type PoiRadarVariant,
 } from "@/lib/poiFiles.functions";
 import radaresPoiImg from "@/assets/radares-poi-novos.png.asset.json";
+import poiRadarShareImg from "@/assets/poi-radar-compartilhamento-v1.jpg.asset.json";
+import {
+  POI_RADAR_PUBLIC_URL,
+  POI_RADAR_WHATSAPP_SHARE_URL,
+} from "@/lib/poiRadarShare";
 
 const TITLE = "POI de Radares grátis para membros — GPS Rotas Dicas";
 const DESCRIPTION =
   "Baixe gratuitamente o arquivo POI com radares de todo o Brasil, incluindo trechos de Velocidade Média com aviso de início e fim da medição. Exclusivo para membros da comunidade.";
+const SHARE_TITLE = "POI de Radares do Brasil grátis para membros";
+const SHARE_DESCRIPTION =
+  "Radares de todo o Brasil, alertas de início e fim da Velocidade Média e arquivos compatíveis com GPS Garmin.";
+const SHARE_IMAGE_URL = `https://gpsrotasedicas.com.br${poiRadarShareImg.url}`;
 
 export const Route = createFileRoute("/poi-radar")({
   head: () => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
+      { property: "og:title", content: SHARE_TITLE },
+      { property: "og:description", content: SHARE_DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: POI_RADAR_PUBLIC_URL },
+      { property: "og:image", content: SHARE_IMAGE_URL },
+      { property: "og:image:secure_url", content: SHARE_IMAGE_URL },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Novos POIs de radares com alerta de Velocidade Média para GPS de motociclistas",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SHARE_TITLE },
+      { name: "twitter:description", content: SHARE_DESCRIPTION },
+      { name: "twitter:image", content: SHARE_IMAGE_URL },
     ],
+    links: [{ rel: "canonical", href: POI_RADAR_PUBLIC_URL }],
   }),
   loader: () => getPoiRadarInfo(),
   component: PoiRadarPage,
@@ -81,11 +105,10 @@ function formatSize(bytes: number | null) {
 
 function formatDate(iso: string | null) {
   if (!iso) return null;
-  return new Date(iso).toLocaleDateString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  });
+  const match = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!match) return null;
+  const [, year, month, day] = match;
+  return `${day}/${month}/${year}`;
 }
 
 function PoiRadarPage() {
@@ -120,6 +143,12 @@ function PoiRadarPage() {
                 POI de Radares do Brasil — grátis para membros
               </h1>
               <p className="mt-4 max-w-xl text-lg text-primary-foreground/90">{DESCRIPTION}</p>
+
+              <Button asChild variant="secondary" className="mt-6 gap-2">
+                <a href={POI_RADAR_WHATSAPP_SHARE_URL} target="_blank" rel="noopener noreferrer">
+                  <Share2 className="h-4 w-4" /> Compartilhar no WhatsApp
+                </a>
+              </Button>
 
               <ul className="mt-8 grid gap-3">
                 {BENEFITS.map((b) => (
