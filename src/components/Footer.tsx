@@ -14,7 +14,7 @@ import {
   Lightbulb,
   Compass,
 } from "lucide-react";
-import logo from "@/assets/logo-rodape.png.asset.json";
+import logo from "@/assets/gps-rotas-dicas-transparente.png.asset.json";
 
 const navGroup1 = [
   { to: "/", label: "Home", icon: Home },
@@ -53,13 +53,11 @@ export function Footer() {
         <div className="grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {/* Brand */}
           <div className="flex justify-center sm:justify-start">
-            <div className="bg-[#013F94] p-2">
-              <img
-                src={logo.url}
-                alt="GPS Rotas & Dicas"
-                className="block w-44 max-w-full bg-[#013F94] object-contain lg:w-full"
-              />
-            </div>
+            <img
+              src={logo.url}
+              alt="GPS Rotas & Dicas"
+              className="block h-auto w-64 max-w-full object-contain"
+            />
           </div>
 
           {/* Navegação — Mapas & Dispositivos */}
