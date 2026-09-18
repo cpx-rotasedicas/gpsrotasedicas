@@ -17,7 +17,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import logoMobile from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
+import logoMobile from "@/assets/gps-rotas-dicas-transparente.png.asset.json";
 import { useAuth } from "@/lib/useAuth";
 
 type NavItem = {
@@ -117,7 +117,11 @@ export function Header() {
       >
       <div className="container mx-auto grid h-24 grid-cols-[auto_1fr_auto] items-center gap-4 px-4 md:h-28">
         <Link to="/" className="flex items-center" resetScroll={true} activeOptions={{ exact: true }}>
-          <img src={logoMobile.url} alt="GPS Rotas e Dicas" className="h-16 w-auto object-contain sm:h-20 md:h-24" />
+          <img
+            src={logoMobile.url}
+            alt="GPS Rotas & Dicas"
+            className="h-auto w-36 object-contain sm:w-44 md:w-52"
+          />
         </Link>
 
         <nav className="hidden items-center justify-center gap-1 lg:flex">
