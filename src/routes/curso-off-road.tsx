@@ -11,7 +11,6 @@ import {
   Wrench,
 } from "lucide-react";
 import heroImage from "@/assets/kssim-offroad-hero.jpg.asset.json";
-import logoImage from "@/assets/kssim-offroad-logo.jpg.asset.json";
 import subidaImage from "@/assets/kssim-offroad-subida.jpg.asset.json";
 import travessiaImage from "@/assets/kssim-offroad-travessia.jpg.asset.json";
 import grupoImage from "@/assets/kssim-offroad-grupo.jpg.asset.json";
@@ -92,12 +91,7 @@ function CursoOffRoadPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/85 to-foreground/20" />
         <div className="container relative mx-auto flex min-h-[calc(100svh-6rem)] items-center px-4 py-12 md:min-h-[calc(100svh-7rem)] md:py-16">
           <div className="max-w-3xl">
-            <img
-              src={logoImage.url}
-              alt="Kssim Off-Road Academy"
-              className="h-28 w-28 rounded-md border border-background/20 object-cover shadow-xl md:h-36 md:w-36"
-            />
-            <div className="mt-6 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-lg font-extrabold uppercase text-accent-foreground shadow-lg md:text-2xl">
+            <div className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-lg font-extrabold uppercase text-accent-foreground shadow-lg md:text-2xl">
               <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-accent-foreground motion-reduce:animate-none" />
               Em breve
             </div>
