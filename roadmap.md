@@ -1,3 +1,4 @@
 - [x] Usar um quadro do vídeo enviado como foto principal da prévia social do SOS
 - [x] Usar um endereço renovado nos compartilhamentos do SOS para atualizar a prévia do WhatsApp
 - [x] Criar capa e link formatado para compartilhar o POI de Radar
+- [x] Criar página e item de menu para o Curso Off-Road Kssim com aviso “Em breve”
