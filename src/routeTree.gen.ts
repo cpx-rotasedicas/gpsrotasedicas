@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as CursoOffRoadRouteImport } from './routes/curso-off-road'
 import { Route as DicaDoDiaRouteImport } from './routes/dica-do-dia'
 import { Route as ExpedicaoRouteImport } from './routes/expedicao'
 import { Route as FaqRouteImport } from './routes/faq'
@@ -54,6 +55,11 @@ const ComunidadeRoute = ComunidadeRouteImport.update({
 const ContatoRoute = ContatoRouteImport.update({
   id: '/contato',
   path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CursoOffRoadRoute = CursoOffRoadRouteImport.update({
+  id: '/curso-off-road',
+  path: '/curso-off-road',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DicaDoDiaRoute = DicaDoDiaRouteImport.update({
@@ -172,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/comunidade': typeof ComunidadeRoute
   '/contato': typeof ContatoRoute
+  '/curso-off-road': typeof CursoOffRoadRoute
   '/dica-do-dia': typeof DicaDoDiaRoute
   '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
@@ -200,6 +207,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/comunidade': typeof ComunidadeRoute
   '/contato': typeof ContatoRoute
+  '/curso-off-road': typeof CursoOffRoadRoute
   '/dica-do-dia': typeof DicaDoDiaRoute
   '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
@@ -229,6 +237,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/comunidade': typeof ComunidadeRoute
   '/contato': typeof ContatoRoute
+  '/curso-off-road': typeof CursoOffRoadRoute
   '/dica-do-dia': typeof DicaDoDiaRoute
   '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
@@ -259,6 +268,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/comunidade'
     | '/contato'
+    | '/curso-off-road'
     | '/dica-do-dia'
     | '/expedicao'
     | '/faq'
@@ -287,6 +297,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/comunidade'
     | '/contato'
+    | '/curso-off-road'
     | '/dica-do-dia'
     | '/expedicao'
     | '/faq'
@@ -315,6 +326,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/comunidade'
     | '/contato'
+    | '/curso-off-road'
     | '/dica-do-dia'
     | '/expedicao'
     | '/faq'
@@ -344,6 +356,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ComunidadeRoute: typeof ComunidadeRoute
   ContatoRoute: typeof ContatoRoute
+  CursoOffRoadRoute: typeof CursoOffRoadRoute
   DicaDoDiaRoute: typeof DicaDoDiaRoute
   ExpedicaoRoute: typeof ExpedicaoRoute
   FaqRoute: typeof FaqRoute
@@ -396,6 +409,13 @@ declare module '@tanstack/react-router' {
       path: '/contato'
       fullPath: '/contato'
       preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/curso-off-road': {
+      id: '/curso-off-road'
+      path: '/curso-off-road'
+      fullPath: '/curso-off-road'
+      preLoaderRoute: typeof CursoOffRoadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dica-do-dia': {
@@ -560,6 +580,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ComunidadeRoute: ComunidadeRoute,
   ContatoRoute: ContatoRoute,
+  CursoOffRoadRoute: CursoOffRoadRoute,
   DicaDoDiaRoute: DicaDoDiaRoute,
   ExpedicaoRoute: ExpedicaoRoute,
   FaqRoute: FaqRoute,
