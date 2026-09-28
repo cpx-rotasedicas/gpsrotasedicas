@@ -1,19 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   Award,
   Bike,
   CheckCircle2,
+  Check,
+  Copy,
   Gauge,
   Headphones,
   Infinity as InfinityIcon,
   Mountain,
+  Share2,
   ShieldCheck,
   Wrench,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CURSO_OFF_ROAD_CAMPAIGN_URL, CURSO_OFF_ROAD_PUBLIC_URL, CURSO_OFF_ROAD_WHATSAPP_SHARE_URL } from "@/lib/cursoOffRoadShare";
 import heroImage from "@/assets/kssim-offroad-hero.jpg.asset.json";
+import shareImage from "@/assets/kssim-offroad-compartilhamento-v1.jpg.asset.json";
 import subidaImage from "@/assets/kssim-offroad-subida.jpg.asset.json";
 import travessiaImage from "@/assets/kssim-offroad-travessia.jpg.asset.json";
 import grupoImage from "@/assets/kssim-offroad-grupo.jpg.asset.json";
+
+const SHARE_IMAGE_URL = `https://gpsrotasedicas.com.br${shareImage.url}`;
 
 export const Route = createFileRoute("/curso-off-road")({
   head: () => ({
@@ -30,10 +39,15 @@ export const Route = createFileRoute("/curso-off-road")({
         content: "Domine o off-road e acelere a sua paixão. Curso completo de pilotagem com Kssim, em breve.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://gpsrotasedicas.com.br/curso-off-road" },
+      { property: "og:url", content: CURSO_OFF_ROAD_PUBLIC_URL },
+      { property: "og:image", content: SHARE_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Kssim Off-Road Academy — Curso Off-Road em breve" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: SHARE_IMAGE_URL },
     ],
-    links: [{ rel: "canonical", href: "https://gpsrotasedicas.com.br/curso-off-road" }],
+    links: [{ rel: "canonical", href: CURSO_OFF_ROAD_PUBLIC_URL }],
   }),
   component: CursoOffRoadPage,
 });
@@ -80,6 +94,18 @@ const terrains = [
 ];
 
 function CursoOffRoadPage() {
+  const [copied, setCopied] = useState(false);
+
+  async function copyShareLink() {
+    try {
+      await navigator.clipboard.writeText(CURSO_OFF_ROAD_CAMPAIGN_URL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.prompt("Copie o link do curso:", CURSO_OFF_ROAD_CAMPAIGN_URL);
+    }
+  }
+
   return (
     <div className="bg-background text-foreground">
       <section className="relative isolate min-h-[calc(100svh-6rem)] overflow-hidden bg-foreground md:min-h-[calc(100svh-7rem)]">
@@ -104,6 +130,17 @@ function CursoOffRoadPage() {
             <p className="mt-5 max-w-xl text-base leading-relaxed text-background/85 md:text-lg">
               Um método prático para transformar insegurança em técnica, controle e confiança sobre duas rodas.
             </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild variant="secondary" size="lg">
+                <a href={CURSO_OFF_ROAD_WHATSAPP_SHARE_URL} target="_blank" rel="noopener noreferrer">
+                  <Share2 aria-hidden="true" /> Compartilhar no WhatsApp
+                </a>
+              </Button>
+              <Button type="button" variant="outline" size="lg" onClick={() => void copyShareLink()} className="border-background/60 bg-transparent text-background hover:bg-background hover:text-foreground">
+                {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+                {copied ? "Link copiado" : "Copiar link para redes sociais"}
+              </Button>
+            </div>
           </div>
         </div>
       </section>
