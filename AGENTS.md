@@ -1,0 +1,1 @@
+- Centralize campaign sharing URLs and WhatsApp message formatting in `src/lib/*Share.ts` modules so social metadata and share controls stay consistent.

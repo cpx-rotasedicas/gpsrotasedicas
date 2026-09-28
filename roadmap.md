@@ -2,3 +2,4 @@
 - [x] Usar um endereço renovado nos compartilhamentos do SOS para atualizar a prévia do WhatsApp
 - [x] Criar capa e link formatado para compartilhar o POI de Radar
 - [x] Criar página e item de menu para o Curso Off-Road Kssim com aviso “Em breve”
+- [x] Finalizar link de divulgação do curso com capa social e compartilhamento no WhatsApp
