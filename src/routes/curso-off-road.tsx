@@ -1,8 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   Award,
   Bike,
   CheckCircle2,
+  Check,
+  Copy,
   Gauge,
   Headphones,
   Infinity as InfinityIcon,
@@ -91,6 +94,18 @@ const terrains = [
 ];
 
 function CursoOffRoadPage() {
+  const [copied, setCopied] = useState(false);
+
+  async function copyShareLink() {
+    try {
+      await navigator.clipboard.writeText(CURSO_OFF_ROAD_CAMPAIGN_URL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.prompt("Copie o link do curso:", CURSO_OFF_ROAD_CAMPAIGN_URL);
+    }
+  }
+
   return (
     <div className="bg-background text-foreground">
       <section className="relative isolate min-h-[calc(100svh-6rem)] overflow-hidden bg-foreground md:min-h-[calc(100svh-7rem)]">
@@ -121,10 +136,9 @@ function CursoOffRoadPage() {
                   <Share2 aria-hidden="true" /> Compartilhar no WhatsApp
                 </a>
               </Button>
-              <Button asChild variant="outline" size="lg" className="border-background/60 bg-transparent text-background hover:bg-background hover:text-foreground">
-                <a href={CURSO_OFF_ROAD_CAMPAIGN_URL} title="Link para divulgar o curso nas redes sociais">
-                  Link para redes sociais
-                </a>
+              <Button type="button" variant="outline" size="lg" onClick={() => void copyShareLink()} className="border-background/60 bg-transparent text-background hover:bg-background hover:text-foreground">
+                {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+                {copied ? "Link copiado" : "Copiar link para redes sociais"}
               </Button>
             </div>
           </div>
