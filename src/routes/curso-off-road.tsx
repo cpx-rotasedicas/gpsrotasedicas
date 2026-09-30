@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CURSO_OFF_ROAD_CAMPAIGN_URL, CURSO_OFF_ROAD_PUBLIC_URL, CURSO_OFF_ROAD_WHATSAPP_SHARE_URL } from "@/lib/cursoOffRoadShare";
-import heroImage from "@/assets/kssim-offroad-hero.jpg.asset.json";
 import shareImage from "@/assets/kssim-offroad-foto-link-v2.jpg.asset.json";
 import subidaImage from "@/assets/kssim-offroad-subida.jpg.asset.json";
 import travessiaImage from "@/assets/kssim-offroad-travessia.jpg.asset.json";
