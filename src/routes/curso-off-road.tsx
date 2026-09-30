@@ -16,8 +16,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CURSO_OFF_ROAD_CAMPAIGN_URL, CURSO_OFF_ROAD_PUBLIC_URL, CURSO_OFF_ROAD_WHATSAPP_SHARE_URL } from "@/lib/cursoOffRoadShare";
-import heroImage from "@/assets/kssim-offroad-hero.jpg.asset.json";
-import shareImage from "@/assets/kssim-offroad-compartilhamento-v1.jpg.asset.json";
+import shareImage from "@/assets/kssim-offroad-foto-link-v2.jpg.asset.json";
 import subidaImage from "@/assets/kssim-offroad-subida.jpg.asset.json";
 import travessiaImage from "@/assets/kssim-offroad-travessia.jpg.asset.json";
 import grupoImage from "@/assets/kssim-offroad-grupo.jpg.asset.json";
@@ -43,7 +42,7 @@ export const Route = createFileRoute("/curso-off-road")({
       { property: "og:image", content: SHARE_IMAGE_URL },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Kssim Off-Road Academy — Curso Off-Road em breve" },
+      { property: "og:image:alt", content: "Motociclista em trilha off-road nas montanhas" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: SHARE_IMAGE_URL },
     ],
@@ -110,7 +109,7 @@ function CursoOffRoadPage() {
     <div className="bg-background text-foreground">
       <section className="relative isolate min-h-[calc(100svh-6rem)] overflow-hidden bg-foreground md:min-h-[calc(100svh-7rem)]">
         <img
-          src={heroImage.url}
+          src={shareImage.url}
           alt="Piloto de motocicleta em terreno off-road"
           className="absolute inset-0 h-full w-full object-cover object-[72%_center] opacity-75"
         />
