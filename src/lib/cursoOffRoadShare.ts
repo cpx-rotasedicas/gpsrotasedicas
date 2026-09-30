@@ -1,5 +1,5 @@
 export const CURSO_OFF_ROAD_PUBLIC_URL = "https://gpsrotasedicas.com.br/curso-off-road";
-export const CURSO_OFF_ROAD_CAMPAIGN_URL = `${CURSO_OFF_ROAD_PUBLIC_URL}?campanha=curso-off-road-v1`;
+export const CURSO_OFF_ROAD_CAMPAIGN_URL = `${CURSO_OFF_ROAD_PUBLIC_URL}?campanha=curso-off-road-v2`;
 
 const shareMessage = [
   "🏍️ *Kssim Off-Road Academy*",
