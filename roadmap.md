@@ -4,3 +4,4 @@
 - [x] Criar página e item de menu para o Curso Off-Road Kssim com aviso “Em breve”
 - [x] Finalizar link de divulgação do curso com capa social e compartilhamento no WhatsApp
 - [x] Aplicar a nova foto panorâmica à prévia do link do curso
+- [ ] Finalizar formulário de interessados no curso, confirmação, WhatsApp e lista privada

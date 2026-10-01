@@ -13,3 +13,8 @@ const shareMessage = [
 ].join("\n");
 
 export const CURSO_OFF_ROAD_WHATSAPP_SHARE_URL = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
+
+export function courseInterestWhatsAppUrl(name: string) {
+  const message = `Olá! Sou ${name} e tenho interesse no Curso Off-Road Kssim. Gostaria de receber novidades sobre o lançamento.`;
+  return `https://wa.me/5531999811881?text=${encodeURIComponent(message)}`;
+}
