@@ -7,7 +7,7 @@ import type { Database } from "@/integrations/supabase/types";
 const interestSchema = z.object({
   name: z.string().trim().min(2).max(100),
   phone: z.string().regex(/^55[0-9]{10,11}$/),
-  email: z.email().max(255),
+  email: z.string().trim().email().max(255),
   campaign: z.string().regex(/^[a-zA-Z0-9_-]{1,80}$/),
   consent: z.literal(true),
   website: z.string().max(200).default(""),
