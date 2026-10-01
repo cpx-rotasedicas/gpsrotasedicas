@@ -17,6 +17,7 @@ import { Route as CursoOffRoadRouteImport } from './routes/curso-off-road'
 import { Route as DicaDoDiaRouteImport } from './routes/dica-do-dia'
 import { Route as ExpedicaoRouteImport } from './routes/expedicao'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as InteressadosCursoRouteImport } from './routes/interessados-curso'
 import { Route as MapasRouteImport } from './routes/mapas'
 import { Route as MototurismoRouteImport } from './routes/mototurismo'
 import { Route as PoiRadarRouteImport } from './routes/poi-radar'
@@ -75,6 +76,11 @@ const ExpedicaoRoute = ExpedicaoRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InteressadosCursoRoute = InteressadosCursoRouteImport.update({
+  id: '/interessados-curso',
+  path: '/interessados-curso',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MapasRoute = MapasRouteImport.update({
@@ -182,6 +188,7 @@ export interface FileRoutesByFullPath {
   '/dica-do-dia': typeof DicaDoDiaRoute
   '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
+  '/interessados-curso': typeof InteressadosCursoRoute
   '/mapas': typeof MapasRoute
   '/mototurismo': typeof MototurismoRoute
   '/poi-radar': typeof PoiRadarRoute
@@ -211,6 +218,7 @@ export interface FileRoutesByTo {
   '/dica-do-dia': typeof DicaDoDiaRoute
   '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
+  '/interessados-curso': typeof InteressadosCursoRoute
   '/mapas': typeof MapasRoute
   '/mototurismo': typeof MototurismoRoute
   '/poi-radar': typeof PoiRadarRoute
@@ -241,6 +249,7 @@ export interface FileRoutesById {
   '/dica-do-dia': typeof DicaDoDiaRoute
   '/expedicao': typeof ExpedicaoRoute
   '/faq': typeof FaqRoute
+  '/interessados-curso': typeof InteressadosCursoRoute
   '/mapas': typeof MapasRoute
   '/mototurismo': typeof MototurismoRoute
   '/poi-radar': typeof PoiRadarRoute
@@ -272,6 +281,7 @@ export interface FileRouteTypes {
     | '/dica-do-dia'
     | '/expedicao'
     | '/faq'
+    | '/interessados-curso'
     | '/mapas'
     | '/mototurismo'
     | '/poi-radar'
@@ -301,6 +311,7 @@ export interface FileRouteTypes {
     | '/dica-do-dia'
     | '/expedicao'
     | '/faq'
+    | '/interessados-curso'
     | '/mapas'
     | '/mototurismo'
     | '/poi-radar'
@@ -330,6 +341,7 @@ export interface FileRouteTypes {
     | '/dica-do-dia'
     | '/expedicao'
     | '/faq'
+    | '/interessados-curso'
     | '/mapas'
     | '/mototurismo'
     | '/poi-radar'
@@ -360,6 +372,7 @@ export interface RootRouteChildren {
   DicaDoDiaRoute: typeof DicaDoDiaRoute
   ExpedicaoRoute: typeof ExpedicaoRoute
   FaqRoute: typeof FaqRoute
+  InteressadosCursoRoute: typeof InteressadosCursoRoute
   MapasRoute: typeof MapasRoute
   MototurismoRoute: typeof MototurismoRoute
   PoiRadarRoute: typeof PoiRadarRoute
@@ -437,6 +450,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/interessados-curso': {
+      id: '/interessados-curso'
+      path: '/interessados-curso'
+      fullPath: '/interessados-curso'
+      preLoaderRoute: typeof InteressadosCursoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mapas': {
@@ -584,6 +604,7 @@ const rootRouteChildren: RootRouteChildren = {
   DicaDoDiaRoute: DicaDoDiaRoute,
   ExpedicaoRoute: ExpedicaoRoute,
   FaqRoute: FaqRoute,
+  InteressadosCursoRoute: InteressadosCursoRoute,
   MapasRoute: MapasRoute,
   MototurismoRoute: MototurismoRoute,
   PoiRadarRoute: PoiRadarRoute,

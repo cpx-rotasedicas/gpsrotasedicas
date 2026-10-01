@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import {
   Award,
   Bike,
@@ -15,7 +16,10 @@ import {
   Wrench,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { CURSO_OFF_ROAD_CAMPAIGN_URL, CURSO_OFF_ROAD_PUBLIC_URL, CURSO_OFF_ROAD_WHATSAPP_SHARE_URL } from "@/lib/cursoOffRoadShare";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { registerCourseInterest } from "@/lib/courseInterest.functions";
+import { CURSO_OFF_ROAD_CAMPAIGN_URL, CURSO_OFF_ROAD_PUBLIC_URL, CURSO_OFF_ROAD_WHATSAPP_SHARE_URL, courseInterestWhatsAppUrl } from "@/lib/cursoOffRoadShare";
 import shareImage from "@/assets/kssim-offroad-foto-link-v2.jpg.asset.json";
 import subidaImage from "@/assets/kssim-offroad-subida.jpg.asset.json";
 import travessiaImage from "@/assets/kssim-offroad-travessia.jpg.asset.json";
@@ -94,6 +98,44 @@ const terrains = [
 
 function CursoOffRoadPage() {
   const [copied, setCopied] = useState(false);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState("");
+  const [confirmedUrl, setConfirmedUrl] = useState("");
+  const register = useServerFn(registerCourseInterest);
+
+  async function submitInterest(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting) return;
+    const digits = phone.replace(/\D/g, "");
+    const normalized = digits.startsWith("55") && (digits.length === 12 || digits.length === 13) ? digits : `55${digits}`;
+    if (!/^55[0-9]{10,11}$/.test(normalized)) {
+      setFormError("Informe um WhatsApp brasileiro com DDD.");
+      return;
+    }
+    if (!consent) {
+      setFormError("Autorize o contato sobre o curso para continuar.");
+      return;
+    }
+    setFormError("");
+    setSubmitting(true);
+    try {
+      const campaignParam = new URLSearchParams(window.location.search).get("campanha") ?? "curso-off-road";
+      const campaign = /^[a-zA-Z0-9_-]{1,80}$/.test(campaignParam) ? campaignParam : "curso-off-road";
+      await register({ data: { name: name.trim(), phone: normalized, email: email.trim(), consent: true, campaign, website } });
+      const url = courseInterestWhatsAppUrl(name.trim());
+      setConfirmedUrl(url);
+      window.open(url, "_blank", "noopener,noreferrer");
+    } catch {
+      setFormError("Não foi possível salvar seu interesse. Tente novamente.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   async function copyShareLink() {
     try {
@@ -130,6 +172,9 @@ function CursoOffRoadPage() {
               Um método prático para transformar insegurança em técnica, controle e confiança sobre duas rodas.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90">
+                <a href="#interesse-curso">Quero receber novidades</a>
+              </Button>
               <Button asChild variant="secondary" size="lg">
                 <a href={CURSO_OFF_ROAD_WHATSAPP_SHARE_URL} target="_blank" rel="noopener noreferrer">
                   <Share2 aria-hidden="true" /> Compartilhar no WhatsApp
@@ -141,6 +186,55 @@ function CursoOffRoadPage() {
               </Button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="interesse-curso" className="border-b border-border bg-secondary py-14 md:py-20">
+        <div className="container mx-auto grid gap-8 px-4 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <div>
+            <p className="font-bold uppercase text-accent">Kssim Off-Road Academy</p>
+            <h2 className="mt-3 text-3xl font-extrabold md:text-5xl">Saiba quando o curso chegar</h2>
+            <p className="mt-4 max-w-lg text-muted-foreground">Deixe seus dados para receber novidades sobre o Curso Off-Road Kssim.</p>
+          </div>
+          {confirmedUrl ? (
+            <div className="self-center" role="status" aria-live="polite">
+              <CheckCircle2 className="h-9 w-9 text-primary" aria-hidden="true" />
+              <h3 className="mt-3 text-2xl font-bold">Interesse registrado!</h3>
+              <p className="mt-2 text-muted-foreground">Se a conversa não abriu automaticamente, continue pelo botão abaixo.</p>
+              <Button asChild className="mt-5" size="lg">
+                <a href={confirmedUrl} target="_blank" rel="noopener noreferrer">Abrir conversa no WhatsApp</a>
+              </Button>
+            </div>
+          ) : (
+            <form onSubmit={(event) => void submitInterest(event)} className="grid gap-4" aria-label="Receber novidades do curso">
+              <div className="grid gap-2">
+                <Label htmlFor="interest-name">Nome</Label>
+                <Input id="interest-name" autoComplete="name" required minLength={2} maxLength={100} value={name} onChange={(event) => setName(event.target.value)} placeholder="Seu nome" />
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2 sm:gap-4">
+                <div className="grid gap-2">
+                  <Label htmlFor="interest-phone">WhatsApp com DDD</Label>
+                  <Input id="interest-phone" type="tel" autoComplete="tel" inputMode="tel" required maxLength={20} value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="(31) 99999-9999" />
+                </div>
+                <div className="grid gap-2">
+                  <Label htmlFor="interest-email">E-mail</Label>
+                  <Input id="interest-email" type="email" autoComplete="email" required maxLength={255} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="voce@exemplo.com" />
+                </div>
+              </div>
+              <div className="absolute -left-[9999px]" aria-hidden="true">
+                <label htmlFor="interest-website">Site</label>
+                <input id="interest-website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} />
+              </div>
+              <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+                <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required className="mt-1 h-4 w-4 accent-primary" />
+                Autorizo o GPS Rotas & Dicas a entrar em contato comigo por WhatsApp e e-mail sobre o Curso Off-Road Kssim.
+              </label>
+              {formError && <p role="alert" className="text-sm text-destructive">{formError}</p>}
+              <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-fit">
+                {submitting ? "Registrando…" : "Tenho interesse"}
+              </Button>
+            </form>
+          )}
         </div>
       </section>
 
