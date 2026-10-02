@@ -5,4 +5,4 @@
 - [x] Finalizar link de divulgação do curso com capa social e compartilhamento no WhatsApp
 - [x] Aplicar a nova foto panorâmica à prévia do link do curso
 - [x] Finalizar formulário de interessados no curso, confirmação, WhatsApp e lista privada bloqueada para não autorizados
-- [ ] Autorizar a conta responsável para consultar a lista privada — aguardando identificação da conta
+- [x] Autorizar a conta responsável para consultar a lista privada
