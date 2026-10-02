@@ -17,7 +17,7 @@ export const registerCourseInterest = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => interestSchema.parse(input))
   .handler(async ({ data }) => {
     // A hidden field rejects simple automated submissions without revealing the contact list.
-    if (data.website) return { ok: true };
+    if (data.website) return { ok: false };
     const key = process.env['SUPABASE_PUBLISHABLE_KEY']!;
     const publicClient = createClient<Database>(process.env['SUPABASE_URL']!, key, {
       auth: { persistSession: false, autoRefreshToken: false },
