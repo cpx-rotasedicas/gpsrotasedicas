@@ -126,7 +126,8 @@ function CursoOffRoadPage() {
     try {
       const campaignParam = new URLSearchParams(window.location.search).get("campanha") ?? "curso-off-road";
       const campaign = /^[a-zA-Z0-9_-]{1,80}$/.test(campaignParam) ? campaignParam : "curso-off-road";
-      await register({ data: { name: name.trim(), phone: normalized, email: email.trim(), consent: true, campaign, website } });
+      const result = await register({ data: { name: name.trim(), phone: normalized, email: email.trim(), consent: true, campaign, website } });
+      if (!result.ok) throw new Error("Cadastro não confirmado");
       const url = courseInterestWhatsAppUrl(name.trim());
       setConfirmedUrl(url);
       window.open(url, "_blank", "noopener,noreferrer");
