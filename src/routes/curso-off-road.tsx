@@ -243,7 +243,7 @@ function CursoOffRoadPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-3xl">
             <p className="font-bold uppercase text-accent">Da insegurança à maestria</p>
-            <h2 className="mt-3 text-3xl font-extrabold md:text-5xl">O guia definitivo da pilotagem off-road</h2>
+            <h2 className="mt-3 text-3xl font-extrabold md:text-5xl">O guia definitivo da pilotagem On/Off-road</h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
               Uma evolução completa, do nível iniciante ao avançado, organizada para você aprender os fundamentos certos e praticar com propósito.
             </p>
