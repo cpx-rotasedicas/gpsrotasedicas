@@ -322,7 +322,7 @@ function CursoOffRoadPage() {
 
       <section className="border-b-4 border-accent bg-accent py-14 text-accent-foreground">
         <div className="container mx-auto px-4 text-center">
-          <p className="text-sm font-bold uppercase">KSSIM ON/OFF-ROAD Curso Big Trail Sem</p>
+          <p className="text-sm font-bold uppercase">KSSIM ON/OFF-ROAD CURSO BIG TRAIL SEM MEDO</p>
           <h2 className="mt-2 text-4xl font-extrabold uppercase md:text-6xl">Em breve</h2>
           <p className="mx-auto mt-4 max-w-xl text-base font-medium md:text-lg">
             Novidades sobre o lançamento serão divulgadas aqui no GPS Rotas & Dicas.
