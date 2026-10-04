@@ -195,7 +195,7 @@ function CursoOffRoadPage() {
           <div>
             <p className="font-bold uppercase text-accent">KSSIM ON/OFF-ROAD Curso Big Trail Sem Medo</p>
             <h2 className="mt-3 text-3xl font-extrabold md:text-5xl">Saiba quando o curso chegar</h2>
-            <p className="mt-4 max-w-lg text-muted-foreground">Deixe seus dados para receber novidades sobre o Curso Off-Road Kssim.</p>
+            <p className="mt-4 max-w-lg text-muted-foreground">Deixe seus dados para receber novidades sobre o Curso KSSIM ON/OFF-ROAD CURSO BIG TRAIL SEM MEDO</p>
           </div>
           {confirmedUrl ? (
             <div className="self-center" role="status" aria-live="polite">
