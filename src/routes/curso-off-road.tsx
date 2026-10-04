@@ -193,7 +193,7 @@ function CursoOffRoadPage() {
       <section id="interesse-curso" className="border-b border-border bg-secondary py-14 md:py-20">
         <div className="container mx-auto grid gap-8 px-4 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
-            <p className="font-bold uppercase text-accent">KSSIM ON/OFF-ROAD Curso Big Trail Sem Medo</p>
+            <p className="font-bold uppercase text-accent">CURSO BIG TRAIL SEM MEDO</p>
             <h2 className="mt-3 text-3xl font-extrabold md:text-5xl">Saiba quando o curso chegar</h2>
             <p className="mt-4 max-w-lg text-muted-foreground">Deixe seus dados para receber novidades sobre o Curso KSSIM ON/OFF-ROAD CURSO BIG TRAIL SEM MEDO</p>
           </div>
