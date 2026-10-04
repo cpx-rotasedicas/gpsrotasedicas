@@ -37,7 +37,7 @@ const nav: NavItem[] = [
   },
   { to: "/comunidade", label: "Comunidade" },
   { to: "/sos-motociclistas", label: "SOS Motociclistas" },
-  { to: "/curso-off-road", label: "Curso Off-Road" },
+  { to: "/curso-off-road", label: "Curso On/Off-Road" },
   {
     to: "/#radares",
     label: "Radares",
