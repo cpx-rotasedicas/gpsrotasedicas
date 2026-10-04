@@ -167,7 +167,7 @@ function CursoOffRoadPage() {
               Kssim Off-Road Academy
             </h1>
             <p className="mt-4 max-w-2xl text-xl font-bold text-accent md:text-2xl">
-              Domine o Off-Road e acelere a sua paixão
+              {"// Curso Big Trail Sem Medo\nDOMINE O ON/OFF ROAD"}
             </p>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-background/85 md:text-lg">
               Um método prático para transformar insegurança em técnica, controle e confiança sobre duas rodas.
