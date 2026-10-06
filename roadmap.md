@@ -6,3 +6,4 @@
 - [x] Aplicar a nova foto panorâmica à prévia do link do curso
 - [x] Finalizar formulário de interessados no curso, confirmação, WhatsApp e lista privada bloqueada para não autorizados
 - [x] Autorizar a conta responsável para consultar a lista privada
+- [ ] Validar exportação (PDF e planilha) da lista de interessados
