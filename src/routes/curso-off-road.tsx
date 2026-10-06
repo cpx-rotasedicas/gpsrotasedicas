@@ -23,9 +23,11 @@ import { CURSO_OFF_ROAD_CAMPAIGN_URL, CURSO_OFF_ROAD_PUBLIC_URL, CURSO_OFF_ROAD_
 import shareImage from "@/assets/kssim-offroad-foto-link-v2.jpg.asset.json";
 import subidaImage from "@/assets/kssim-offroad-subida.jpg.asset.json";
 import travessiaImage from "@/assets/kssim-offroad-travessia.jpg.asset.json";
+import socialImage from "@/assets/curso-big-trail-sem-medo-social-v3.jpg.asset.json";
+import posterImage from "@/assets/curso-big-trail-sem-medo-poster-v3.png.asset.json";
 import grupoImage from "@/assets/kssim-offroad-grupo.jpg.asset.json";
 
-const SHARE_IMAGE_URL = `https://gpsrotasedicas.com.br${shareImage.url}`;
+const SHARE_IMAGE_URL = `https://gpsrotasedicas.com.br${socialImage.url}`;
 
 export const Route = createFileRoute("/curso-off-road")({
   head: () => ({
@@ -36,17 +38,17 @@ export const Route = createFileRoute("/curso-off-road")({
         content:
           "Conheça o curso Kssim Off-Road Academy: pilotagem, segurança, preparação da moto e técnicas para superar obstáculos. Em breve.",
       },
-      { property: "og:title", content: "Kssim Off-Road Academy — Em breve" },
+      { property: "og:title", content: "Curso Big Trail Sem Medo — Kssim On/Off-Road | Em breve" },
       {
         property: "og:description",
-        content: "Domine o off-road e acelere a sua paixão. Curso completo de pilotagem com Kssim, em breve.",
+        content: "Domine o On/Off Road: equilíbrio, postura, frenagem e superação de obstáculos. Do iniciante ao avançado. Em breve.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: CURSO_OFF_ROAD_PUBLIC_URL },
       { property: "og:image", content: SHARE_IMAGE_URL },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Motociclista em trilha off-road nas montanhas" },
+      { property: "og:image:alt", content: "Cartaz do Curso Big Trail Sem Medo com aviso Em breve" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: SHARE_IMAGE_URL },
     ],
@@ -195,6 +197,7 @@ function CursoOffRoadPage() {
           <div>
             <p className="font-bold uppercase text-accent">CURSO BIG TRAIL SEM MEDO</p>
             <h2 className="mt-3 text-3xl font-extrabold md:text-5xl">Saiba quando o curso chegar</h2>
+            <img src={posterImage.url} alt="Cartaz do Curso Big Trail Sem Medo — Em breve" className="mt-6 w-full max-w-xs rounded-md shadow-lg" loading="lazy" />
             <p className="mt-4 max-w-lg text-muted-foreground">Deixe seus dados para receber novidades sobre o Curso KSSIM ON/OFF-ROAD CURSO BIG TRAIL SEM MEDO</p>
           </div>
           {confirmedUrl ? (
