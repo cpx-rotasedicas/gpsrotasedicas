@@ -169,7 +169,7 @@ function CursoOffRoadPage() {
               Kssim&nbsp; On/Off Road
             </h1>
             <p className="mt-4 max-w-2xl text-xl font-bold text-accent md:text-2xl">
-              "// Curso Big Trail Sem Medo "
+              // Curso Big Trail Sem Medo 
             </p>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-background/85 md:text-lg">
               Um método prático para transformar insegurança em técnica, controle e confiança sobre duas rodas.
