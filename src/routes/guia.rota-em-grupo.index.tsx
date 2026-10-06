@@ -104,7 +104,7 @@ export const Route = createFileRoute("/guia/rota-em-grupo/")({
   component: RotaEmGrupoPage,
   errorComponent: ({ error }) => (
     <div role="alert" className="container mx-auto px-4 py-16 text-center">
-      <p className="text-muted-foreground">Não foi possível carregar a área: {error.message}</p>
+      <p className="text-muted-foreground">Não foi possível carregar a área: {error instanceof Error ? error.message : String(error)}</p>
     </div>
   ),
   notFoundComponent: () => (

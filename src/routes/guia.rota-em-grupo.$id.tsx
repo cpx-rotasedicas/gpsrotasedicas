@@ -53,7 +53,7 @@ export const Route = createFileRoute("/guia/rota-em-grupo/$id")({
   component: TripDetailPage,
   errorComponent: ({ error }) => (
     <div role="alert" className="container mx-auto px-4 py-16 text-center text-muted-foreground">
-      Não foi possível carregar a viagem: {error.message}
+      Não foi possível carregar a viagem: {error instanceof Error ? error.message : String(error)}
     </div>
   ),
   notFoundComponent: () => (
