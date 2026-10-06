@@ -1,26 +1,28 @@
-# Onde ficam os dados dos interessados no curso
+# Lista de interessados: acesso + exportação em PDF e planilha
 
-## Resposta à pergunta
+## Resposta à pergunta (onde estão os dados e como acessar)
 
-**Onde os dados são gravados:**
-- Os contatos enviados pelo formulário da página do Curso On/Off-Road ficam gravados na tabela `course_interests` do banco de dados do projeto (Lovable Cloud).
-- Cada registro guarda: nome, WhatsApp, e-mail, origem da campanha, data do consentimento e data do cadastro.
-- A tabela é protegida: ninguém consegue ler os contatos sem estar autorizado — nem visitantes, nem usuários comuns logados.
+- Os contatos do formulário do curso ficam gravados na tabela `course_interests` do banco do projeto (Lovable Cloud): nome, WhatsApp, e-mail, origem da campanha, consentimento e data.
+- Acesso: entrar no site com a conta autorizada **computronixmg@gmail.com** (já é admin) e abrir **https://gpsrotasedicas.com.br/interessados-curso**. Sem login, a página só pede entrar na conta; outras contas veem "Acesso não autorizado".
 
-**Como ter acesso:**
-1. Entre no site com a conta autorizada: **computronixmg@gmail.com** (já configurada como administradora).
-2. Acesse a página privada: **https://gpsrotasedicas.com.br/interessados-curso**
-3. Lá aparece a lista completa com data, nome, WhatsApp, e-mail e origem de cada interessado.
-- Sem login, a página mostra apenas um aviso para entrar na conta. Com outra conta, mostra "Acesso não autorizado".
+## O que será implementado (exportação)
 
-## Nenhuma alteração de código necessária
+Dois botões na página privada `/interessados-curso`, acima da tabela, visíveis apenas quando a lista carrega:
 
-Tudo já está implementado e testado. Este plano é apenas informativo — aprovar não muda nada no site.
+1. **"Exportar planilha (.xlsx)"** — baixa um arquivo Excel com todas as colunas da lista (Data, Nome, WhatsApp, E-mail, Origem).
+2. **"Exportar PDF"** — baixa um PDF com título, data de geração, total de interessados e a tabela completa.
 
-## Detalhes técnicos
+Detalhes:
+- A exportação é feita no navegador a partir dos dados já carregados na página (a mesma lista autorizada) — nenhum dado novo fica exposto.
+- O PDF usa acentuação correta (fonte Unicode) e cabeçalho da marca.
+- Nada muda no formulário, na lista ou nas permissões atuais.
 
-- Tabela: `public.course_interests` (RLS ativo; leitura apenas via `has_role(auth.uid(), 'admin')`).
-- Gravação: RPC `register_course_interest` (security definer, valida nome/telefone/e-mail/consentimento, ignora duplicados por telefone).
-- Leitura: server function `listCourseInterests` com `requireSupabaseAuth` + verificação de role admin.
-- Página: `src/routes/interessados-curso.tsx` (noindex, não aparece em buscadores).
-- Conta admin: user_id `e4b3c5cb-5229-4050-8395-461432e19574` em `user_roles` (role `admin`).
+## Arquivos tocados
+
+- `src/routes/interessados-curso.tsx` — botões de exportação e lógica de download.
+- Nova dependência: `xlsx` (planilha) e `jspdf` + `jspdf-autotable` (PDF), instaladas via bun.
+
+## Validação
+
+- Playwright: entrar com a conta admin, gerar os dois arquivos e conferir conteúdo (linhas, colunas, acentos).
+- Build do projeto OK.
