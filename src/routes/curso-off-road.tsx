@@ -166,7 +166,7 @@ function CursoOffRoadPage() {
               Em breve
             </div>
             <h1 className="mt-6 max-w-3xl text-4xl font-extrabold text-background md:text-6xl">
-              Kssim&nbsp; Academy
+              Kssim&nbsp; On/Off Road
             </h1>
             <p className="mt-4 max-w-2xl text-xl font-bold text-accent md:text-2xl">
               {"// Curso Big Trail Sem Medo\nDOMINE O ON/OFF ROAD"}
