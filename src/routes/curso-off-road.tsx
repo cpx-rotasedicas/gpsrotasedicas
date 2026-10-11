@@ -287,7 +287,7 @@ function CursoOffRoadPage() {
           <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {terrains.map((item) => (
               <article key={item.title} className="overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-card)]">
-                <img src={item.image} alt={item.alt} width={1536} height={1024} loading="lazy" className="aspect-[16/9] w-full object-cover" />
+                <img src={item.image} alt={item.alt} width={1536} height={1024} loading="lazy" className="aspect-[3/2] w-full object-cover" />
                 <div className="p-6">
                   <h3 className="text-xl font-bold">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
