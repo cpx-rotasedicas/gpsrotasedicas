@@ -91,7 +91,7 @@ const terrains = [
   {
     image: travessiaImage,
     alt: "Moto big-trail atravessando um trecho raso com água e lama",
-    title: "Travessias de rios ",
+    title: "Travessias de rios e areias",
     text: "Leitura de profundidade, direção e inércia para atravessar terrenos úmidos.",
   },
   {
