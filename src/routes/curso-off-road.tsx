@@ -21,11 +21,12 @@ import { Label } from "@/components/ui/label";
 import { registerCourseInterest } from "@/lib/courseInterest.functions";
 import { CURSO_OFF_ROAD_CAMPAIGN_URL, CURSO_OFF_ROAD_PUBLIC_URL, CURSO_OFF_ROAD_WHATSAPP_SHARE_URL, courseInterestWhatsAppUrl } from "@/lib/cursoOffRoadShare";
 import shareImage from "@/assets/kssim-offroad-foto-link-v2.jpg.asset.json";
-import subidaImage from "@/assets/kssim-offroad-subida.jpg.asset.json";
-import travessiaImage from "@/assets/kssim-offroad-travessia.jpg.asset.json";
+import subidaImage from "@/assets/big-trail-subidas.jpg";
+import travessiaImage from "@/assets/big-trail-travessias.jpg";
 import socialImage from "@/assets/curso-big-trail-sem-medo-social-v3.jpg.asset.json";
 import posterImage from "@/assets/curso-big-trail-sem-medo-poster-v3.png.asset.json";
-import grupoImage from "@/assets/kssim-offroad-grupo.jpg.asset.json";
+import grupoImage from "@/assets/big-trail-grupo.jpg";
+import rodoviaImage from "@/assets/big-trail-rodovias.jpg";
 
 const SHARE_IMAGE_URL = `https://gpsrotasedicas.com.br${socialImage.url}`;
 
@@ -82,19 +83,28 @@ const foundations = [
 
 const terrains = [
   {
-    image: subidaImage.url,
+    image: subidaImage,
+    alt: "Piloto equipado em moto big-trail subindo uma trilha rochosa",
     title: "Subidas técnicas",
     text: "Embreagem, tração e posicionamento para vencer inclinações com equilíbrio.",
   },
   {
-    image: travessiaImage.url,
+    image: travessiaImage,
+    alt: "Moto big-trail atravessando um trecho raso com água e lama",
     title: "Travessias e lama",
     text: "Leitura de profundidade, direção e inércia para atravessar terrenos úmidos.",
   },
   {
-    image: grupoImage.url,
+    image: grupoImage,
+    alt: "Pilotos em motos big-trail percorrendo uma trilha em grupo com distância segura",
     title: "Trilhas em grupo",
     text: "Distância segura, sinalização de obstáculos e boas práticas com os companheiros.",
+  },
+  {
+    image: rodoviaImage,
+    alt: "Piloto em moto big-trail com bagagem viajando por uma rodovia asfaltada",
+    title: "Longas viagens por rodovias",
+    text: "Planejamento de etapas, postura, ritmo e paradas para viajar por rodovias com conforto e segurança.",
   },
 ];
 
@@ -274,10 +284,10 @@ function CursoOffRoadPage() {
               Fundamentos aplicados a desafios reais para pilotar com mais fluidez e segurança.
             </p>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {terrains.map((item) => (
               <article key={item.title} className="overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-card)]">
-                <img src={item.image} alt={item.title} className="aspect-[16/9] w-full object-cover" />
+                <img src={item.image} alt={item.alt} width={1536} height={1024} loading="lazy" className="aspect-[16/9] w-full object-cover" />
                 <div className="p-6">
                   <h3 className="text-xl font-bold">{item.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.text}</p>

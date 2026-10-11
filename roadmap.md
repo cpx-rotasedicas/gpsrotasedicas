@@ -7,3 +7,5 @@
 - [x] Finalizar formulário de interessados no curso, confirmação, WhatsApp e lista privada bloqueada para não autorizados
 - [x] Autorizar a conta responsável para consultar a lista privada
 - [x] Validar exportação (PDF e planilha) da lista de interessados
+- [ ] Substituir as fotos dos terrenos por motos big-trail em cada contexto
+- [ ] Incluir box de longas viagens de big-trail por rodovias
