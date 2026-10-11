@@ -302,7 +302,7 @@ function CursoOffRoadPage() {
         <div className="container mx-auto grid gap-12 px-4 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div>
             <ShieldCheck className="h-10 w-10 text-accent" aria-hidden="true" />
-            <h2 className="mt-5 text-3xl font-extrabold md:text-5xl">Segurança começa antes da trilha</h2>
+            <h2 className="mt-5 text-3xl font-extrabold md:text-5xl">Segurança começa antes do passeio</h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-background/75">
               Ajustes de suspensão e comandos, pressão dos pneus, proteções, equipamentos do piloto e um checklist pré-trilha para sair preparado.
             </p>
