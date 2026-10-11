@@ -304,7 +304,7 @@ function CursoOffRoadPage() {
             <ShieldCheck className="h-10 w-10 text-accent" aria-hidden="true" />
             <h2 className="mt-5 text-3xl font-extrabold md:text-5xl">Segurança começa antes do passeio</h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-background/75">
-              Ajustes de suspensão e comandos, pressão dos pneus, proteções, equipamentos do piloto e um checklist pré-trilha para sair preparado.
+              Ajustes de suspensão e comandos, pressão dos pneus, proteções, equipamentos do piloto e um checklist para sair preparado.
             </p>
             <ul className="mt-8 grid gap-4 sm:grid-cols-2">
               {["Preparação da moto", "Equipamentos de proteção", "Mecânica em campo", "Prevenção de quedas"].map((item) => (
