@@ -27,6 +27,7 @@ import socialImage from "@/assets/curso-big-trail-sem-medo-social-v3.jpg.asset.j
 import posterImage from "@/assets/curso-big-trail-sem-medo-poster-v3.png.asset.json";
 import grupoImage from "@/assets/big-trail-grupo.jpg";
 import rodoviaImage from "@/assets/big-trail-rodovias.jpg";
+import gpsImage from "@/assets/big-trail-gps.jpg";
 
 const SHARE_IMAGE_URL = `https://gpsrotasedicas.com.br${socialImage.url}`;
 
@@ -105,6 +106,12 @@ const terrains = [
     alt: "Piloto em moto big-trail com bagagem viajando por uma rodovia asfaltada",
     title: "Longas viagens por rodovias",
     text: "Planejamento de etapas, postura, ritmo e paradas para viajar por rodovias com conforto e segurança.",
+  },
+  {
+    image: gpsImage,
+    alt: "Piloto de big-trail consultando o GPS entre uma rodovia e uma estrada de terra",
+    title: "Navegação On/off road por GPS",
+    text: "Planejamento de rotas, leitura de mapas e orientação por GPS para passeios no asfalto e fora dele.",
   },
 ];
 
@@ -284,7 +291,7 @@ function CursoOffRoadPage() {
               Fundamentos aplicados a desafios reais para pilotar com mais fluidez e segurança.
             </p>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {terrains.map((item) => (
               <article key={item.title} className="overflow-hidden rounded-md border border-border bg-card shadow-[var(--shadow-card)]">
                 <img src={item.image} alt={item.alt} width={1536} height={1024} loading="lazy" className="aspect-[3/2] w-full object-cover" />
