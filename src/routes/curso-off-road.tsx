@@ -97,7 +97,7 @@ const terrains = [
   {
     image: grupoImage,
     alt: "Pilotos em motos big-trail percorrendo uma trilha em grupo com distância segura",
-    title: "Trilhas em grupo",
+    title: "Passeios em grupo",
     text: "Distância segura, sinalização de obstáculos e boas práticas com os companheiros.",
   },
   {
