@@ -28,6 +28,7 @@ import posterImage from "@/assets/curso-big-trail-sem-medo-poster-v3.png.asset.j
 import grupoImage from "@/assets/big-trail-grupo.jpg";
 import rodoviaImage from "@/assets/big-trail-rodovias.jpg";
 import gpsImage from "@/assets/big-trail-gps.jpg";
+import primeirosSocorrosImage from "@/assets/big-trail-primeiros-socorros.jpg";
 
 const SHARE_IMAGE_URL = `https://gpsrotasedicas.com.br${socialImage.url}`;
 
@@ -112,6 +113,12 @@ const terrains = [
     alt: "Piloto de big-trail consultando o GPS entre uma rodovia e uma estrada de terra",
     title: "Navegação On/off road por GPS",
     text: "Planejamento de rotas, leitura de mapas e orientação por GPS para passeios no asfalto e fora dele.",
+  },
+  {
+    image: primeirosSocorrosImage,
+    alt: "Motociclistas com kit de primeiros socorros ao lado de motos big-trail",
+    title: "Primeiros socorros",
+    text: "Segurança no local, acionamento de resgate e cuidados iniciais para prestar apoio em situações de emergência durante o passeio.",
   },
 ];
 
