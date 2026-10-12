@@ -23,7 +23,7 @@ import { CURSO_OFF_ROAD_CAMPAIGN_URL, CURSO_OFF_ROAD_PUBLIC_URL, CURSO_OFF_ROAD_
 import shareImage from "@/assets/kssim-offroad-foto-link-v2.jpg.asset.json";
 import subidaImage from "@/assets/big-trail-subidas.jpg";
 import travessiaImage from "@/assets/big-trail-travessias.jpg";
-import socialImage from "@/assets/curso-big-trail-sem-medo-social-v3.jpg.asset.json";
+import socialImage from "@/assets/curso-terrenos-social-v4.jpg.asset.json";
 import posterImage from "@/assets/curso-big-trail-sem-medo-poster-v3.png.asset.json";
 import grupoImage from "@/assets/big-trail-grupo.jpg";
 import rodoviaImage from "@/assets/big-trail-rodovias.jpg";
@@ -51,7 +51,7 @@ export const Route = createFileRoute("/curso-off-road")({
       { property: "og:image", content: SHARE_IMAGE_URL },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Cartaz do Curso Big Trail Sem Medo com aviso Em breve" },
+      { property: "og:image:alt", content: "Big-trails em travessia de água, trilha rochosa e areia — Técnica para qualquer terreno" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: SHARE_IMAGE_URL },
     ],
