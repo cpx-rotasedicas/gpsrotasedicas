@@ -24,7 +24,7 @@ import shareImage from "@/assets/kssim-offroad-foto-link-v2.jpg.asset.json";
 import subidaImage from "@/assets/big-trail-subidas.jpg";
 import travessiaImage from "@/assets/big-trail-travessias.jpg";
 import socialImage from "@/assets/curso-terrenos-social-v4.jpg.asset.json";
-import posterImage from "@/assets/curso-big-trail-sem-medo-poster-v3.png.asset.json";
+import posterImage from "@/assets/curso-big-trail-inscricao.png.asset.json";
 import grupoImage from "@/assets/big-trail-grupo.jpg";
 import rodoviaImage from "@/assets/big-trail-rodovias.jpg";
 import gpsImage from "@/assets/big-trail-gps.jpg";
@@ -217,11 +217,11 @@ function CursoOffRoadPage() {
       </section>
 
       <section id="interesse-curso" className="border-b border-border bg-secondary py-14 md:py-20">
-        <div className="container mx-auto grid gap-8 px-4 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+        <div className="container mx-auto grid items-start gap-8 px-4 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
           <div>
             <p className="font-bold uppercase text-accent">CURSO BIG TRAIL SEM MEDO</p>
-            <h2 className="mt-3 text-3xl font-extrabold md:text-5xl">Saiba quando o curso chegar</h2>
-            <img src={posterImage.url} alt="Cartaz do Curso Big Trail Sem Medo — Em breve" className="mt-6 w-full max-w-xs rounded-md shadow-lg" loading="lazy" />
+            <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">Saiba quando o curso chegar</h2>
+            <img src={posterImage.url} alt="Curso de pilotagem Big Trail — Domine qualquer terreno, em breve" width={1152} height={768} className="mt-6 block h-auto w-full rounded-md" loading="lazy" />
             <p className="mt-4 max-w-lg text-muted-foreground">Deixe seus dados para receber novidades sobre o Curso KSSIM ON/OFF-ROAD CURSO BIG TRAIL SEM MEDO</p>
           </div>
           {confirmedUrl ? (
@@ -234,12 +234,12 @@ function CursoOffRoadPage() {
               </Button>
             </div>
           ) : (
-            <form onSubmit={(event) => void submitInterest(event)} className="grid gap-4" aria-label="Receber novidades do curso">
+            <form onSubmit={(event) => void submitInterest(event)} className="grid min-w-0 gap-5 lg:pt-2" aria-label="Receber novidades do curso">
               <div className="grid gap-2">
                 <Label htmlFor="interest-name">Nome</Label>
                 <Input id="interest-name" autoComplete="name" required minLength={2} maxLength={100} value={name} onChange={(event) => setName(event.target.value)} placeholder="Seu nome" />
               </div>
-              <div className="grid gap-2 sm:grid-cols-2 sm:gap-4">
+              <div className="grid gap-5">
                 <div className="grid gap-2">
                   <Label htmlFor="interest-phone">WhatsApp com DDD</Label>
                   <Input id="interest-phone" type="tel" autoComplete="tel" inputMode="tel" required maxLength={20} value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="(31) 99999-9999" />
@@ -258,7 +258,7 @@ function CursoOffRoadPage() {
                 Autorizo o GPS Rotas & Dicas a entrar em contato comigo por WhatsApp e e-mail sobre o Curso Off-Road Kssim.
               </label>
               {formError && <p role="alert" className="text-sm text-destructive">{formError}</p>}
-              <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-fit">
+              <Button type="submit" size="lg" disabled={submitting} className="w-full">
                 {submitting ? "Registrando…" : "Tenho interesse"}
               </Button>
             </form>
