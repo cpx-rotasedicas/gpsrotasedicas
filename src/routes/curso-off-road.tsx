@@ -354,6 +354,9 @@ function CursoOffRoadPage() {
           <p className="mx-auto mt-4 max-w-xl text-base font-medium md:text-lg">
             {"Na sequência o curso AVANÇADO\nInscreva-se e garanta a sua vaga!"}
           </p>
+          <Button asChild size="lg" className="mt-6 font-bold">
+            <a href="#interesse-curso">Quero me inscrever</a>
+          </Button>
         </div>
       </section>
     </div>
