@@ -9,3 +9,5 @@
 - [x] Validar exportação (PDF e planilha) da lista de interessados
 - [x] Substituir as fotos dos terrenos por motos big-trail em cada contexto
 - [x] Incluir box de longas viagens de big-trail por rodovias
+- [x] Corrigir o nome no cartaz da página do curso para Kssim
+- [x] Botão "Atualizar meu GPS" com fundo verde e texto branco
