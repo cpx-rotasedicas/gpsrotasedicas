@@ -80,7 +80,7 @@ function Index() {
                 <Button
                   asChild
                   size="lg"
-                  className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-[var(--shadow-glow)]"
+                  className="bg-success text-success-foreground hover:bg-success/90 shadow-[var(--shadow-glow)]"
                 >
                   <Link to="/mapas">
                     Atualizar meu GPS <ArrowRight className="ml-2 h-4 w-4" />
