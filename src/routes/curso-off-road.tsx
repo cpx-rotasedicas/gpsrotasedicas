@@ -24,7 +24,7 @@ import shareImage from "@/assets/kssim-offroad-foto-link-v2.jpg.asset.json";
 import subidaImage from "@/assets/big-trail-subidas.jpg";
 import travessiaImage from "@/assets/big-trail-travessias.jpg";
 import socialImage from "@/assets/curso-terrenos-social-v4.jpg.asset.json";
-import posterImage from "@/assets/curso-big-trail-inscricao.png.asset.json";
+import posterImage from "@/assets/curso-big-trail-inscricao-kssim.png.asset.json";
 import grupoImage from "@/assets/big-trail-grupo.jpg";
 import rodoviaImage from "@/assets/big-trail-rodovias.jpg";
 import gpsImage from "@/assets/big-trail-gps.jpg";
@@ -221,7 +221,7 @@ function CursoOffRoadPage() {
           <div>
             <p className="font-bold uppercase text-accent">CURSO BIG TRAIL SEM MEDO</p>
             <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">Saiba quando o curso chegar</h2>
-            <img src={posterImage.url} alt="Curso de pilotagem Big Trail — Domine qualquer terreno, em breve" width={1152} height={768} className="mt-6 block h-auto w-full rounded-md" loading="lazy" />
+            <img src={posterImage.url} alt="Curso de pilotagem Big Trail Kssim — Domine qualquer terreno, em breve" width={1264} height={848} className="mt-6 block h-auto w-full rounded-md" loading="lazy" />
             <p className="mt-4 max-w-lg text-muted-foreground">Deixe seus dados para receber novidades sobre o Curso KSSIM ON/OFF-ROAD CURSO BIG TRAIL SEM MEDO</p>
           </div>
           {confirmedUrl ? (
