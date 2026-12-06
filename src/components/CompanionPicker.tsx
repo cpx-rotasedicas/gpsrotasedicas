@@ -5,8 +5,18 @@ import { Contact, Plus, Users, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { AVATAR_MAX_MB, validateImage } from "@/lib/routeMedia";
 
-export type Companion = { name: string; phone: string | null };
+export type Companion = {
+  name: string;
+  phone: string | null;
+  /** Already-stored avatar (kept on edit). */
+  avatar_path?: string | null;
+  /** Preview URL for the avatar shown in the picker. */
+  avatar_url?: string | null;
+  /** New avatar to upload on save. */
+  avatar_file?: File | null;
+};
 
 export const MAX_COMPANIONS = 20;
 
@@ -56,6 +66,8 @@ export function CompanionPicker({
 }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [avatar, setAvatar] = useState<File | null>(null);
+  const [avatarKey, setAvatarKey] = useState(0);
   const contactsManager = getContactsManager();
 
   function add(entry: Companion) {
@@ -75,9 +87,25 @@ export function CompanionPicker({
       toast.error(parsed.error.issues[0]?.message ?? "Dados inválidos");
       return;
     }
-    if (add({ name: parsed.data.name, phone: parsed.data.phone?.trim() || null })) {
+    if (avatar) {
+      const err = validateImage(avatar, AVATAR_MAX_MB, "Avatar");
+      if (err) {
+        toast.error(err);
+        return;
+      }
+    }
+    if (
+      add({
+        name: parsed.data.name,
+        phone: parsed.data.phone?.trim() || null,
+        avatar_file: avatar,
+        avatar_url: avatar ? URL.createObjectURL(avatar) : null,
+      })
+    ) {
       setName("");
       setPhone("");
+      setAvatar(null);
+      setAvatarKey((k) => k + 1);
     }
   }
 
@@ -111,6 +139,9 @@ export function CompanionPicker({
               key={c.name}
               className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-xs text-accent"
             >
+              {c.avatar_url ? (
+                <img src={c.avatar_url} alt="" className="h-5 w-5 rounded-full object-cover" />
+              ) : null}
               {c.name}
               <button
                 type="button"
@@ -154,6 +185,19 @@ export function CompanionPicker({
         <Button type="button" variant="secondary" onClick={handleAdd} className="shrink-0">
           <Plus className="mr-1 h-4 w-4" /> Adicionar
         </Button>
+      </div>
+
+      <div className="mt-2">
+        <Label htmlFor="companion-avatar" className="text-xs text-muted-foreground">
+          Avatar (opcional, JPG ou PNG, máx. {AVATAR_MAX_MB}MB)
+        </Label>
+        <Input
+          key={avatarKey}
+          id="companion-avatar"
+          type="file"
+          accept="image/jpeg,image/png"
+          onChange={(e) => setAvatar(e.target.files?.[0] ?? null)}
+        />
       </div>
 
       {contactsManager && (

@@ -144,6 +144,7 @@ export type Database = {
       }
       route_companions: {
         Row: {
+          avatar_path: string | null
           created_at: string
           id: string
           name: string
@@ -152,6 +153,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          avatar_path?: string | null
           created_at?: string
           id?: string
           name: string
@@ -159,6 +161,7 @@ export type Database = {
           route_id: string
         }
         Update: {
+          avatar_path?: string | null
           created_at?: string
           id?: string
           name?: string
@@ -186,11 +189,14 @@ export type Database = {
           gpx_path: string
           id: string
           image_path: string | null
+          image2_path: string | null
           region: string | null
           slug: string
           title: string
           user_id: string | null
           vehicle: string
+          video_path: string | null
+          youtube_url: string | null
         }
         ComputedFields: never
         Insert: {
@@ -203,11 +209,14 @@ export type Database = {
           gpx_path: string
           id?: string
           image_path?: string | null
+          image2_path?: string | null
           region?: string | null
           slug: string
           title: string
           user_id?: string | null
           vehicle?: string
+          video_path?: string | null
+          youtube_url?: string | null
         }
         Update: {
           author_name?: string
@@ -219,11 +228,14 @@ export type Database = {
           gpx_path?: string
           id?: string
           image_path?: string | null
+          image2_path?: string | null
           region?: string | null
           slug?: string
           title?: string
           user_id?: string | null
           vehicle?: string
+          video_path?: string | null
+          youtube_url?: string | null
         }
         Relationships: []
       }
@@ -487,6 +499,7 @@ export type Database = {
       get_route_companion_names: {
         Args: { _route_id: string }
         Returns: {
+          avatar_path: string
           id: string
           name: string
         }[]
@@ -494,6 +507,7 @@ export type Database = {
       get_route_companions_private: {
         Args: { _route_id: string }
         Returns: {
+          avatar_path: string
           id: string
           name: string
           phone: string

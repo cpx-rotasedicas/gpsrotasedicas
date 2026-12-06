@@ -21,14 +21,26 @@ export const signRouteFile = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
+    const p = data.path;
     const { data: route } = await supabaseAdmin
       .from("routes")
       .select("id")
-      .or(`gpx_path.eq.${data.path},image_path.eq.${data.path}`)
+      .or(`gpx_path.eq.${p},image_path.eq.${p},image2_path.eq.${p},video_path.eq.${p}`)
       .limit(1)
       .maybeSingle();
 
-    if (!route) {
+    let allowed = !!route;
+    if (!allowed) {
+      const { data: comp } = await supabaseAdmin
+        .from("route_companions")
+        .select("id")
+        .eq("avatar_path", p)
+        .limit(1)
+        .maybeSingle();
+      allowed = !!comp;
+    }
+
+    if (!allowed) {
       throw new Error("Arquivo não encontrado");
     }
 
