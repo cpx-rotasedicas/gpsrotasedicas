@@ -24,6 +24,7 @@ export type Database = {
           name: string
           phone: string
         }
+        ComputedFields: never
         Insert: {
           campaign?: string
           consent_at?: string
@@ -63,6 +64,7 @@ export type Database = {
           state: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           availability?: string | null
           avatar_url?: string | null
@@ -111,6 +113,7 @@ export type Database = {
           route_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           content: string
@@ -147,6 +150,7 @@ export type Database = {
           phone: string | null
           route_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -188,6 +192,7 @@ export type Database = {
           user_id: string | null
           vehicle: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           created_at?: string
@@ -229,6 +234,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           checked?: boolean
           item_id: string
@@ -253,6 +259,7 @@ export type Database = {
           trip_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -290,6 +297,7 @@ export type Database = {
           trip_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -326,6 +334,7 @@ export type Database = {
           position: number
           trip_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -386,6 +395,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bike_recommendation?: string | null
           created_at?: string
@@ -456,6 +466,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
