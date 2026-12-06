@@ -1,3 +1,4 @@
+import { signRouteFile } from "@/lib/routeFiles.functions";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -181,10 +182,12 @@ function RotasPage() {
         rows.map(async (r) => {
           let image_url: string | null = null;
           if (r.image_path) {
-            const { data: signed } = await supabase.storage
-              .from("gpx-files")
-              .createSignedUrl(r.image_path, 60 * 60);
-            image_url = signed?.signedUrl ?? null;
+            try {
+              const signed = await signRouteFile({ data: { path: r.image_path, expiresIn: 3600 } });
+              image_url = signed.signedUrl;
+            } catch {
+              image_url = null;
+            }
           }
           const ratings = ratingsByRoute.get(r.id) ?? [];
           const avg_rating =

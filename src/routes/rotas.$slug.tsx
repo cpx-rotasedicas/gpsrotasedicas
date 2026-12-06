@@ -1,3 +1,4 @@
+import { signRouteFile } from "@/lib/routeFiles.functions";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -119,10 +120,12 @@ function RouteDetail() {
     }
     setRoute(r as RouteRow);
     if ((r as RouteRow).image_path) {
-      const { data: signed } = await supabase.storage
-        .from("gpx-files")
-        .createSignedUrl((r as RouteRow).image_path!, 60 * 60);
-      setImageUrl(signed?.signedUrl ?? null);
+      try {
+        const signed = await signRouteFile({ data: { path: (r as RouteRow).image_path!, expiresIn: 3600 } });
+        setImageUrl(signed.signedUrl);
+      } catch {
+        setImageUrl(null);
+      }
     }
     const { data: cs } = await supabase
       .from("route_comments")

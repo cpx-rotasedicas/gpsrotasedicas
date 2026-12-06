@@ -22,6 +22,13 @@
       "when": 1796566843931,
       "tag": "0002_routes_realtime",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796567094496,
+      "tag": "0003_restrict_comments_and_photos",
+      "breakpoints": true
     }
   ]
 }

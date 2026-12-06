@@ -15,7 +15,7 @@ export const signRouteFile = createServerFn({ method: "POST" })
         .max(300)
         .regex(/^[A-Za-z0-9/_.-]+$/, "Caminho inválido")
         .refine((p) => !p.includes(".."), "Caminho inválido"),
-      expiresIn: z.number().int().min(30).max(600).optional(),
+      expiresIn: z.number().int().min(30).max(3600).optional(),
     }),
   )
   .handler(async ({ data }) => {
@@ -24,7 +24,8 @@ export const signRouteFile = createServerFn({ method: "POST" })
     const { data: route } = await supabaseAdmin
       .from("routes")
       .select("id")
-      .eq("gpx_path", data.path)
+      .or(`gpx_path.eq.${data.path},image_path.eq.${data.path}`)
+      .limit(1)
       .maybeSingle();
 
     if (!route) {
