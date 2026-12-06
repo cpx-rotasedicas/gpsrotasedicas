@@ -9,6 +9,7 @@ import imgGps from "@/assets/img_gps.png.asset.json";
 import tracksourceImg from "@/assets/projeto-tracksource.png.asset.json";
 import grupoHeroImage from "@/assets/grupo-hero.jpg";
 import { SOS_WHATSAPP_SHARE_URL } from "@/lib/sosShare";
+import { NewRouteBanner } from "@/components/NewRouteBanner";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -65,6 +66,7 @@ function Index() {
         <section className="relative">
           <div className="container relative mx-auto px-4 py-24 md:py-36">
             <div className="max-w-3xl">
+              <NewRouteBanner />
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 Mapas Garmin 2027 disponíveis
