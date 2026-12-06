@@ -174,10 +174,10 @@ function RotaEmGrupoPage() {
   const countsQuery = useQuery({
     queryKey: ["group-trip-counts"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("trip_participants").select("trip_id");
+      const { data, error } = await supabase.rpc("get_trip_participant_counts");
       if (error) throw error;
       const map: Record<string, number> = {};
-      for (const r of data ?? []) map[r.trip_id] = (map[r.trip_id] ?? 0) + 1;
+      for (const r of data ?? []) map[r.trip_id] = Number(r.total);
       return map;
     },
   });

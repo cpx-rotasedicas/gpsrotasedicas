@@ -93,10 +93,7 @@ function RouteMapPage() {
       setRoute(r as RouteRow);
 
       const { data: comps } = await supabase
-        .from("route_companions")
-        .select("name")
-        .eq("route_id", (r as RouteRow).id)
-        .order("created_at", { ascending: true });
+        .rpc("get_route_companion_names", { _route_id: (r as RouteRow).id });
       if (!cancelled) setCompanions((comps ?? []).map((c) => c.name));
 
       const file = await fetchRouteFileText((r as RouteRow).gpx_path);

@@ -484,6 +484,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_route_companion_names: {
+        Args: { _route_id: string }
+        Returns: {
+          id: string
+          name: string
+        }[]
+      }
       get_route_companions_private: {
         Args: { _route_id: string }
         Returns: {
@@ -492,11 +499,22 @@ export type Database = {
           phone: string
         }[]
       }
+      get_trip_participant_counts: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          total: number
+          trip_id: string
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
           _user_id: string
         }
+        Returns: boolean
+      }
+      is_trip_member: {
+        Args: { _trip_id: string; _user_id: string }
         Returns: boolean
       }
       register_course_interest: {

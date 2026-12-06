@@ -131,10 +131,7 @@ function RouteDetail() {
       .order("created_at", { ascending: false });
     setComments((cs as Comment[]) ?? []);
     const { data: comps } = await supabase
-      .from("route_companions")
-      .select("id, name")
-      .eq("route_id", (r as RouteRow).id)
-      .order("created_at", { ascending: true });
+      .rpc("get_route_companion_names", { _route_id: (r as RouteRow).id });
     let list: Array<{ id: string; name: string; phone: string | null }> = (
       comps ?? []
     ).map((c) => ({ id: c.id, name: c.name, phone: null }));
