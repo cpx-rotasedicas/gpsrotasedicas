@@ -1,4 +1,5 @@
 import { signRouteFile } from "@/lib/routeFiles.functions";
+import { PHOTO_MAX_MB, uploadRouteMedia, validateImage, validateVideo, validateYouTube, youTubeId } from "@/lib/routeMedia";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -66,9 +67,20 @@ type RouteRow = {
   elevation_m: number | null;
   gpx_path: string;
   image_path: string | null;
+  image2_path: string | null;
+  video_path: string | null;
+  youtube_url: string | null;
   author_name: string;
   user_id: string | null;
   created_at: string;
+};
+
+type CompanionView = {
+  id: string;
+  name: string;
+  phone: string | null;
+  avatar_path?: string | null;
+  avatar_url?: string | null;
 };
 
 type Comment = {
@@ -95,10 +107,11 @@ function RouteDetail() {
   const { user, signInGoogle } = useAuth();
   const [route, setRoute] = useState<RouteRow | null>(null);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [image2Url, setImage2Url] = useState<string | null>(null);
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
-  const [companions, setCompanions] = useState<
-    Array<{ id: string; name: string; phone: string | null }>
-  >([]);
+  const [companions, setCompanions] = useState<CompanionView[]>([]);
 
   const [loading, setLoading] = useState(true);
   const [notFoundFlag, setNotFoundFlag] = useState(false);
@@ -127,6 +140,17 @@ function RouteDetail() {
         setImageUrl(null);
       }
     }
+    const sign = async (path: string | null) => {
+      if (!path) return null;
+      try {
+        return (await signRouteFile({ data: { path, expiresIn: 3600 } })).signedUrl;
+      } catch {
+        return null;
+      }
+    };
+    const rr = r as RouteRow;
+    setImage2Url(await sign(rr.image2_path));
+    setVideoUrl(await sign(rr.video_path));
     const { data: cs } = await supabase
       .from("route_comments")
       .select("*")
@@ -135,9 +159,12 @@ function RouteDetail() {
     setComments((cs as Comment[]) ?? []);
     const { data: comps } = await supabase
       .rpc("get_route_companion_names", { _route_id: (r as RouteRow).id });
-    let list: Array<{ id: string; name: string; phone: string | null }> = (
-      comps ?? []
-    ).map((c) => ({ id: c.id, name: c.name, phone: null }));
+    let list: CompanionView[] = (comps ?? []).map((c) => ({
+      id: c.id,
+      name: c.name,
+      phone: null,
+      avatar_path: c.avatar_path,
+    }));
     // Telefones só ficam disponíveis para o dono da rota.
     if (user && (r as RouteRow).user_id === user.id) {
       const { data: priv } = await (
@@ -146,12 +173,15 @@ function RouteDetail() {
             fn: string,
             args: Record<string, unknown>,
           ) => Promise<{
-            data: Array<{ id: string; name: string; phone: string | null }> | null;
+            data: CompanionView[] | null;
           }>;
         }
       ).rpc("get_route_companions_private", { _route_id: (r as RouteRow).id });
       if (priv) list = priv;
     }
+    list = await Promise.all(
+      list.map(async (c) => ({ ...c, avatar_url: await sign(c.avatar_path ?? null) })),
+    );
     setCompanions(list);
 
     setLoading(false);
@@ -319,18 +349,46 @@ function RouteDetail() {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
         <div>
-          {imageUrl && (
-            <button
-              type="button"
-              onClick={() => setLightbox(true)}
-              className="mb-6 block w-full overflow-hidden rounded-xl border border-border"
-            >
-              <img
-                src={imageUrl}
-                alt={route.title}
-                className="h-auto w-full cursor-zoom-in object-cover transition-opacity hover:opacity-90"
-              />
-            </button>
+          {(imageUrl || image2Url) && (
+            <div className={`mb-6 grid gap-3 ${imageUrl && image2Url ? "sm:grid-cols-2" : ""}`}>
+              {[
+                { src: imageUrl, label: "Foto 1 (mapa)" },
+                { src: image2Url, label: "Foto 2 (roteiro)" },
+              ]
+                .filter((g) => g.src)
+                .map((g) => (
+                  <button
+                    key={g.label}
+                    type="button"
+                    onClick={() => {
+                      setLightboxSrc(g.src);
+                      setLightbox(true);
+                    }}
+                    className="block w-full overflow-hidden rounded-xl border border-border"
+                  >
+                    <img
+                      src={g.src!}
+                      alt={`${route.title} — ${g.label}`}
+                      className="h-auto w-full cursor-zoom-in object-cover transition-opacity hover:opacity-90"
+                    />
+                  </button>
+                ))}
+            </div>
+          )}
+          {(videoUrl || youTubeId(route.youtube_url)) && (
+            <div className="mb-6 overflow-hidden rounded-xl border border-border bg-black">
+              {videoUrl ? (
+                <video src={videoUrl} controls playsInline preload="metadata" className="aspect-video w-full" />
+              ) : (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${youTubeId(route.youtube_url)}`}
+                  title={`Vídeo da rota ${route.title}`}
+                  className="aspect-video w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              )}
+            </div>
           )}
 
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -448,7 +506,14 @@ function RouteDetail() {
                 {companions.map((c) => {
                   const wa = toWhatsAppNumber(c.phone);
                   const chip = (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-accent/50 bg-accent/15 px-4 py-1.5 text-base font-semibold text-accent">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/15 py-1 pl-1 pr-4 text-base font-semibold text-accent">
+                      {c.avatar_url ? (
+                        <img src={c.avatar_url} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" />
+                      ) : (
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/20 text-sm">
+                          {c.name.charAt(0).toUpperCase()}
+                        </span>
+                      )}
                       {c.name}
                     </span>
                   );
@@ -564,12 +629,12 @@ function RouteDetail() {
       {/* Edit dialog */}
       {isOwner && (
         <Dialog open={editOpen} onOpenChange={setEditOpen}>
-          <EditDialog route={route} initialCompanions={companions.map((c) => ({ name: c.name, phone: c.phone }))} onSaved={() => { setEditOpen(false); void load(); }} />
+          <EditDialog route={route} initialCompanions={companions.map((c) => ({ name: c.name, phone: c.phone, avatar_path: c.avatar_path ?? null, avatar_url: c.avatar_url ?? null }))} onSaved={() => { setEditOpen(false); void load(); }} />
         </Dialog>
       )}
 
       {/* Lightbox */}
-      {lightbox && imageUrl && (
+      {lightbox && (lightboxSrc ?? imageUrl) && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4"
           onClick={() => setLightbox(false)}
@@ -585,7 +650,7 @@ function RouteDetail() {
             <X className="h-5 w-5" />
           </button>
           <img
-            src={imageUrl}
+            src={(lightboxSrc ?? imageUrl)!}
             alt={route.title}
             className="max-h-[90vh] max-w-[95vw] rounded-lg object-contain"
             onClick={(e) => e.stopPropagation()}
@@ -685,6 +750,10 @@ function EditDialog({
   });
   const [companions, setCompanions] = useState<Companion[]>(initialCompanions);
   const [photo, setPhoto] = useState<File | null>(null);
+  const [photo2, setPhoto2] = useState<File | null>(null);
+  const [video, setVideo] = useState<File | null>(null);
+  const [youtube, setYoutube] = useState(route.youtube_url ?? "");
+  const [removeVideo, setRemoveVideo] = useState(false);
   const [track, setTrack] = useState<{ file: File; stats: GpxStats } | null>(null);
   const [trackError, setTrackError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -734,21 +803,25 @@ function EditDialog({
     }
     setSaving(true);
     try {
-      let image_path = route.image_path;
-      if (photo) {
-        if (photo.size > 5 * 1024 * 1024) {
-          toast.error("Foto muito grande (máx. 5MB)");
-          setSaving(false);
-          return;
-        }
-        const ext = (photo.name.split(".").pop() || "jpg").toLowerCase();
-        const imgPath = `${route.user_id}/photos/${route.slug}-edit-${Date.now()}.${ext}`;
-        const { error: imgErr } = await supabase.storage
-          .from("gpx-files")
-          .upload(imgPath, photo, { contentType: photo.type, upsert: true });
-        if (imgErr) throw imgErr;
-        image_path = imgPath;
+      const errs = [
+        photo ? validateImage(photo, PHOTO_MAX_MB, "Foto 1") : null,
+        photo2 ? validateImage(photo2, PHOTO_MAX_MB, "Foto 2") : null,
+        video ? validateVideo(video) : null,
+        validateYouTube(youtube),
+      ].filter(Boolean);
+      if (errs.length) {
+        toast.error(errs[0] as string);
+        setSaving(false);
+        return;
       }
+      const owner = route.user_id!;
+      const image_path = photo ? await uploadRouteMedia(owner, "photos", `${route.slug}-1`, photo) : route.image_path;
+      const image2_path = photo2 ? await uploadRouteMedia(owner, "photos", `${route.slug}-2`, photo2) : route.image2_path;
+      const video_path = video
+        ? await uploadRouteMedia(owner, "videos", route.slug, video)
+        : removeVideo
+          ? null
+          : route.video_path;
 
       // Substituição opcional do arquivo da rota (GPX/KML)
       const oldPath = route.gpx_path;
@@ -776,6 +849,9 @@ function EditDialog({
           distance_km: form.distance_km ? Number(form.distance_km) : null,
           elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
           image_path,
+          image2_path,
+          video_path,
+          youtube_url: youtube.trim() || null,
           gpx_path,
         })
         .eq("id", route.id);
@@ -792,13 +868,17 @@ function EditDialog({
         .eq("route_id", route.id);
       if (delErr) throw delErr;
       if (companions.length > 0) {
-        const { error: compErr } = await supabase.from("route_companions").insert(
-          companions.slice(0, MAX_COMPANIONS).map((c) => ({
+        const rows = await Promise.all(
+          companions.slice(0, MAX_COMPANIONS).map(async (c, i) => ({
             route_id: route.id,
             name: c.name.slice(0, 80),
             phone: c.phone ? c.phone.slice(0, 20) : null,
+            avatar_path: c.avatar_file
+              ? await uploadRouteMedia(owner, "avatars", `${route.slug}-${i}`, c.avatar_file)
+              : (c.avatar_path ?? null),
           })),
         );
+        const { error: compErr } = await supabase.from("route_companions").insert(rows);
         if (compErr) throw compErr;
       }
 
@@ -863,8 +943,29 @@ function EditDialog({
           </div>
         </div>
         <div>
-          <Label htmlFor="e-photo">Trocar foto</Label>
-          <Input id="e-photo" type="file" accept="image/*" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="min-w-0">
+              <Label htmlFor="e-photo">Trocar Foto 1 (mapa)</Label>
+              <Input id="e-photo" type="file" accept="image/jpeg,image/png" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
+            </div>
+            <div className="min-w-0">
+              <Label htmlFor="e-photo2">{route.image2_path ? "Trocar" : "Adicionar"} Foto 2 (roteiro)</Label>
+              <Input id="e-photo2" type="file" accept="image/jpeg,image/png" onChange={(e) => setPhoto2(e.target.files?.[0] ?? null)} />
+            </div>
+          </div>
+          <p className="mt-1 text-xs text-muted-foreground">JPG ou PNG, máx. 8MB cada.</p>
+        </div>
+        <div>
+          <Label htmlFor="e-video">{route.video_path ? "Trocar vídeo" : "Vídeo (opcional)"}</Label>
+          <Input id="e-video" type="file" accept="video/mp4" onChange={(e) => setVideo(e.target.files?.[0] ?? null)} />
+          {route.video_path && !video && (
+            <label className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+              <input type="checkbox" checked={removeVideo} onChange={(e) => setRemoveVideo(e.target.checked)} />
+              Remover vídeo atual
+            </label>
+          )}
+          <p className="mt-1 text-xs text-muted-foreground">MP4, máx. 50MB — ou informe um link do YouTube.</p>
+          <Input className="mt-2" type="url" value={youtube} onChange={(e) => setYoutube(e.target.value)} placeholder="https://youtube.com/watch?v=..." maxLength={300} />
         </div>
         <div>
           <Label htmlFor="e-track">Substituir arquivo GPX/KML (opcional)</Label>

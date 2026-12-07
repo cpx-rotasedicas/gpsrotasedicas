@@ -1,4 +1,5 @@
 import { signRouteFile } from "@/lib/routeFiles.functions";
+import { PHOTO_MAX_MB, uploadRouteMedia, validateImage, validateVideo, validateYouTube } from "@/lib/routeMedia";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -707,6 +708,9 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     if (input) input.value = "";
   }
   const [photo, setPhoto] = useState<File | null>(null);
+  const [photo2, setPhoto2] = useState<File | null>(null);
+  const [video, setVideo] = useState<File | null>(null);
+  const [youtube, setYoutube] = useState("");
 
   function update<K extends keyof typeof form>(k: K, v: string) {
     setForm((f) => ({ ...f, [k]: v }));
@@ -804,9 +808,17 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
       toast.error("Preencha o título");
       return;
     }
-    if (photo && photo.size > 5 * 1024 * 1024) {
-      toast.error("Foto muito grande (máx. 5MB)");
-      return;
+    {
+      const errs = [
+        photo ? validateImage(photo, PHOTO_MAX_MB, "Foto 1") : null,
+        photo2 ? validateImage(photo2, PHOTO_MAX_MB, "Foto 2") : null,
+        video ? validateVideo(video) : null,
+        validateYouTube(youtube),
+      ].filter(Boolean);
+      if (errs.length) {
+        toast.error(errs[0] as string);
+        return;
+      }
     }
 
     setSubmitting(true);
@@ -822,15 +834,9 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
       if (upErr) throw upErr;
 
       let image_path: string | null = autoImagePath;
-      if (photo) {
-        const ext = (photo.name.split(".").pop() || "jpg").toLowerCase();
-        const imgPath = `${user.id}/photos/${slug}.${ext}`;
-        const { error: imgErr } = await supabase.storage
-          .from("gpx-files")
-          .upload(imgPath, photo, { contentType: photo.type, upsert: true });
-        if (imgErr) throw imgErr;
-        image_path = imgPath;
-      }
+      if (photo) image_path = await uploadRouteMedia(user.id, "photos", `${slug}-1`, photo);
+      const image2_path = photo2 ? await uploadRouteMedia(user.id, "photos", `${slug}-2`, photo2) : null;
+      const video_path = video ? await uploadRouteMedia(user.id, "videos", slug, video) : null;
 
       const authorName =
         form.author_name.trim() ||
@@ -850,6 +856,9 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
           elevation_m: form.elevation_m ? Number(form.elevation_m) : null,
           gpx_path: path,
           image_path,
+          image2_path,
+          video_path,
+          youtube_url: youtube.trim() || null,
           author_name: authorName.slice(0, 80),
           user_id: user.id,
           vehicle: form.vehicle,
@@ -859,13 +868,17 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
       if (insErr) throw insErr;
 
       if (inserted && companions.length > 0) {
-        const { error: compErr } = await supabase.from("route_companions").insert(
-          companions.slice(0, MAX_COMPANIONS).map((c) => ({
+        const rows = await Promise.all(
+          companions.slice(0, MAX_COMPANIONS).map(async (c, i) => ({
             route_id: inserted.id,
             name: c.name.slice(0, 80),
             phone: c.phone ? c.phone.slice(0, 20) : null,
+            avatar_path: c.avatar_file
+              ? await uploadRouteMedia(user.id, "avatars", `${slug}-${i}`, c.avatar_file).catch(() => null)
+              : null,
           })),
         );
+        const { error: compErr } = await supabase.from("route_companions").insert(rows);
         if (compErr) {
           console.error(compErr);
           toast.warning("Rota publicada, mas não foi possível salvar as marcações");
@@ -1038,19 +1051,25 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
             }
           />
         </div>
-        <div>
-          <Label htmlFor="photo">Foto da rota (opcional)</Label>
-          <Input
-            id="photo"
-            type="file"
-            accept="image/*"
-            onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
-          />
-          <p className="mt-1 text-xs text-muted-foreground">
-            {autoImagePath
-              ? "Uma imagem do trajeto foi gerada automaticamente. Envie uma foto para substituí-la."
-              : "JPG ou PNG, máx. 5MB."}
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="min-w-0">
+            <Label htmlFor="photo">Foto 1 (mapa)</Label>
+            <Input id="photo" type="file" accept="image/jpeg,image/png" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} />
+          </div>
+          <div className="min-w-0">
+            <Label htmlFor="photo2">Foto 2 (roteiro)</Label>
+            <Input id="photo2" type="file" accept="image/jpeg,image/png" onChange={(e) => setPhoto2(e.target.files?.[0] ?? null)} />
+          </div>
+          <p className="text-xs text-muted-foreground sm:col-span-2">
+            Opcionais. JPG ou PNG, máx. 8MB cada.
+            {autoImagePath ? " Uma imagem do trajeto foi gerada automaticamente; a Foto 1 a substitui." : ""}
           </p>
+        </div>
+        <div>
+          <Label htmlFor="video">Vídeo (opcional)</Label>
+          <Input id="video" type="file" accept="video/mp4" onChange={(e) => setVideo(e.target.files?.[0] ?? null)} />
+          <p className="mt-1 text-xs text-muted-foreground">MP4, máx. 50MB — ou informe um link do YouTube.</p>
+          <Input className="mt-2" type="url" value={youtube} onChange={(e) => setYoutube(e.target.value)} placeholder="https://youtube.com/watch?v=..." maxLength={300} />
         </div>
         <div>
           <Label>Veículo</Label>
