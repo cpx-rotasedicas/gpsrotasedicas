@@ -360,7 +360,7 @@ function RouteDetail() {
         <Link to="/rotas"><ArrowLeft className="mr-1 h-4 w-4" /> Todas as rotas</Link>
       </Button>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+      <div className="grid gap-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_320px]">
         <div>
           {(imageUrl || image2Url) && (
             <div className={`mb-6 grid gap-3 ${imageUrl && image2Url ? "sm:grid-cols-2" : ""}`}>
@@ -412,10 +412,10 @@ function RouteDetail() {
             )}
             {route.difficulty && <Badge variant="secondary">{route.difficulty}</Badge>}
           </div>
-          <div className="mt-2 flex items-start justify-between gap-3">
-            <div className="flex-1" />
-            <h1 className="flex-1 truncate whitespace-nowrap text-center text-lg font-bold leading-tight sm:text-2xl md:text-3xl lg:text-4xl" title={route.title}>{route.title}</h1>
-            <div className="flex flex-1 justify-end gap-2">
+          <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div className="hidden sm:block sm:flex-1" />
+            <h1 className="min-w-0 text-center text-xl font-bold leading-tight sm:flex-1 sm:truncate sm:whitespace-nowrap sm:text-2xl md:text-3xl lg:text-4xl" title={route.title}>{route.title}</h1>
+            <div className="flex flex-wrap justify-center gap-2 sm:flex-1 sm:justify-end">
               <Button
                 asChild
                 size="sm"
