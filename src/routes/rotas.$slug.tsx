@@ -47,6 +47,7 @@ import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { parseRouteFile, type GpxStats } from "@/lib/gpx";
 import { buildRouteShareText } from "@/lib/shareRouteText";
+import { uploadRouteShareCard } from "@/lib/routeShareCard";
 import { StarRating } from "@/components/StarRating";
 import {
   CompanionPicker,
@@ -296,6 +297,25 @@ function RouteDetail() {
       companions: companions.map((c) => c.name),
     };
     const text = buildRouteShareText(base);
+
+    // Gera/atualiza o cartão de preview (mapa em cima, dados embaixo) que o
+    // endpoint /api/rota-share-image serve como og:image. Só o autor consegue
+    // gravar no Storage; uma falha aqui nunca impede o compartilhamento.
+    if (user && route.user_id === user.id) {
+      await uploadRouteShareCard({
+        userId: route.user_id,
+        routeId: route.id,
+        slug: route.slug,
+        title,
+        region: route.region,
+        distanceKm: route.distance_km,
+        elevationM: route.elevation_m,
+        difficulty: route.difficulty,
+        rating: avgRating,
+        ratingCount: rated.length,
+        imageUrl,
+      });
+    }
 
     // Compartilha o LINK em texto (sem imagem anexa): o WhatsApp lê as tags
     // og:* da página e monta o preview com o mapa, título e descrição da
