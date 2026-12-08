@@ -34,6 +34,7 @@ import { Route as GuiaEstradasRouteImport } from './routes/guia.estradas'
 import { Route as GuiaPoisRouteImport } from './routes/guia.pois'
 import { Route as RotasIndexRouteImport } from './routes/rotas.index'
 import { Route as RotasSlugRouteImport } from './routes/rotas.$slug'
+import { Route as ApiRotaShareImageSlugRouteImport } from './routes/api/rota-share-image.$slug'
 import { Route as GuiaRotaEmGrupoIndexRouteImport } from './routes/guia.rota-em-grupo.index'
 import { Route as GuiaRotaEmGrupoIdRouteImport } from './routes/guia.rota-em-grupo.$id'
 import { Route as RotasSlugMapaRouteImport } from './routes/rotas.$slug_.mapa'
@@ -163,6 +164,11 @@ const RotasSlugRoute = RotasSlugRouteImport.update({
   path: '/rotas/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiRotaShareImageSlugRoute = ApiRotaShareImageSlugRouteImport.update({
+  id: '/api/rota-share-image/$slug',
+  path: '/api/rota-share-image/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuiaRotaEmGrupoIndexRoute = GuiaRotaEmGrupoIndexRouteImport.update({
   id: '/guia/rota-em-grupo/',
   path: '/guia/rota-em-grupo/',
@@ -205,6 +211,7 @@ export interface FileRoutesByFullPath {
   '/dicas/': typeof DicasIndexRoute
   '/guia/': typeof GuiaIndexRoute
   '/rotas/': typeof RotasIndexRoute
+  '/api/rota-share-image/$slug': typeof ApiRotaShareImageSlugRoute
   '/guia/rota-em-grupo/$id': typeof GuiaRotaEmGrupoIdRoute
   '/rotas/$slug/mapa': typeof RotasSlugMapaRoute
   '/guia/rota-em-grupo/': typeof GuiaRotaEmGrupoIndexRoute
@@ -235,6 +242,7 @@ export interface FileRoutesByTo {
   '/dicas': typeof DicasIndexRoute
   '/guia': typeof GuiaIndexRoute
   '/rotas': typeof RotasIndexRoute
+  '/api/rota-share-image/$slug': typeof ApiRotaShareImageSlugRoute
   '/guia/rota-em-grupo/$id': typeof GuiaRotaEmGrupoIdRoute
   '/rotas/$slug/mapa': typeof RotasSlugMapaRoute
   '/guia/rota-em-grupo': typeof GuiaRotaEmGrupoIndexRoute
@@ -266,6 +274,7 @@ export interface FileRoutesById {
   '/dicas/': typeof DicasIndexRoute
   '/guia/': typeof GuiaIndexRoute
   '/rotas/': typeof RotasIndexRoute
+  '/api/rota-share-image/$slug': typeof ApiRotaShareImageSlugRoute
   '/guia/rota-em-grupo/$id': typeof GuiaRotaEmGrupoIdRoute
   '/rotas/$slug_/mapa': typeof RotasSlugMapaRoute
   '/guia/rota-em-grupo/': typeof GuiaRotaEmGrupoIndexRoute
@@ -298,6 +307,7 @@ export interface FileRouteTypes {
     | '/dicas/'
     | '/guia/'
     | '/rotas/'
+    | '/api/rota-share-image/$slug'
     | '/guia/rota-em-grupo/$id'
     | '/rotas/$slug/mapa'
     | '/guia/rota-em-grupo/'
@@ -328,6 +338,7 @@ export interface FileRouteTypes {
     | '/dicas'
     | '/guia'
     | '/rotas'
+    | '/api/rota-share-image/$slug'
     | '/guia/rota-em-grupo/$id'
     | '/rotas/$slug/mapa'
     | '/guia/rota-em-grupo'
@@ -358,6 +369,7 @@ export interface FileRouteTypes {
     | '/dicas/'
     | '/guia/'
     | '/rotas/'
+    | '/api/rota-share-image/$slug'
     | '/guia/rota-em-grupo/$id'
     | '/rotas/$slug_/mapa'
     | '/guia/rota-em-grupo/'
@@ -389,6 +401,7 @@ export interface RootRouteChildren {
   DicasIndexRoute: typeof DicasIndexRoute
   GuiaIndexRoute: typeof GuiaIndexRoute
   RotasIndexRoute: typeof RotasIndexRoute
+  ApiRotaShareImageSlugRoute: typeof ApiRotaShareImageSlugRoute
   GuiaRotaEmGrupoIdRoute: typeof GuiaRotaEmGrupoIdRoute
   RotasSlugMapaRoute: typeof RotasSlugMapaRoute
   GuiaRotaEmGrupoIndexRoute: typeof GuiaRotaEmGrupoIndexRoute
@@ -571,6 +584,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RotasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/rota-share-image/$slug': {
+      id: '/api/rota-share-image/$slug'
+      path: '/api/rota-share-image/$slug'
+      fullPath: '/api/rota-share-image/$slug'
+      preLoaderRoute: typeof ApiRotaShareImageSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guia/rota-em-grupo/': {
       id: '/guia/rota-em-grupo/'
       path: '/guia/rota-em-grupo'
@@ -621,6 +641,7 @@ const rootRouteChildren: RootRouteChildren = {
   DicasIndexRoute: DicasIndexRoute,
   GuiaIndexRoute: GuiaIndexRoute,
   RotasIndexRoute: RotasIndexRoute,
+  ApiRotaShareImageSlugRoute: ApiRotaShareImageSlugRoute,
   GuiaRotaEmGrupoIdRoute: GuiaRotaEmGrupoIdRoute,
   RotasSlugMapaRoute: RotasSlugMapaRoute,
   GuiaRotaEmGrupoIndexRoute: GuiaRotaEmGrupoIndexRoute,

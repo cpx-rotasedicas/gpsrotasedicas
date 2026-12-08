@@ -1,4 +1,5 @@
 import { signRouteFile } from "@/lib/routeFiles.functions";
+import { getRouteShareMeta } from "@/lib/routeShare.functions";
 import { PHOTO_MAX_MB, uploadRouteMedia, validateImage, validateVideo, validateYouTube, youTubeId } from "@/lib/routeMedia";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -92,12 +93,38 @@ type Comment = {
 };
 
 export const Route = createFileRoute("/rotas/$slug")({
-  head: ({ params }) => ({
-    meta: [
-      { title: `Rota ${params.slug} — GPS Rotas` },
-      { name: "description", content: "Detalhes da rota GPX e comentários da comunidade." },
-    ],
-  }),
+  loader: async ({ params }) => {
+    try {
+      return await getRouteShareMeta({ data: { slug: params.slug } });
+    } catch {
+      return null;
+    }
+  },
+  head: ({ params, loaderData }) => {
+    const title = loaderData?.title ?? `Rota ${params.slug}`;
+    const fallbackDescription = "Detalhes da rota GPX e comentários da comunidade.";
+    const description =
+      loaderData?.description?.replace(/\s+/g, " ").trim().slice(0, 200) || fallbackDescription;
+    const fullTitle = `${title} — GPS Rotas`;
+    return {
+      meta: [
+        { title: fullTitle },
+        { name: "description", content: description },
+        { property: "og:title", content: fullTitle },
+        { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: fullTitle },
+        { name: "twitter:description", content: description },
+        ...(loaderData?.imageUrl
+          ? [
+              { property: "og:image", content: loaderData.imageUrl },
+              { name: "twitter:image", content: loaderData.imageUrl },
+            ]
+          : []),
+      ],
+    };
+  },
   component: RouteDetail,
 });
 
