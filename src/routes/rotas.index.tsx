@@ -94,6 +94,7 @@ import { useAuth } from "@/lib/useAuth";
 import { parseRouteFile, downsample, encodePolyline } from "@/lib/gpx";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { buildRouteShareText } from "@/lib/shareRouteText";
+import { uploadRouteShareCard } from "@/lib/routeShareCard";
 import { CompanionPicker, MAX_COMPANIONS, type Companion } from "@/components/CompanionPicker";
 
 import { StarRating } from "@/components/StarRating";
@@ -251,6 +252,25 @@ function RotasPage() {
       companions: names,
     };
     const text = buildRouteShareText(base);
+
+    // Gera/atualiza o cartão de preview (mapa em cima, dados embaixo) que o
+    // endpoint /api/rota-share-image serve como og:image. Só o autor consegue
+    // gravar no Storage; uma falha aqui nunca impede o compartilhamento.
+    if (user && r.user_id === user.id) {
+      await uploadRouteShareCard({
+        userId: r.user_id,
+        routeId: r.id,
+        slug: r.slug,
+        title: r.title,
+        region: r.region,
+        distanceKm: r.distance_km,
+        elevationM: r.elevation_m,
+        difficulty: r.difficulty,
+        rating: r.rating_count > 0 ? r.avg_rating : null,
+        ratingCount: r.rating_count,
+        imageUrl: r.image_url,
+      });
+    }
 
     // Compartilha o LINK em texto (sem imagem anexa) para o WhatsApp montar
     // o preview da rota (mapa, título e descrição) a partir das tags og:*.
@@ -855,6 +875,30 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
         .select("id")
         .single();
       if (insErr) throw insErr;
+
+      // Gera o cartão de preview do link (mapa em cima, dados embaixo) para o
+      // WhatsApp já montar o preview no primeiro compartilhamento. Falhas não
+      // impedem a publicação: o endpoint cai na capa redimensionada.
+      if (inserted && image_path) {
+        try {
+          const signed = await signRouteFile({ data: { path: image_path, expiresIn: 300 } });
+          await uploadRouteShareCard({
+            userId: user.id,
+            routeId: inserted.id,
+            slug,
+            title: form.title.trim().slice(0, 200),
+            region: form.region.trim().slice(0, 120) || null,
+            distanceKm: form.distance_km ? Number(form.distance_km) : null,
+            elevationM: form.elevation_m ? Number(form.elevation_m) : null,
+            difficulty: form.difficulty || null,
+            rating: null,
+            ratingCount: 0,
+            imageUrl: signed.signedUrl,
+          });
+        } catch (cardErr) {
+          console.warn("Cartão de preview não gerado:", cardErr);
+        }
+      }
 
       if (inserted && companions.length > 0) {
         const rows = await Promise.all(
