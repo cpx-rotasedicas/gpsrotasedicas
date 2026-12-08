@@ -363,7 +363,7 @@ function RouteDetail() {
       <div className="grid gap-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_320px]">
         <div>
           {(imageUrl || image2Url) && (
-            <div className={`mb-6 grid gap-3 ${imageUrl && image2Url ? "sm:grid-cols-2" : ""}`}>
+            <div className={`mb-6 grid items-start gap-3 ${imageUrl && image2Url ? "sm:grid-cols-2" : ""}`}>
               {[
                 { src: imageUrl, label: "Foto 1 (mapa)" },
                 { src: image2Url, label: "Foto 2 (roteiro)" },
