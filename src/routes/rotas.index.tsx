@@ -93,7 +93,6 @@ import { uniqueSlug } from "@/lib/slug";
 import { useAuth } from "@/lib/useAuth";
 import { parseRouteFile, downsample, encodePolyline } from "@/lib/gpx";
 import { downloadRouteAs } from "@/lib/routeDownload";
-import { buildRouteShareImage } from "@/lib/shareRouteImage";
 import { buildRouteShareText } from "@/lib/shareRouteText";
 import { CompanionPicker, MAX_COMPANIONS, type Companion } from "@/components/CompanionPicker";
 
@@ -253,21 +252,11 @@ function RotasPage() {
     };
     const text = buildRouteShareText(base);
 
-    // Build share card: photo first (text goes as the image caption).
+    // Compartilha o LINK em texto (sem imagem anexa) para o WhatsApp montar
+    // o preview da rota (mapa, título e descrição) a partir das tags og:*.
     try {
-      const composed = await buildRouteShareImage({
-        title: r.title,
-        slug: r.slug,
-        region: r.region,
-        distanceKm: r.distance_km,
-        elevationM: r.elevation_m,
-        difficulty: r.difficulty,
-        rating: r.avg_rating,
-        ratingCount: r.rating_count,
-        imageUrl: r.image_url,
-      });
-      if (composed && navigator.canShare && navigator.canShare({ files: [composed] })) {
-        await navigator.share({ title: r.title, text, files: [composed] });
+      if (typeof navigator !== "undefined" && "share" in navigator) {
+        await navigator.share({ title: r.title, text });
         return;
       }
     } catch (e) {
@@ -275,9 +264,9 @@ function RotasPage() {
       console.error(e);
     }
 
-    // Fallback: data in text for WhatsApp Web
+    // Fallback: abre o WhatsApp Web com os dados em texto (inclui o link).
     window.open(
-      `https://wa.me/?text=${encodeURIComponent(buildRouteShareText({ ...base, attachmentNote: true }))}`,
+      `https://wa.me/?text=${encodeURIComponent(text)}`,
       "_blank",
     );
   }

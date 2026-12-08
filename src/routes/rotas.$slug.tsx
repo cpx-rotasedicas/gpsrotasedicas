@@ -46,7 +46,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { parseRouteFile, type GpxStats } from "@/lib/gpx";
-import { buildRouteShareImage } from "@/lib/shareRouteImage";
 import { buildRouteShareText } from "@/lib/shareRouteText";
 import { StarRating } from "@/components/StarRating";
 import {
@@ -284,19 +283,6 @@ function RouteDetail() {
         ? rated.reduce((s, c) => s + (c.rating ?? 0), 0) / rated.length
         : null;
 
-    // Build share card: photo first, then route data.
-    const cardFile = await buildRouteShareImage({
-      title,
-      slug: route.slug,
-      region: route.region,
-      distanceKm: route.distance_km,
-      elevationM: route.elevation_m,
-      difficulty: route.difficulty,
-      rating: avgRating,
-      ratingCount: rated.length,
-      imageUrl,
-    });
-
     const base = {
       title,
       url,
@@ -311,45 +297,25 @@ function RouteDetail() {
     };
     const text = buildRouteShareText(base);
 
-    // Try Web Share API with the generated card image (text as caption).
-    if (cardFile && typeof navigator !== "undefined" && "share" in navigator) {
-      const navAny = navigator as Navigator & {
-        canShare?: (data: { files?: File[] }) => boolean;
-      };
-      if (!navAny.canShare || navAny.canShare({ files: [cardFile] })) {
-        try {
-          await navigator.share({
-            files: [cardFile],
-            title: `Rota GPS – ${title}`,
-            text,
-          });
-          return;
-        } catch (err) {
-          if ((err as Error)?.name === "AbortError") return;
-          console.warn("Web Share falhou, abrindo WhatsApp web:", err);
-        }
-      }
-    }
-
-    // Desktop fallback: baixa a imagem e abre WhatsApp Web com os dados.
-    if (cardFile) {
+    // Compartilha o LINK em texto (sem imagem anexa): o WhatsApp lê as tags
+    // og:* da página e monta o preview com o mapa, título e descrição da
+    // rota. Anexar imagem transforma a mensagem em foto com legenda, e o
+    // WhatsApp não gera preview de link em legendas.
+    if (typeof navigator !== "undefined" && "share" in navigator) {
       try {
-        const objUrl = URL.createObjectURL(cardFile);
-        const a = document.createElement("a");
-        a.href = objUrl;
-        a.download = cardFile.name;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
-        toast.success("Imagem baixada! Anexe no WhatsApp.");
-      } catch (e) {
-        console.warn("Falha ao baixar imagem:", e);
+        await navigator.share({
+          title: `Rota GPS – ${title}`,
+          text,
+        });
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === "AbortError") return;
+        console.warn("Web Share falhou, abrindo WhatsApp web:", err);
       }
     }
 
     window.open(
-      `https://wa.me/?text=${encodeURIComponent(buildRouteShareText({ ...base, attachmentNote: !!cardFile }))}`,
+      `https://wa.me/?text=${encodeURIComponent(text)}`,
       "_blank",
     );
   }
