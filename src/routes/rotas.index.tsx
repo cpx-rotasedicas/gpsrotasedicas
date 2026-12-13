@@ -3,6 +3,7 @@ import { PHOTO_MAX_MB, uploadRouteMedia, validateImage, validateVideo, validateY
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
+  Calendar,
   MapPin,
   Upload,
   Route as RouteIcon,
@@ -58,25 +59,25 @@ function VehicleIcon({ vehicle, className }: { vehicle: Vehicle; className?: str
   return <Icon className={className} />;
 }
 
-export type RouteLevel = "Iniciante" | "Intermediário" | "Hard" | "Extremo";
-
-export const LEVEL_OPTIONS: { value: RouteLevel; hint: string; className: string }[] = [
-  { value: "Iniciante", hint: "Asfalto, trechos curtos", className: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400" },
-  { value: "Intermediário", hint: "Estrada de terra firme, subidas", className: "bg-amber-500/15 text-amber-700 dark:text-amber-400" },
-  { value: "Hard", hint: "Ripio solto, barro, trechos longos", className: "bg-orange-500/15 text-orange-700 dark:text-orange-400" },
-  { value: "Extremo", hint: "Off-road técnico, remoto, sem apoio", className: "bg-destructive/15 text-destructive" },
-];
-
-/** Converte a dificuldade salva (texto livre antigo) para um dos níveis padronizados. */
-export function normalizeLevel(value: string | null): RouteLevel | null {
-  if (!value) return null;
-  const v = value.toLowerCase();
-  if (v.includes("inici") || v.includes("fácil") || v.includes("facil") || v.includes("leve")) return "Iniciante";
-  if (v.includes("extrem") || v.includes("insan")) return "Extremo";
-  if (v.includes("hard") || v.includes("difícil") || v.includes("dificil") || v.includes("pesad")) return "Hard";
-  if (v.includes("inter") || v.includes("moder") || v.includes("médi") || v.includes("medi")) return "Intermediário";
-  return null;
+/** Na lista, mostra a data do rolé quando ela consta do slug; senão mantém a região. */
+function RouteDateOrRegion({ slug, region }: { slug: string; region: string | null }) {
+  const rideDate = rideDateFromSlug(slug);
+  if (rideDate) {
+    return (
+      <span className="inline-flex items-center gap-1">
+        <Calendar className="h-3 w-3" /> {rideDate}
+      </span>
+    );
+  }
+  if (!region) return null;
+  return (
+    <span className="inline-flex items-center gap-1">
+      <MapPin className="h-3 w-3" /> {region}
+    </span>
+  );
 }
+
+
 
 import { Button } from "@/components/ui/button";
 import { ContainerScroll } from "@/components/ui/container-scroll-animation";
@@ -89,7 +90,8 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { uniqueSlug } from "@/lib/slug";
+import { rideDateFromSlug, uniqueSlug } from "@/lib/slug";
+import { LEVEL_OPTIONS, normalizeLevel, type RouteLevel } from "@/lib/routeLevel";
 import { useAuth } from "@/lib/useAuth";
 import { parseRouteFile, downsample, encodePolyline } from "@/lib/gpx";
 import { downloadRouteAs } from "@/lib/routeDownload";
@@ -461,11 +463,7 @@ function RotasPage() {
                 <CardHeader className="pb-2 sm:pb-6">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      {r.region && (
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin className="h-3 w-3" /> {r.region}
-                        </span>
-                      )}
+                      <RouteDateOrRegion slug={r.slug} region={r.region} />
                       {r.difficulty && (
                         <Badge
                           variant="secondary"
@@ -684,7 +682,7 @@ function UploadDialog({ onSuccess }: { onSuccess: () => void }) {
     title: "",
     description: "",
     region: "",
-    difficulty: "Intermediário" as RouteLevel | string,
+    difficulty: "Fácil" as RouteLevel | string,
     distance_km: "",
     elevation_m: "",
     author_name: "",
