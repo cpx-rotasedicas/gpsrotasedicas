@@ -408,7 +408,7 @@ function RouteDetail() {
           </div>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="hidden sm:block sm:flex-1" />
-            <h1 className="min-w-0 text-center text-xl font-bold leading-tight sm:flex-1 sm:truncate sm:whitespace-nowrap sm:text-2xl md:text-3xl lg:text-4xl" title={route.title}>{route.title}</h1>
+            <h1 className="min-w-0 break-words text-center text-xl font-bold leading-tight sm:flex-1 sm:text-2xl md:text-3xl lg:text-4xl" title={route.title}>{route.title}</h1>
             <div className="flex flex-wrap justify-center gap-2 sm:flex-1 sm:justify-end">
               <Button
                 asChild
