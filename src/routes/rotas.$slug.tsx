@@ -41,6 +41,7 @@ import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { parseRouteFile, type GpxStats } from "@/lib/gpx";
 import { buildRouteShareText } from "@/lib/shareRouteText";
+import { normalizeLevel } from "@/lib/routeLevel";
 import { uploadRouteShareCard } from "@/lib/routeShareCard";
 import { StarRating } from "@/components/StarRating";
 import {
@@ -404,7 +405,7 @@ function RouteDetail() {
                 <MapPin className="h-3.5 w-3.5" /> {route.region}
               </span>
             )}
-            {route.difficulty && <Badge variant="secondary">{route.difficulty}</Badge>}
+            {route.difficulty && <Badge variant="secondary">{normalizeLevel(route.difficulty) ?? route.difficulty}</Badge>}
           </div>
           <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="hidden sm:block sm:flex-1" />

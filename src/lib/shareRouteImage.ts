@@ -1,4 +1,5 @@
 import logoAsset from "@/assets/gpsrotas_dicas_logo_v3.png.asset.json";
+import { normalizeLevel } from "@/lib/routeLevel";
 
 export type ShareRouteData = {
   title: string;
@@ -198,7 +199,7 @@ export async function buildRouteShareImage(d: ShareRouteData): Promise<File | nu
     const stats: { label: string; value: string }[] = [];
     if (d.distanceKm != null) stats.push({ label: "DISTÂNCIA", value: `${d.distanceKm} km` });
     if (d.elevationM != null) stats.push({ label: "ELEVAÇÃO", value: `↑ ${d.elevationM} m` });
-    if (d.difficulty) stats.push({ label: "NÍVEL", value: d.difficulty });
+    if (d.difficulty) stats.push({ label: "NÍVEL", value: normalizeLevel(d.difficulty) ?? d.difficulty });
     if (d.rating != null) {
       stats.push({
         label: "AVALIAÇÃO",
