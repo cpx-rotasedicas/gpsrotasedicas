@@ -17,7 +17,7 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import logoMobile from "@/assets/gps-rotas-dicas-transparente.png.asset.json";
+import logo from "@/assets/logo-gps-rotas-dicas.png";
 import { useAuth } from "@/lib/useAuth";
 
 type NavItem = {
@@ -116,16 +116,16 @@ export function Header() {
           hidden ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100"
         } ${scrolled ? "bg-background/60 backdrop-blur-md" : "bg-background/85 backdrop-blur-lg"}`}
       >
-      <div className="container mx-auto grid h-24 grid-cols-[auto_1fr_auto] items-center gap-4 px-4 md:h-28">
-        <Link to="/" className="flex items-center" resetScroll={true} activeOptions={{ exact: true }}>
+      <div className="mx-auto grid h-24 w-full max-w-screen-2xl grid-cols-[auto_1fr_auto] items-center gap-2 px-4 md:h-28 2xl:gap-4">
+        <Link to="/" className="flex h-16 w-52 items-center 2xl:h-20 2xl:w-[260px]" resetScroll={true} activeOptions={{ exact: true }}>
           <img
-            src={logoMobile.url}
+            src={logo}
             alt="GPS Rotas & Dicas"
-            className="h-auto w-36 object-contain sm:w-44 md:w-52"
+            className="h-full w-full object-contain"
           />
         </Link>
 
-        <nav className="hidden items-center justify-center gap-1 lg:flex">
+        <nav className="hidden items-center justify-center gap-1 xl:flex">
           {nav.map((item) =>
             item.children ? (
               <NavDropdown key={item.to} item={item} />
@@ -133,8 +133,8 @@ export function Header() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary"
-                activeProps={{ className: "whitespace-nowrap rounded-md px-3 py-2 text-base font-semibold text-primary bg-secondary" }}
+                className="whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary 2xl:px-3 2xl:text-base"
+                activeProps={{ className: "whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold text-primary bg-secondary 2xl:px-3 2xl:text-base" }}
                 activeOptions={{ exact: item.to === "/" }}
               >
                 {item.label}
@@ -173,7 +173,7 @@ export function Header() {
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Abrir menu">
+              <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Abrir menu">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="28" viewBox="0 0 28 24" fill="none" stroke="currentColor" strokeWidth="0" className="text-[var(--logo-light-blue)]">
                   <rect y="2" width="28" height="4" rx="2" fill="currentColor"/>
                   <rect y="10" width="28" height="4" rx="2" fill="currentColor"/>
@@ -248,7 +248,7 @@ function NavDropdown({ item }: { item: NavItem }) {
           type="button"
           onMouseEnter={handleEnter}
           onMouseLeave={handleLeave}
-          className="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-base font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary data-[state=open]:bg-secondary data-[state=open]:text-primary"
+          className="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary data-[state=open]:bg-secondary data-[state=open]:text-primary 2xl:px-3 2xl:text-base"
         >
           {item.label}{" "}
           <ChevronDown
