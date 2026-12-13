@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Users, Route as RouteIcon, MessageSquare, MapPin, Search } from "lucide-react";
+import { Calendar, Users, Route as RouteIcon, MessageSquare, MapPin, Search } from "lucide-react";
+import { rideDateFromSlug } from "@/lib/slug";
+import { normalizeLevel } from "@/lib/routeLevel";
 
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -302,12 +304,16 @@ function ComunidadePage() {
                   >
                     <p className="font-semibold">{r.title}</p>
                     <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                      {r.region && (
+                      {rideDateFromSlug(r.slug) ? (
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="h-3 w-3" /> {rideDateFromSlug(r.slug)}
+                        </span>
+                      ) : r.region ? (
                         <span className="inline-flex items-center gap-1">
                           <MapPin className="h-3 w-3" /> {r.region}
                         </span>
-                      )}
-                      {r.difficulty && <span>{r.difficulty}</span>}
+                      ) : null}
+                      {r.difficulty && <span>{normalizeLevel(r.difficulty) === "Fácil" ? "Fácil" : r.difficulty}</span>}
                       {r.distance_km != null && <span>{Number(r.distance_km).toFixed(1)} km</span>}
                     </div>
                   </Link>

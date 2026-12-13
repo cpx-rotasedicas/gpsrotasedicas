@@ -59,17 +59,6 @@ function VehicleIcon({ vehicle, className }: { vehicle: Vehicle; className?: str
   return <Icon className={className} />;
 }
 
-/** Data do rolé extraída do slug (passeio-de-moto-DDMMYYYY-xxxxx). O slug não muda
- *  quando o título é editado, então a data sobrevive a renomeações. */
-function rideDateFromSlug(slug: string): string | null {
-  const m = slug.match(/(\d{2})(\d{2})(\d{4})/);
-  if (!m) return null;
-  const day = Number(m[1]);
-  const month = Number(m[2]);
-  if (month < 1 || month > 12 || day < 1 || day > 31) return null;
-  return `${m[1]}/${m[2]}/${m[3]}`;
-}
-
 /** Na lista, mostra a data do rolé quando ela consta do slug; senão mantém a região. */
 function RouteDateOrRegion({ slug, region }: { slug: string; region: string | null }) {
   const rideDate = rideDateFromSlug(slug);
@@ -101,7 +90,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { uniqueSlug } from "@/lib/slug";
+import { rideDateFromSlug, uniqueSlug } from "@/lib/slug";
 import { LEVEL_OPTIONS, normalizeLevel, type RouteLevel } from "@/lib/routeLevel";
 import { useAuth } from "@/lib/useAuth";
 import { parseRouteFile, downsample, encodePolyline } from "@/lib/gpx";
