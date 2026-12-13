@@ -35,12 +35,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/useAuth";
@@ -605,21 +599,21 @@ function RouteDetail() {
         </div>
 
         <aside className="space-y-3">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
-                <Download className="mr-2 h-4 w-4" /> Baixar rota
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuItem onClick={() => void download("gpx")}>
-                Exportar como .gpx
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => void download("kml")}>
-                Exportar como .kml
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <Button
+            onClick={() => void download("kml")}
+            size="lg"
+            className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+          >
+            <Download className="mr-2 h-4 w-4" /> Baixar para o celular (.KML)
+          </Button>
+          <Button
+            onClick={() => void download("gpx")}
+            size="lg"
+            variant="outline"
+            className="w-full"
+          >
+            <Download className="mr-2 h-4 w-4" /> Baixar para o GPS (.GPX)
+          </Button>
           <Button
             onClick={shareWhatsApp}
             size="lg"
@@ -633,7 +627,7 @@ function RouteDetail() {
               <CardTitle className="text-base">Como usar</CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              Importe o arquivo <code>.gpx</code> ou <code>.kml</code> no seu Garmin (Zumo, Navigator V/VI etc.) usando o BaseCamp ou copiando para a pasta <code>GPX</code> do dispositivo. O KML também abre direto no Google Earth.
+              <strong>No celular:</strong> baixe o arquivo <code>.kml</code> e abra direto no app Google Earth (Android ou iPhone) para ver o roteiro no mapa. <strong>No GPS Garmin</strong> (Zumo, Navigator V/VI etc.): baixe o <code>.gpx</code> e importe pelo BaseCamp ou copie para a pasta <code>GPX</code> do aparelho.
             </CardContent>
           </Card>
         </aside>
