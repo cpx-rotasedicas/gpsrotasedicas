@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users, Check, AlertCircle, Siren, Navigation, Share2 } from "lucide-react";
-import radaresPoiImg from "@/assets/radares-poi-novos.png.asset.json";
+import { ArrowRight, MapPin, Wrench, ShieldCheck, Route as RouteIcon, Download, Upload, MessageSquare, Globe, FileText, ListChecks, CloudSun, Compass, Bike, Users, Siren, Navigation, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SosMotociclistasAnimation } from "@/components/SosMotociclistasAnimation";
 import heroImg from "@/assets/hero.jpg";
@@ -8,7 +7,10 @@ import heroVideo from "@/assets/hero-bg.mp4.asset.json";
 import imgGps from "@/assets/img_gps.png.asset.json";
 import tracksourceImg from "@/assets/projeto-tracksource.png.asset.json";
 import grupoHeroImage from "@/assets/grupo-hero.jpg";
+import ridingOffRoadImage from "@/assets/big-trail-grupo.jpg";
+import ridingOnRoadImage from "@/assets/big-trail-rodovias.jpg";
 import { SOS_WHATSAPP_SHARE_URL } from "@/lib/sosShare";
+import { RIDING_GROUP_INVITE_URL } from "@/lib/ridingGroupShare";
 import { NewRouteBanner } from "@/components/NewRouteBanner";
 
 export const Route = createFileRoute("/")({
@@ -203,109 +205,55 @@ function Index() {
         </section>
       </div>
 
-      {/* RADARES / VELOCIDADE MÉDIA */}
-      <section id="radares" className="relative overflow-hidden bg-[image:var(--gradient-primary)] py-16 text-primary-foreground md:py-24">
-        <div className="container relative mx-auto px-4">
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur-sm">
-                <AlertCircle className="h-3.5 w-3.5" /> Novidade no GPS
-              </span>
-              <h2 className="mt-5 text-3xl font-extrabold text-white md:text-5xl">
-                Não tome mais multa por radar
-              </h2>
-              <p className="mt-4 max-w-xl text-lg text-primary-foreground/90 md:text-xl">
-                Agora nossos POIs de radares também identificam os trechos de Velocidade Média, com aviso de início e fim da medição. Você pilota. O GPS avisa.
-              </p>
-              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
-                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
-                    <Check className="h-4 w-4" />
-                  </span>
-                  <span className="font-medium text-white">Mais informação</span>
-                </li>
-                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
-                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
-                    <Check className="h-4 w-4" />
-                  </span>
-                  <span className="font-medium text-white">Mais segurança</span>
-                </li>
-                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
-                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
-                    <Check className="h-4 w-4" />
-                  </span>
-                  <span className="font-medium text-white">Menos multas</span>
-                </li>
-                <li className="flex items-center gap-3 rounded-lg bg-white/10 px-4 py-3 backdrop-blur-sm">
-                  <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
-                    <Check className="h-4 w-4" />
-                  </span>
-                  <span className="font-medium text-white">Radares de todo o Brasil</span>
-                </li>
-              </ul>
-              <div className="mt-8 flex items-start gap-3 rounded-xl border-2 border-[#22C55E] bg-[#22C55E]/15 p-4 backdrop-blur-sm">
-                <span className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-[#22C55E] text-white">
-                  <Download className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="text-base font-bold text-white md:text-lg">
-                    POI Gratuito para membros da comunidade.
-                  </p>
-                  <p className="mt-1 text-sm text-primary-foreground/85">
-                    Faça login e baixe o arquivo de radares direto na área de membros.
-                  </p>
-                  <Button
-                    asChild
-                    size="sm"
-                    className="mt-3 gap-2 bg-white text-primary hover:bg-white/90"
-                  >
-                    <Link to="/poi-radar">
-                      Baixar POI grátis <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Button
-                  asChild
-                  size="lg"
-                  className="gap-2 bg-[#22C55E] text-white hover:bg-[#16A34A] shadow-lg"
-                >
-                  <a
-                    href="https://wa.me/5531992636979?text=Ol%C3%A1%21%20Vi%20no%20site%20a%20novidade%20dos%20POIs%20de%20radar%20com%20alerta%20de%20velocidade%20m%C3%A9dia.%20Quero%20atualizar%20meu%20GPS."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
-                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004c-1.21 0-2.399-.305-3.459-.883l-.247-.146-2.554.67 1.831-1.684-.191-.303c-1.836-2.931-1.704-6.69.462-9.469 2.165-2.779 5.744-3.96 9.051-3.066 3.308.895 5.723 3.617 6.356 6.986.633 3.369-.596 6.809-3.214 9.079-2.05 1.78-4.793 2.816-7.091 2.816m11.162-11.617c-.75-3.45-3.345-6.553-6.764-7.629-3.419-1.076-7.181-.136-9.851 2.469-2.671 2.605-3.834 6.316-3.066 9.94l-2.546 7.344 7.493-1.998c3.419 1.83 7.522 1.41 10.519-1.079 2.998-2.489 4.359-6.45 3.215-10.047z" />
-                    </svg>
-                    Quero meu POIs de Radar
-                  </a>
-                </Button>
-              </div>
-              <p className="mt-4 text-sm text-primary-foreground/75">
-                 Arquivo POI com radares de todo o Brasil.  
-              </p>
+      <section
+        id="grupo-whatsapp"
+        aria-labelledby="grupo-whatsapp-titulo"
+        className="scroll-mt-28 bg-secondary/35 py-8 md:py-14"
+      >
+        <div className="container mx-auto px-4">
+          <div className="grid overflow-hidden rounded-3xl bg-[#10283a] text-white shadow-[var(--shadow-elegant)] lg:grid-cols-[1.02fr_1fr]">
+            <div className="grid grid-cols-2 gap-0.5 overflow-hidden bg-[#25455a] lg:order-last">
+              {[
+                { label: "ON ROAD", image: ridingOnRoadImage, alt: "Motociclista em rodovia asfaltada", position: "46% 54%" },
+                { label: "OFF ROAD", image: ridingOffRoadImage, alt: "Motociclistas em uma estrada de terra na serra", position: "42% 53%" },
+              ].map(({ label, image, alt, position }) => (
+                <figure key={label} className="relative min-h-48 overflow-hidden sm:min-h-64 lg:min-h-full">
+                  <img
+                    src={image}
+                    alt={alt}
+                    width={1536}
+                    height={1024}
+                    loading="lazy"
+                    style={{ objectPosition: position }}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#10283a] to-transparent" />
+                  <figcaption className="absolute bottom-3 left-3 rounded-full bg-[#10283a] px-3 py-1 text-[11px] font-bold tracking-wider text-white sm:bottom-5 sm:left-5 sm:text-xs">
+                    {label}
+                  </figcaption>
+                </figure>
+              ))}
             </div>
-            <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
-              <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
-              <div className="absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-[#22C55E]/25 blur-3xl" />
-              <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-white/5 p-2 shadow-[var(--shadow-elegant)] backdrop-blur-sm">
-                <img
-                  src={radaresPoiImg.url}
-                  alt="Arte com os novos POIs de radares de Velocidade Média para GPS Garmin, com aviso de início e fim do trecho"
-                  loading="lazy"
-                  className="w-full rounded-2xl"
-                />
-                <div className="pointer-events-none absolute inset-x-2 bottom-2 rounded-b-2xl bg-gradient-to-t from-black/70 to-transparent p-4 pt-10">
-                  <p className="text-sm font-semibold text-white">
-                    Novos POIs de Velocidade Média — início e fim do trecho
-                  </p>
-                </div>
-              </div>
-              <span className="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-[#22C55E] px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-lg">
-                <Download className="h-3.5 w-3.5" /> Grátis para membros
-              </span>
+            <div className="px-5 py-7 sm:px-9 sm:py-9 lg:px-11 lg:py-12">
+              <p className="inline-flex items-center gap-2 rounded-full border border-[#83edba]/35 bg-[#83edba]/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#a6f3ce]">
+                <Users aria-hidden="true" className="h-3.5 w-3.5" /> Grupo GPS Rotas &amp; Dicas
+              </p>
+              <h2 id="grupo-whatsapp-titulo" className="mt-4 max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+                Seu próximo rolê começa aqui
+              </h2>
+              <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">
+                Encontre gente que curte viajar de moto, troque arquivos GPX e descubra novas estradas para o fim de semana.
+              </p>
+              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-100">
+                <li className="flex items-center gap-1.5"><RouteIcon aria-hidden="true" className="h-4 w-4 text-[#a6f3ce]" /> Rotas em GPX</li>
+                <li className="flex items-center gap-1.5"><Compass aria-hidden="true" className="h-4 w-4 text-[#a6f3ce]" /> Dicas de viagem</li>
+                <li className="flex items-center gap-1.5"><Users aria-hidden="true" className="h-4 w-4 text-[#a6f3ce]" /> Companhia para rodar</li>
+              </ul>
+              <Button asChild size="lg" className="mt-7 h-auto min-h-12 w-full gap-2 whitespace-normal bg-[#40df91] px-3 py-3 text-[#08291d] hover:bg-[#7cf0b9] focus-visible:ring-white sm:w-fit sm:px-5">
+                <a href={RIDING_GROUP_INVITE_URL} target="_blank" rel="noopener noreferrer">
+                  <MessageSquare aria-hidden="true" className="h-5 w-5 shrink-0" /> Entrar no grupo do WhatsApp <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </a>
+              </Button>
             </div>
           </div>
         </div>

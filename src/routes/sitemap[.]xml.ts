@@ -2,7 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { posts } from "@/data/posts";
 
-const BASE_URL = "";
+import { SITE_ORIGIN } from "@/lib/siteOrigin";
+import { getPublicRoutePaths } from "@/lib/sitemap.server";
+
+const MAX_URLS = 50_000;
 
 const staticPaths = [
   "/",
@@ -26,22 +29,38 @@ const staticPaths = [
   "/contato",
 ];
 
-
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const allPaths = [...staticPaths, ...posts.map((p) => `/dicas/${p.slug}`)];
-        const urls = allPaths
-          .map(
-            (p) =>
-              `  <url>\n    <loc>${BASE_URL}${p}</loc>\n    <changefreq>weekly</changefreq>\n  </url>`,
-          )
-          .join("\n");
-        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
-        return new Response(xml, {
-          headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" },
-        });
+        const corePaths = [
+          ...staticPaths,
+          ...posts.map(({ slug }) => `/dicas/${encodeURIComponent(slug)}`),
+        ];
+        try {
+          const routes = await getPublicRoutePaths(MAX_URLS - corePaths.length);
+          const urls = [...new Set([...corePaths, ...routes])]
+            .map((path) => `  <url><loc>${SITE_ORIGIN}${path}</loc></url>`)
+            .join("\n");
+          const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+          return new Response(xml, {
+            headers: {
+              "Content-Type": "application/xml; charset=utf-8",
+              "Cache-Control": "public, max-age=900",
+            },
+          });
+        } catch (error) {
+          // Ask crawlers to retry rather than publishing an incomplete route list as current.
+          console.error("Could not generate sitemap", error);
+          return new Response("Sitemap temporariamente indisponível.", {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8",
+              "Cache-Control": "no-store",
+              "Retry-After": "300",
+            },
+          });
+        }
       },
     },
   },
