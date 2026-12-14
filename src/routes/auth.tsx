@@ -8,8 +8,9 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Entrar — Comunidade GPS Rotas" },
-      { name: "description", content: "Entre com sua conta Google para enviar rotas e participar da comunidade GPS Rotas." },
+      { title: "Entrar — Comunidade GPS Rotas & Dicas" },
+      { name: "description", content: "Entre com sua conta Google para enviar rotas e participar da comunidade GPS Rotas & Dicas." },
+      { name: "robots", content: "noindex,nofollow" },
     ],
   }),
   component: AuthPage,

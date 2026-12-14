@@ -5,6 +5,7 @@ import { pois, poiCategories, poisLastReview, type PoiCategory } from "@/data/gu
 import { poisToGpx, poisToCsv, downloadText } from "@/lib/poiExport";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { absoluteUrl, breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/guia/pois")({
   head: () => ({
@@ -22,7 +23,10 @@ export const Route = createFileRoute("/guia/pois")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: absoluteUrl("/guia/pois") },
     ],
+    links: [canonicalLink("/guia/pois")],
+    scripts: [breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Guia do Viajante", path: "/guia" }, { name: "POIs para Garmin", path: "/guia/pois" }])],
   }),
   component: PoisPage,
 });

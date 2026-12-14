@@ -28,7 +28,7 @@ export function MapCard({ map }: { map: MapRegion }) {
         </Badge>
       </div>
 
-      <h3 className="text-lg font-bold text-foreground">{map.name}</h3>
+      <h2 className="text-lg font-bold text-foreground">{map.name}</h2>
       <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{map.countries}</p>
 
       <div className="mt-5 grid grid-cols-2 gap-3 text-xs">

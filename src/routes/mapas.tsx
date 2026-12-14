@@ -6,20 +6,22 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { maps, regionFilters } from "@/data/maps";
 import aventuraImg from "@/assets/aventura.png.asset.json";
+import { absoluteUrl, breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/mapas")({
   head: () => ({
     meta: [
-      { title: "Mapas para Download — GPS Rotas" },
+      { title: "Mapas para Download — GPS Rotas & Dicas" },
       {
         name: "description",
         content: "Mapas Garmin 2027 para América do Sul, Central, Norte e Europa. Downloads gratuitos por região.",
       },
-      { property: "og:title", content: "Mapas para Download — GPS Rotas" },
+      { property: "og:title", content: "Mapas para Download — GPS Rotas & Dicas" },
       { property: "og:description", content: "Mapas Garmin 2027 prontos para download." },
-      { property: "og:url", content: "/mapas" },
+      { property: "og:url", content: absoluteUrl("/mapas") },
     ],
-    links: [{ rel: "canonical", href: "/mapas" }],
+    links: [canonicalLink("/mapas")],
+    scripts: [breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Mapas", path: "/mapas" }])],
   }),
   component: MapasPage,
 });

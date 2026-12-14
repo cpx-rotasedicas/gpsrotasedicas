@@ -8,7 +8,7 @@ export function ModelCard({ model }: { model: GpsModel }) {
         <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary">
           <Cpu className="h-5 w-5" />
         </div>
-        <h3 className="text-lg font-bold text-foreground">{model.name}</h3>
+        <h2 className="text-lg font-bold text-foreground">{model.name}</h2>
       </div>
 
       <ul className="space-y-2">

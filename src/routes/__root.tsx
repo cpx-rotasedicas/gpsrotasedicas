@@ -18,6 +18,9 @@ import { Toaster } from "../components/ui/sonner";
 import { AuthProvider } from "../lib/useAuth";
 import { InstallPrompt } from "../components/InstallPrompt";
 import { BackToTop } from "../components/BackToTop";
+import heroImg from "../assets/hero.jpg";
+import { SITE_ORIGIN } from "../lib/siteOrigin";
+import { SITE_NAME } from "../lib/seo";
 
 
 function NotFoundComponent() {
@@ -85,34 +88,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "GPS Rotas Dicas Atualizações — Mapas Garmin e tutoriais" },
+      { title: `${SITE_NAME} — Mapas Garmin e tutoriais` },
       {
         name: "description",
         content:
           "Mapas Garmin atualizados para América do Sul, Central, Norte e Europa, blog com dicas e suporte para Navigator V, VI, Zumo XT e mais.",
       },
-      { property: "og:title", content: "GPS Rotas Dicas Atualizações — Mapas Garmin e tutoriais" },
+      { property: "og:title", content: `${SITE_NAME} — Mapas Garmin e tutoriais` },
       {
         property: "og:description",
         content:
           "Mapas Garmin atualizados para América do Sul, Central, Norte e Europa, blog com dicas e suporte para Navigator V, VI, Zumo XT e mais.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:site_name", content: "GPS Rotas Dicas Atualizações" },
+      { property: "og:site_name", content: SITE_NAME },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "GPS Rotas Dicas Atualizações — Mapas Garmin e tutoriais" },
-      { name: "description", content: "Mapas Garmin atualizados para América do Sul, Central, Norte e Europa, blog com dicas e suporte para Navigator V, VI, Zumo XT e mais." },
-      { property: "og:description", content: "Mapas Garmin atualizados para América do Sul, Central, Norte e Europa, blog com dicas e suporte para Navigator V, VI, Zumo XT e mais." },
+      { name: "twitter:title", content: `${SITE_NAME} — Mapas Garmin e tutoriais` },
       { name: "twitter:description", content: "Mapas Garmin atualizados para América do Sul, Central, Norte e Europa, blog com dicas e suporte para Navigator V, VI, Zumo XT e mais." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/2TVjfBImiKZqfTb5NAklcCvlNrD3/social-images/social-1781536119788-logo_concept_2.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/2TVjfBImiKZqfTb5NAklcCvlNrD3/social-images/social-1781536119788-logo_concept_2.webp" },
+      { property: "og:image", content: `${SITE_ORIGIN}${heroImg}` },
+      { name: "twitter:image", content: `${SITE_ORIGIN}${heroImg}` },
       { name: "theme-color", content: "#105647" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-      { name: "apple-mobile-web-app-title", content: "GPS Rotas" },
+      { name: "apple-mobile-web-app-title", content: SITE_NAME },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

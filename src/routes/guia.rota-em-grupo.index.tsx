@@ -19,6 +19,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 import { useAuth } from "@/lib/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -61,17 +62,40 @@ import {
   tripImage,
 } from "@/data/grupo";
 
+// Parâmetros opcionais: sem filtro, a URL fica limpa (sem ?q=&mes=&estilo=).
 const searchSchema = z.object({
-  q: z.string().catch("").default(""),
-  mes: z.string().catch("").default(""),
-  estilo: z.string().catch("").default(""),
+  q: z.string().optional().catch(undefined),
+  mes: z.string().optional().catch(undefined),
+  estilo: z.string().optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/guia/rota-em-grupo/")({
-  validateSearch: (search: Record<string, unknown>) => searchSchema.parse(search),
+  validateSearch: (search: Record<string, unknown>) => {
+    const parsed = searchSchema.parse(search);
+    // Remove filtros vazios vindos de links antigos (?q=&mes=&estilo=).
+    return {
+      q: parsed.q || undefined,
+      mes: parsed.mes || undefined,
+      estilo: parsed.estilo || undefined,
+    };
+  },
+  // SSR: pré-carrega viagens e contagens para a lista vir no HTML inicial.
+  loader: async ({ context }) => {
+    await Promise.allSettled([
+      context.queryClient.ensureQueryData({
+        queryKey: ["group-trips"],
+        queryFn: fetchGroupTrips,
+      }),
+      context.queryClient.ensureQueryData({
+        queryKey: ["group-trip-counts"],
+        queryFn: fetchGroupTripCounts,
+      }),
+    ]);
+    return null;
+  },
   head: () => ({
     meta: [
-      { title: "Rota em Grupo — Encontre companheiros para viajar de moto" },
+      { title: "Rota em Grupo — Encontre companheiros para viajar de moto | GPS Rotas & Dicas" },
       {
         name: "description",
         content:
@@ -86,7 +110,13 @@ export const Route = createFileRoute("/guia/rota-em-grupo/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [canonicalLink("/guia/rota-em-grupo")],
     scripts: [
+      breadcrumbJsonLd([
+        { name: "Início", path: "/" },
+        { name: "Guia do Viajante", path: "/guia" },
+        { name: "Rota em Grupo", path: "/guia/rota-em-grupo" },
+      ]),
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -96,7 +126,7 @@ export const Route = createFileRoute("/guia/rota-em-grupo/")({
           description:
             "Encontre motociclistas, forme grupos e planeje viagens de mototurismo com rotas, checklist, datas e pontos de reagrupamento.",
           url: "https://gpsrotasedicas.com.br/guia/rota-em-grupo",
-          isPartOf: { "@type": "WebSite", name: "GPS Rotas e Dicas" },
+          isPartOf: { "@type": "WebSite", name: "GPS Rotas & Dicas" },
         }),
       },
     ],
@@ -146,8 +176,30 @@ type RiderRow = {
   interests: string | null;
 };
 
+async function fetchGroupTrips(): Promise<TripRow[]> {
+  const { data, error } = await supabase
+    .from("trips")
+    .select(
+      "id, slug, title, destination, region, origin_city, origin_state, start_date, end_date, riding_style, terrain, distance_km, max_participants, seed_participants, status",
+    )
+    .order("start_date", { ascending: true });
+  if (error) throw error;
+  return (data ?? []) as TripRow[];
+}
+
+async function fetchGroupTripCounts(): Promise<Record<string, number>> {
+  const { data, error } = await supabase.rpc("get_trip_participant_counts");
+  if (error) throw error;
+  const map: Record<string, number> = {};
+  for (const r of data ?? []) map[r.trip_id] = Number(r.total);
+  return map;
+}
+
 function RotaEmGrupoPage() {
-  const { q, mes, estilo } = Route.useSearch();
+  const search = Route.useSearch();
+  const q = search.q ?? "";
+  const mes = search.mes ?? "";
+  const estilo = search.estilo ?? "";
   const navigate = useNavigate({ from: "/guia/rota-em-grupo/" });
   const { user, profile, signInGoogle } = useAuth();
   const queryClient = useQueryClient();
@@ -159,27 +211,12 @@ function RotaEmGrupoPage() {
 
   const tripsQuery = useQuery({
     queryKey: ["group-trips"],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("trips")
-        .select(
-          "id, slug, title, destination, region, origin_city, origin_state, start_date, end_date, riding_style, terrain, distance_km, max_participants, seed_participants, status",
-        )
-        .order("start_date", { ascending: true });
-      if (error) throw error;
-      return (data ?? []) as TripRow[];
-    },
+    queryFn: fetchGroupTrips,
   });
 
   const countsQuery = useQuery({
     queryKey: ["group-trip-counts"],
-    queryFn: async () => {
-      const { data, error } = await supabase.rpc("get_trip_participant_counts");
-      if (error) throw error;
-      const map: Record<string, number> = {};
-      for (const r of data ?? []) map[r.trip_id] = Number(r.total);
-      return map;
-    },
+    queryFn: fetchGroupTripCounts,
   });
 
   const trips = useMemo(() => {
@@ -197,7 +234,18 @@ function RotaEmGrupoPage() {
   }, [tripsQuery.data, q, mes, estilo]);
 
   function applySearch(next: Partial<{ q: string; mes: string; estilo: string }>) {
-    navigate({ to: ".", search: (prev) => ({ ...prev, ...next }) });
+    navigate({
+      to: ".",
+      search: (prev) => {
+        const merged = { ...prev, ...next };
+        // Filtro vazio sai da URL em vez de virar ?q=.
+        return {
+          q: merged.q || undefined,
+          mes: merged.mes || undefined,
+          estilo: merged.estilo || undefined,
+        };
+      },
+    });
   }
 
   function requireAuth(action: string) {

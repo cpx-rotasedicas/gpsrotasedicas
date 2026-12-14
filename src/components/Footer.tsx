@@ -1,9 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import {
   Mail,
-  Facebook,
-  Instagram,
-  Youtube,
   Home,
   Map,
   BookOpen,
@@ -62,9 +59,9 @@ export function Footer() {
 
           {/* Navegação — Mapas & Dispositivos */}
           <div>
-            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wide text-white">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-white">
               Mapas & Dispositivos
-            </h4>
+            </p>
             <ul className="flex flex-col gap-2.5">
               {navGroup1.map((item) => (
                 <NavLink key={item.to} {...item} />
@@ -74,9 +71,9 @@ export function Footer() {
 
           {/* Navegação — Comunidade & Suporte */}
           <div>
-            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wide text-white">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-white">
               Comunidade & Suporte
-            </h4>
+            </p>
             <ul className="flex flex-col gap-2.5">
               {navGroup2.map((item) => (
                 <NavLink key={item.to} {...item} />
@@ -86,9 +83,9 @@ export function Footer() {
 
           {/* Redes & Suporte Garmin */}
           <div>
-            <h4 className="mb-4 text-sm font-semibold uppercase tracking-wide text-white">
-              Redes Sociais
-            </h4>
+            <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-white">
+              Fale conosco
+            </p>
             <div className="flex gap-2">
               <a
                 href="mailto:contato@gpsrotas.com"
@@ -97,30 +94,9 @@ export function Footer() {
               >
                 <Mail className="h-4 w-4" />
               </a>
-              <a
-                href="#"
-                aria-label="Facebook"
-                className="rounded-lg border border-white/30 bg-white/10 p-2.5 text-white transition-colors hover:bg-white/20"
-              >
-                <Facebook className="h-4 w-4" />
-              </a>
-              <a
-                href="#"
-                aria-label="Instagram"
-                className="rounded-lg border border-white/30 bg-white/10 p-2.5 text-white transition-colors hover:bg-white/20"
-              >
-                <Instagram className="h-4 w-4" />
-              </a>
-              <a
-                href="#"
-                aria-label="YouTube"
-                className="rounded-lg border border-white/30 bg-white/10 p-2.5 text-white transition-colors hover:bg-white/20"
-              >
-                <Youtube className="h-4 w-4" />
-              </a>
             </div>
             <a
-              href="https://support.garmin.com/en-US/"
+              href="https://support.garmin.com/pt-BR/"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 inline-flex items-center gap-1 text-xs font-medium text-white/80 transition-colors hover:text-white"
@@ -133,7 +109,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/20 pt-5 text-xs text-white/70 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} GPS Rotas Dicas Atualizações. Todos os direitos reservados.
+            © {new Date().getFullYear()} GPS Rotas & Dicas. Todos os direitos reservados.
           </p>
           <p>
             Desenvolvido por{" "}

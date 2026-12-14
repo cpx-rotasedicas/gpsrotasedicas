@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { downloadText } from "@/lib/poiExport";
+import { absoluteUrl, breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/guia/checklists")({
   head: () => ({
@@ -23,7 +24,10 @@ export const Route = createFileRoute("/guia/checklists")({
       },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: absoluteUrl("/guia/checklists") },
     ],
+    links: [canonicalLink("/guia/checklists")],
+    scripts: [breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Guia do Viajante", path: "/guia" }, { name: "Checklists", path: "/guia/checklists" }])],
   }),
   component: ChecklistsPage,
 });

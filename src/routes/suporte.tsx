@@ -3,21 +3,23 @@ import { ExternalLink, LifeBuoy, Mail, MessageSquare } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { faq } from "@/data/faq";
+import { absoluteUrl, breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/suporte")({
   head: () => ({
     meta: [
-      { title: "Suporte e FAQ — GPS Rotas" },
+      { title: "Suporte e FAQ — GPS Rotas & Dicas" },
       {
         name: "description",
         content: "Perguntas frequentes sobre GPS Garmin: Ghost Touch, atualização, backup de mapas, cartão de memória e mais.",
       },
-      { property: "og:title", content: "Suporte e FAQ — GPS Rotas" },
+      { property: "og:title", content: "Suporte e FAQ — GPS Rotas & Dicas" },
       { property: "og:description", content: "Respostas para os problemas mais comuns." },
-      { property: "og:url", content: "/suporte" },
+      { property: "og:url", content: absoluteUrl("/suporte") },
     ],
-    links: [{ rel: "canonical", href: "/suporte" }],
+    links: [canonicalLink("/suporte")],
     scripts: [
+      breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Suporte", path: "/suporte" }]),
       {
         type: "application/ld+json",
         children: JSON.stringify({

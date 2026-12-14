@@ -6,6 +6,7 @@ import heroImg from "@/assets/guia-hero.jpg.asset.json";
 import guiaImg from "@/assets/guia-documentos.jpg.asset.json";
 import rotasImg from "@/assets/expedicao-sul.jpg.asset.json";
 import comunidadeImg from "@/assets/projeto-tracksource.png.asset.json";
+import { breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
 const ogImage = `https://gpsrotasedicas.com.br${heroImg.url}`;
 
@@ -30,8 +31,9 @@ export const Route = createFileRoute("/mototurismo")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: ogImage },
     ],
-    links: [{ rel: "canonical", href: "https://gpsrotasedicas.com.br/mototurismo" }],
+    links: [canonicalLink("/mototurismo")],
     scripts: [
+      breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Mototurismo", path: "/mototurismo" }]),
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -100,7 +102,7 @@ function MototurismoPage() {
             <MapPin className="h-3.5 w-3.5" /> Mototurismo
           </span>
           <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-extrabold text-white md:text-6xl">
-            A estrada começa onde o asfalto acaba
+            Mototurismo: roteiros, guia do viajante e comunidade
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-white/85 md:text-xl">
             Reunimos roteiros, guias, expedições e uma comunidade de motociclistas para quem vive sobre duas rodas.

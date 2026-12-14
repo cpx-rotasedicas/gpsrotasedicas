@@ -4,6 +4,19 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { posts } from "@/data/posts";
 import { SITE_ORIGIN } from "@/lib/siteOrigin";
+import { SITE_NAME, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+
+/** "10 de Maio, 2026" → "2026-05-10" (para o schema Article). */
+function postDateIso(date: string): string | null {
+  const months: Record<string, string> = {
+    janeiro: "01", fevereiro: "02", "março": "03", abril: "04", maio: "05",
+    junho: "06", julho: "07", agosto: "08", setembro: "09", outubro: "10",
+    novembro: "11", dezembro: "12",
+  };
+  const m = date.trim().toLowerCase().match(/^(\d{1,2}) de ([a-zç]+),? (\d{4})$/);
+  if (!m || !months[m[2]]) return null;
+  return `${m[3]}-${months[m[2]]}-${m[1].padStart(2, "0")}`;
+}
 
 export const Route = createFileRoute("/dicas/$slug")({
   loader: ({ params }) => {
@@ -15,7 +28,7 @@ export const Route = createFileRoute("/dicas/$slug")({
   },
   head: ({ params, loaderData }) => {
     const post = loaderData?.post;
-    const title = post ? `${post.title} — GPS Rotas` : "Artigo — GPS Rotas";
+    const title = post ? `${post.title} — ${SITE_NAME}` : `Artigo — ${SITE_NAME}`;
     const description = post?.description ?? "";
     const articleUrl = `${SITE_ORIGIN}/dicas/${encodeURIComponent(params.slug)}`;
     return {
@@ -28,6 +41,37 @@ export const Route = createFileRoute("/dicas/$slug")({
         { property: "og:type", content: "article" },
       ],
       links: [{ rel: "canonical", href: articleUrl }],
+      scripts: post
+        ? [
+            breadcrumbJsonLd([
+              { name: "Início", path: "/" },
+              { name: "Dicas e Tutoriais", path: "/dicas" },
+              { name: post.title, path: `/dicas/${post.slug}` },
+            ]),
+            {
+              type: "application/ld+json",
+              children: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Article",
+                headline: post.title,
+                description: post.description,
+                image: absoluteUrl(post.image),
+                articleSection: post.category,
+                inLanguage: "pt-BR",
+                mainEntityOfPage: articleUrl,
+                ...(postDateIso(post.date)
+                  ? { datePublished: postDateIso(post.date) }
+                  : {}),
+                author: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+                publisher: {
+                  "@type": "Organization",
+                  name: SITE_NAME,
+                  logo: { "@type": "ImageObject", url: absoluteUrl("/icon-512.png") },
+                },
+              }),
+            },
+          ]
+        : [],
     };
   },
   notFoundComponent: () => (

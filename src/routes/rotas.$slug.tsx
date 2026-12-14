@@ -1,5 +1,6 @@
 import { signRouteFile } from "@/lib/routeFiles.functions";
 import { getRouteShareMeta } from "@/lib/routeShare.functions";
+import { breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 import { PHOTO_MAX_MB, uploadRouteMedia, validateImage, validateVideo, validateYouTube, youTubeId } from "@/lib/routeMedia";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -100,7 +101,7 @@ export const Route = createFileRoute("/rotas/$slug")({
     const fallbackDescription = "Detalhes da rota GPX e comentários da comunidade.";
     const description =
       loaderData?.description?.replace(/\s+/g, " ").trim().slice(0, 200) || fallbackDescription;
-    const fullTitle = `${title} — GPS Rotas`;
+    const fullTitle = `${title} — GPS Rotas & Dicas`;
     return {
       meta: [
         { title: fullTitle },
@@ -117,6 +118,14 @@ export const Route = createFileRoute("/rotas/$slug")({
               { name: "twitter:image", content: loaderData.imageUrl },
             ]
           : []),
+      ],
+      links: [canonicalLink(`/rotas/${params.slug}`)],
+      scripts: [
+        breadcrumbJsonLd([
+          { name: "Início", path: "/" },
+          { name: "Rotas GPX", path: "/rotas" },
+          { name: title, path: `/rotas/${params.slug}` },
+        ]),
       ],
     };
   },

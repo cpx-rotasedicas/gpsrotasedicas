@@ -35,7 +35,7 @@ const SHARE_IMAGE_URL = `https://gpsrotasedicas.com.br${socialImage.url}`;
 export const Route = createFileRoute("/curso-off-road")({
   head: () => ({
     meta: [
-      { title: "Curso Off-Road — Kssim Off-Road Academy | Em breve" },
+      { title: "Curso Off-Road — Kssim Off-Road Academy | GPS Rotas & Dicas" },
       {
         name: "description",
         content:
