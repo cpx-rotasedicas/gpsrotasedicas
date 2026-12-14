@@ -275,6 +275,28 @@ function Index() {
         </div>
       </section>
 
+      {/* CHAMADA ROTAS GPX E KML */}
+      <section className="container mx-auto px-4 py-8 md:py-12">
+        <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-border bg-[image:var(--gradient-primary)] p-6 text-primary-foreground shadow-[var(--shadow-elegant)] md:flex-row md:items-center md:p-8">
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/15">
+              <RouteIcon aria-hidden="true" className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-lg font-bold md:text-xl">Rotas GPX e KML</p>
+              <p className="mt-1 text-sm text-primary-foreground/85">
+                Baixe roteiros prontos da comunidade para o seu GPS e celular, ou envie os seus.
+              </p>
+            </div>
+          </div>
+          <Button asChild size="lg" className="shrink-0 bg-accent text-accent-foreground hover:bg-accent/90">
+            <Link to="/rotas">
+              Explorar rotas <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
       {/* SOS MOTOCICLISTAS */}
       <section id="sos-motociclistas" className="scroll-mt-28 border-y border-border bg-card py-16 md:py-24">
         <div className="container mx-auto px-4">
