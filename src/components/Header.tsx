@@ -39,12 +39,8 @@ const nav: NavItem[] = [
   { to: "/sos-motociclistas", label: "SOS Motociclistas" },
   { to: "/curso-off-road", label: "Curso On/Off-Road" },
   {
-    to: "/#radares",
+    to: "/poi-radar",
     label: "Radares",
-    children: [
-      { to: "/#radares", label: "Radares" },
-      { to: "/poi-radar", label: "POI de Radar (grátis)" },
-    ],
   },
   {
     to: "/dicas",
