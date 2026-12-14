@@ -454,7 +454,7 @@ function RotasPage() {
             </Button>
           </div>
         ) : (
-          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             {filtered.map((r) => (
               <Card key={r.id} className="flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
                 <div className="relative">
@@ -483,7 +483,7 @@ function RotasPage() {
                     <VehicleIcon vehicle={(r.vehicle as Vehicle) ?? "moto"} className="h-4 w-4" />
                   </div>
                 </div>
-                <CardHeader className="pb-2 sm:pb-6">
+                <CardHeader className="pb-2 sm:pb-6 lg:p-3 xl:p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                       <RouteDateOrRegion slug={r.slug} region={r.region} />
@@ -508,7 +508,7 @@ function RotasPage() {
                       <Share2 className="h-4 w-4" />
                     </button>
                   </div>
-                  <CardTitle className="mt-2 text-base leading-snug break-words sm:text-lg md:text-xl">
+                  <CardTitle className="mt-2 text-base leading-snug break-words sm:text-lg md:text-xl lg:text-base xl:text-lg">
                     <Link to="/rotas/$slug" params={{ slug: r.slug }} className="hover:text-primary">
                       {r.title}
                     </Link>
