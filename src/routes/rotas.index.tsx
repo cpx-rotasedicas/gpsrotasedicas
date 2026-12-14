@@ -373,37 +373,37 @@ function RotasPage() {
     setOpenUpload(true);
   }
 
+  const communityActionClass = "flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl bg-white px-1 py-2 text-xs font-semibold text-slate-900 shadow-sm transition-colors hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-row sm:gap-2 sm:px-3 sm:text-sm";
+
   return (
     <>
       {/* COMMUNITY MINI-CTA */}
-      <section className="border-b border-border bg-secondary/30">
-        <div className="container mx-auto px-4 py-6">
-          <div className="mb-3 flex items-center justify-center gap-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            <Sparkles className="h-3.5 w-3.5" />
-            Comunidade ativa de viajantes
-          </div>
-          <div className="mx-auto grid max-w-2xl gap-2 sm:grid-cols-3">
-            <button
-              type="button"
-              onClick={openUploadIfAuth}
-              className="flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
-            >
-              <Upload className="h-4 w-4 text-primary" /> Envie
-            </button>
-            <button
-              type="button"
-              onClick={() => document.getElementById('lista-rotas')?.scrollIntoView({ behavior: 'smooth' })}
-              className="flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
-            >
-              <Download className="h-4 w-4 text-primary" /> Baixe
-            </button>
-            <button
-              type="button"
-              onClick={() => document.getElementById('lista-rotas')?.scrollIntoView({ behavior: 'smooth' })}
-              className="flex items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
-            >
-              <MessageSquare className="h-4 w-4 text-primary" /> Comente
-            </button>
+      <section className="border-b border-border py-4 sm:py-6" aria-labelledby="comunidade-rotas-titulo">
+        <div className="container mx-auto px-4">
+          <div className="rounded-2xl bg-[image:var(--gradient-primary)] px-4 py-5 text-white shadow-md sm:px-8 sm:py-7">
+            <div className="mb-4 flex items-center justify-center gap-2">
+              <Sparkles aria-hidden="true" className="h-5 w-5 shrink-0 text-white/90" />
+              <h2 id="comunidade-rotas-titulo" className="text-base font-bold sm:text-xl">Comunidade ativa de viajantes</h2>
+            </div>
+            <div className="mx-auto grid max-w-2xl grid-cols-3 gap-2 sm:gap-3">
+              <button type="button" className={communityActionClass} onClick={openUploadIfAuth}>
+                <Upload aria-hidden="true" className="h-4 w-4 shrink-0 text-blue-700 sm:h-5 sm:w-5" /> Envie
+              </button>
+              <button
+                type="button"
+                className={communityActionClass}
+                onClick={() => document.getElementById('lista-rotas')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                <Download aria-hidden="true" className="h-4 w-4 shrink-0 text-blue-700 sm:h-5 sm:w-5" /> Baixe
+              </button>
+              <button
+                type="button"
+                className={communityActionClass}
+                onClick={() => document.getElementById('lista-rotas')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                <MessageSquare aria-hidden="true" className="h-4 w-4 shrink-0 text-blue-700 sm:h-5 sm:w-5" /> Comente
+              </button>
+            </div>
           </div>
         </div>
       </section>
