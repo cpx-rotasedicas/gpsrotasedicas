@@ -3,27 +3,31 @@ import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { posts } from "@/data/posts";
+import { SITE_ORIGIN } from "@/lib/siteOrigin";
 
 export const Route = createFileRoute("/dicas/$slug")({
   loader: ({ params }) => {
     const post = posts.find((p) => p.slug === params.slug);
     if (!post) throw notFound();
-    return { post };
+    // The React icon in the catalog data is not serializable by SSR.
+    const { slug, title, description, image, category, date, readingTime, body } = post;
+    return { post: { slug, title, description, image, category, date, readingTime, body } };
   },
   head: ({ params, loaderData }) => {
     const post = loaderData?.post;
     const title = post ? `${post.title} — GPS Rotas` : "Artigo — GPS Rotas";
     const description = post?.description ?? "";
+    const articleUrl = `${SITE_ORIGIN}/dicas/${encodeURIComponent(params.slug)}`;
     return {
       meta: [
         { title },
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
-        { property: "og:url", content: `/dicas/${params.slug}` },
+        { property: "og:url", content: articleUrl },
         { property: "og:type", content: "article" },
       ],
-      links: [{ rel: "canonical", href: `/dicas/${params.slug}` }],
+      links: [{ rel: "canonical", href: articleUrl }],
     };
   },
   notFoundComponent: () => (
