@@ -42,6 +42,7 @@ import { useAuth } from "@/lib/useAuth";
 import { downloadRouteAs } from "@/lib/routeDownload";
 import { parseRouteFile, type GpxStats } from "@/lib/gpx";
 import { buildRouteShareText } from "@/lib/shareRouteText";
+import { RIDING_GROUP_INVITE_URL } from "@/lib/ridingGroupShare";
 import { normalizeLevel } from "@/lib/routeLevel";
 import { uploadRouteShareCard } from "@/lib/routeShareCard";
 import { StarRating } from "@/components/StarRating";
@@ -478,6 +479,18 @@ function RouteDetail() {
             Enviada por <strong>{route.author_name}</strong> em{" "}
             {new Date(route.created_at).toLocaleDateString("pt-BR")}
           </p>
+
+          <div className="mt-4 flex justify-center">
+            <Button
+              asChild
+              size="lg"
+              className="h-auto min-h-11 w-full whitespace-normal bg-[#40df91] px-4 py-2.5 text-center text-[#08291d] hover:bg-[#7cf0b9] sm:w-auto"
+            >
+              <a href={RIDING_GROUP_INVITE_URL} target="_blank" rel="noopener noreferrer">
+                <Users aria-hidden="true" className="h-4 w-4 shrink-0" /> Entrar no grupo do WhatsApp
+              </a>
+            </Button>
+          </div>
 
           {route.description && (
             <p className="mt-6 whitespace-pre-line text-foreground/90">{route.description}</p>
