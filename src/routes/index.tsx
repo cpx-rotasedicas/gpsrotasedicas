@@ -242,7 +242,7 @@ function Index() {
                 Seu próximo rolê começa aqui
               </h2>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">
-                Encontre gente que curte viajar de moto, troque arquivos GPX e descubra novas estradas para o fim de semana.
+                Encontre gente que curte viajar de moto, troque arquivos GPX e descubra novas estradas para o fim de semana. Você vai encontrar roteiros para o seu GPS e celular.
               </p>
               <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-100">
                 <li className="flex items-center gap-1.5"><RouteIcon aria-hidden="true" className="h-4 w-4 text-[#a6f3ce]" /> Rotas em GPX</li>
