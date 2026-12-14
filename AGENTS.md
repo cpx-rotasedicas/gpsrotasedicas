@@ -1,2 +1,3 @@
 - Centralize campaign sharing URLs and WhatsApp message formatting in `src/lib/*Share.ts` modules so social metadata and share controls stay consistent.
 - Keep course-interest writes in a validated public server function and reads behind authenticated role checks because contact details must never be public.
+- Keep `public/google14eeda2745df0120.html` unchanged and never delete it: it verifies the site in Google Search Console.
