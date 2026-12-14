@@ -1,4 +1,5 @@
 import { signRouteFile } from "@/lib/routeFiles.functions";
+import { RIDING_GROUP_INVITE_URL } from "@/lib/ridingGroupShare";
 import { getPublicRoutes } from "@/lib/publicData.functions";
 import { breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 import { PHOTO_MAX_MB, uploadRouteMedia, validateImage, validateVideo, validateYouTube } from "@/lib/routeMedia";
@@ -362,13 +363,20 @@ function RotasPage() {
                 e comente os roteiros na comunidade. Inclua os amigos que estiveram com você no roteiro.
               </p>
             </div>
-            <Button
-              size="lg"
-              className="bg-accent text-accent-foreground hover:bg-accent/90"
-              onClick={openUploadIfAuth}
-            >
-              <Upload className="mr-2 h-4 w-4" /> Enviar rota
-            </Button>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button
+                size="lg"
+                className="bg-accent text-accent-foreground hover:bg-accent/90"
+                onClick={openUploadIfAuth}
+              >
+                <Upload className="mr-2 h-4 w-4" /> Enviar rota
+              </Button>
+              <Button asChild size="lg" className="bg-[#40df91] text-[#08291d] hover:bg-[#7cf0b9]">
+                <a href={RIDING_GROUP_INVITE_URL} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className="mr-2 h-4 w-4" /> Entrar no grupo
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -384,48 +392,59 @@ function RotasPage() {
 
       {/* LIST */}
       <section id="lista-rotas" className="container mx-auto px-4 py-12">
-        <div className="mb-6 flex items-center gap-3">
-          <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+        <div className="mb-8 rounded-2xl border border-primary/30 bg-primary/5 p-4 shadow-sm ring-1 ring-primary/10 sm:p-6" aria-labelledby="busca-rotas-titulo">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 id="busca-rotas-titulo" className="text-lg font-bold text-foreground sm:text-xl">Encontre seu próximo roteiro</h2>
+            <p className="rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary" aria-live="polite">
+              {filtered.length} {filtered.length === 1 ? "rota" : "rotas"}
+            </p>
+          </div>
+          <label htmlFor="busca-rotas" className="mb-2 block text-sm font-semibold text-foreground">Buscar rotas</label>
+          <div className="relative">
+            <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-primary" />
             <Input
+              id="busca-rotas"
+              type="search"
               placeholder="Buscar por título, região..."
-              className="pl-9"
+              className="h-12 rounded-xl border-primary/35 bg-background pl-12 text-base focus-visible:ring-2 focus-visible:ring-primary"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-          <p className="text-sm text-muted-foreground">{filtered.length} rota(s)</p>
-        </div>
 
-        {/* Filtro por nível */}
-        <div className="mb-8 flex flex-wrap items-center gap-2">
-          <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Nível</span>
-          <button
-            type="button"
-            onClick={() => setLevel("todos")}
-            className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
-              level === "todos"
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border bg-card text-muted-foreground hover:border-primary/50"
-            }`}
-          >
-            Todos
-          </button>
-          {LEVEL_OPTIONS.map((l) => (
-            <button
-              key={l.value}
-              type="button"
-              title={l.hint}
-              onClick={() => setLevel(l.value)}
-              className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
-                level === l.value
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-muted-foreground hover:border-primary/50"
-              }`}
-            >
-              {l.value}
-            </button>
-          ))}
+          <fieldset className="mt-4 min-w-0">
+            <legend className="mb-2 text-sm font-semibold text-foreground">Filtrar por nível</legend>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                aria-pressed={level === "todos"}
+                onClick={() => setLevel("todos")}
+                className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                  level === "todos"
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-primary/30 bg-background text-foreground hover:bg-primary/10"
+                }`}
+              >
+                Todos
+              </button>
+              {LEVEL_OPTIONS.map((l) => (
+                <button
+                  key={l.value}
+                  type="button"
+                  title={l.hint}
+                  aria-pressed={level === l.value}
+                  onClick={() => setLevel(l.value)}
+                  className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    level === l.value
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-primary/30 bg-background text-foreground hover:bg-primary/10"
+                  }`}
+                >
+                  {l.value}
+                </button>
+              ))}
+            </div>
+          </fieldset>
         </div>
 
 
@@ -446,7 +465,7 @@ function RotasPage() {
             </Button>
           </div>
         ) : (
-          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             {filtered.map((r) => (
               <Card key={r.id} className="flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
                 <div className="relative">
@@ -475,7 +494,7 @@ function RotasPage() {
                     <VehicleIcon vehicle={(r.vehicle as Vehicle) ?? "moto"} className="h-4 w-4" />
                   </div>
                 </div>
-                <CardHeader className="pb-2 sm:pb-6">
+                <CardHeader className="pb-2 sm:pb-6 lg:p-3 xl:p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                       <RouteDateOrRegion slug={r.slug} region={r.region} />
@@ -500,7 +519,7 @@ function RotasPage() {
                       <Share2 className="h-4 w-4" />
                     </button>
                   </div>
-                  <CardTitle className="mt-2 text-base leading-snug break-words sm:text-lg md:text-xl">
+                  <CardTitle className="mt-2 text-base leading-snug break-words sm:text-lg md:text-xl lg:text-base xl:text-lg">
                     <Link to="/rotas/$slug" params={{ slug: r.slug }} className="hover:text-primary">
                       {r.title}
                     </Link>
