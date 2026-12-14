@@ -625,7 +625,7 @@ function RotasPage() {
                       params={{ slug: r.slug }}
                       className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary hover:bg-primary/20"
                     >
-                      <RouteIcon className="h-3 w-3" /> Ver rota
+                      <RouteIcon aria-hidden="true" className="h-3 w-3 shrink-0" /> Ver roteiro completo
                     </Link>
                     <button
                       type="button"
