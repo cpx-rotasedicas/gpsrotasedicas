@@ -1,4 +1,5 @@
 import { signRouteFile } from "@/lib/routeFiles.functions";
+import { RIDING_GROUP_INVITE_URL } from "@/lib/ridingGroupShare";
 import { getPublicRoutes } from "@/lib/publicData.functions";
 import { breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 import { PHOTO_MAX_MB, uploadRouteMedia, validateImage, validateVideo, validateYouTube } from "@/lib/routeMedia";
@@ -362,13 +363,20 @@ function RotasPage() {
                 e comente os roteiros na comunidade. Inclua os amigos que estiveram com você no roteiro.
               </p>
             </div>
-            <Button
-              size="lg"
-              className="bg-accent text-accent-foreground hover:bg-accent/90"
-              onClick={openUploadIfAuth}
-            >
-              <Upload className="mr-2 h-4 w-4" /> Enviar rota
-            </Button>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button
+                size="lg"
+                className="bg-accent text-accent-foreground hover:bg-accent/90"
+                onClick={openUploadIfAuth}
+              >
+                <Upload className="mr-2 h-4 w-4" /> Enviar rota
+              </Button>
+              <Button asChild size="lg" className="bg-[#40df91] text-[#08291d] hover:bg-[#7cf0b9]">
+                <a href={RIDING_GROUP_INVITE_URL} target="_blank" rel="noopener noreferrer">
+                  <WhatsAppIcon className="mr-2 h-4 w-4" /> Entrar no grupo
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
