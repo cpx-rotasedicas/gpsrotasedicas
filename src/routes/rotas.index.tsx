@@ -4,7 +4,7 @@ import { getPublicRoutes } from "@/lib/publicData.functions";
 import { breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 import { PHOTO_MAX_MB, uploadRouteMedia, validateImage, validateVideo, validateYouTube } from "@/lib/routeMedia";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Calendar,
   MapPin,
@@ -88,7 +88,7 @@ import garminMapPreview from "@/assets/garmin-map-preview.jpg";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
@@ -160,6 +160,57 @@ export const Route = createFileRoute("/rotas/")({
   },
   component: RotasPage,
 });
+
+function RouteSummary({ title, description }: { title: string; description: string | null }) {
+  const text = useRef<HTMLDivElement>(null);
+  const [hasMore, setHasMore] = useState(false);
+
+  useEffect(() => {
+    const el = text.current;
+    if (!el) return;
+    const measure = () => setHasMore(el.scrollHeight > el.clientHeight + 1);
+    const resize = new ResizeObserver(measure);
+    resize.observe(el);
+    document.fonts.addEventListener("loadingdone", measure);
+    measure();
+    return () => {
+      resize.disconnect();
+      document.fonts.removeEventListener("loadingdone", measure);
+    };
+  }, [description]);
+
+  return (
+    <div className="min-w-0" data-route-summary>
+      <CardDescription ref={text} className="h-[6.25rem] line-clamp-5 break-words whitespace-pre-line leading-5">
+        {description?.trim() || "Roteiro sem resumo."}
+      </CardDescription>
+      <div className="flex h-10 items-center">
+        {hasMore && description && (
+          <Dialog>
+            <DialogTrigger asChild>
+              <button
+                type="button"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                aria-label={`Ver mais: ${title}`}
+              >
+                Ver mais <span aria-hidden="true">→</span>
+              </button>
+            </DialogTrigger>
+            <DialogContent className="w-[calc(100%-2rem)] gap-3 rounded-xl">
+              <DialogHeader className="pr-6">
+                <p className="text-sm font-semibold text-primary">Resumo do roteiro</p>
+                <DialogTitle className="break-words leading-snug">{title}</DialogTitle>
+              </DialogHeader>
+              <DialogDescription className="max-h-[55dvh] overflow-y-auto whitespace-pre-wrap break-words pr-2 text-left leading-relaxed" tabIndex={0}>
+                {description}
+              </DialogDescription>
+            </DialogContent>
+          </Dialog>
+        )}
+      </div>
+    </div>
+  );
+}
 
 function RotasPage() {
   const { initialRoutes } = Route.useLoaderData();
@@ -465,7 +516,7 @@ function RotasPage() {
             </Button>
           </div>
         ) : (
-          <div className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+          <div className="grid auto-rows-fr gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
             {filtered.map((r) => (
               <Card key={r.id} className="flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
                 <div className="relative">
@@ -592,9 +643,7 @@ function RotasPage() {
                       <WhatsAppIcon className="h-3 w-3" /> Compartilhar
                     </button>
                   </div>
-                  {r.description && (
-                    <CardDescription className="hidden line-clamp-2 sm:block">{r.description}</CardDescription>
-                  )}
+                  <RouteSummary title={r.title} description={r.description} />
                   <div className="mt-1 flex flex-wrap gap-3 text-xs text-muted-foreground sm:hidden">
                     {r.distance_km != null && (
                       <span className="inline-flex items-center gap-1">
