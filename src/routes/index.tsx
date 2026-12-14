@@ -275,7 +275,7 @@ function Index() {
         </div>
       </section>
 
-      {/* CHAMADA ROTAS GPX E KML */}
+      {/* CHAMADA ROTAS GPS E CELULAR */}
       <section className="container mx-auto px-4 py-8 md:py-12">
         <div className="flex flex-col items-start justify-between gap-5 rounded-2xl border border-border bg-[image:var(--gradient-primary)] p-6 text-primary-foreground shadow-[var(--shadow-elegant)] md:flex-row md:items-center md:p-8">
           <div className="flex items-start gap-4">
@@ -283,7 +283,7 @@ function Index() {
               <RouteIcon aria-hidden="true" className="h-5 w-5" />
             </div>
             <div>
-              <p className="text-lg font-bold md:text-xl">Rotas GPX e KML</p>
+              <p className="text-lg font-bold md:text-xl">Rotas GPS e Celular</p>
               <p className="mt-1 text-sm text-primary-foreground/85">
                 Baixe roteiros prontos da comunidade para o seu GPS e celular, ou envie os seus.
               </p>
