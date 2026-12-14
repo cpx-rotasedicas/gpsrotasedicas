@@ -415,7 +415,7 @@ function Index() {
         <div className="grid items-center gap-10 md:grid-cols-2">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-accent">Comunidade</p>
-            <h2 className="mt-1 text-3xl font-bold md:text-4xl">Rotas GPX para o seu GPS</h2>
+            <h2 className="mt-1 text-3xl font-bold md:text-4xl">Rotas GPX para o seu GPSe celular</h2>
             <p className="mt-3 text-muted-foreground md:text-lg">
               Uma plataforma colaborativa inspirada no <strong>Wikiloc</strong> e no <strong>Strava</strong>:
               baixe rotas no formato <code>.gpx</code> para o seu Garmin, envie seus próprios trajetos
