@@ -161,7 +161,7 @@ export const Route = createFileRoute("/rotas/")({
   component: RotasPage,
 });
 
-function RouteSummary({ title, description }: { title: string; description: string | null }) {
+function RouteSummary({ title, description, slug }: { title: string; description: string | null; slug: string }) {
   const text = useRef<HTMLDivElement>(null);
   const [hasMore, setHasMore] = useState(false);
 
@@ -204,6 +204,13 @@ function RouteSummary({ title, description }: { title: string; description: stri
               <DialogDescription className="max-h-[55dvh] overflow-y-auto whitespace-pre-wrap break-words pr-2 text-left leading-relaxed" tabIndex={0}>
                 {description}
               </DialogDescription>
+              <DialogFooter>
+                <Button asChild>
+                  <Link to="/rotas/$slug" params={{ slug }}>
+                    Ver roteiro completo <span aria-hidden="true">→</span>
+                  </Link>
+                </Button>
+              </DialogFooter>
             </DialogContent>
           </Dialog>
         )}
@@ -643,7 +650,7 @@ function RotasPage() {
                       <WhatsAppIcon className="h-3 w-3" /> Compartilhar
                     </button>
                   </div>
-                  <RouteSummary title={r.title} description={r.description} />
+                  <RouteSummary title={r.title} description={r.description} slug={r.slug} />
                   <div className="mt-1 flex flex-wrap gap-3 text-xs text-muted-foreground sm:hidden">
                     {r.distance_km != null && (
                       <span className="inline-flex items-center gap-1">
