@@ -7,11 +7,12 @@ import expedicaoDarien from "@/assets/expedicao-darien.jpg.asset.json";
 import expedicaoCentral from "@/assets/expedicao-central.jpg.asset.json";
 import expedicaoCanada from "@/assets/expedicao-canada.jpg.asset.json";
 import expedicaoPdf from "@/assets/expedicao-pan-americana.pdf.asset.json";
+import { breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/expedicao")({
   head: () => ({
     meta: [
-      { title: "Expedição Pan-Americana Brasil–Canadá de Motocicleta — GPS Rotas e Dicas" },
+      { title: "Expedição Pan-Americana Brasil–Canadá de Motocicleta — GPS Rotas & Dicas" },
       {
         name: "description",
         content:
@@ -32,8 +33,9 @@ export const Route = createFileRoute("/expedicao")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: expedicaoBg.url },
     ],
-    links: [{ rel: "canonical", href: "https://gpsrotasedicas.com.br/expedicao" }],
+    links: [canonicalLink("/expedicao")],
     scripts: [
+      breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Expedição Pan-Americana", path: "/expedicao" }]),
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -46,11 +48,11 @@ export const Route = createFileRoute("/expedicao")({
           url: "https://gpsrotasedicas.com.br/expedicao",
           author: {
             "@type": "Organization",
-            name: "GPS Rotas e Dicas",
+            name: "GPS Rotas & Dicas",
           },
           publisher: {
             "@type": "Organization",
-            name: "GPS Rotas e Dicas",
+            name: "GPS Rotas & Dicas",
           },
         }),
       },

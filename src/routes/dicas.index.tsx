@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PostCard } from "@/components/PostCard";
 import { posts } from "@/data/posts";
+import { absoluteUrl, breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/dicas/")({
   head: () => ({
     meta: [
-      { title: "Blog — Dicas & Tutoriais para GPS Garmin" },
+      { title: "Blog — Dicas e Tutoriais para GPS Garmin | GPS Rotas & Dicas" },
       {
         name: "description",
         content:
@@ -16,9 +17,10 @@ export const Route = createFileRoute("/dicas/")({
         property: "og:description",
         content: "Conteúdo prático sobre GPS Garmin: manutenção, viagens e problemas comuns.",
       },
-      { property: "og:url", content: "/dicas" },
+      { property: "og:url", content: absoluteUrl("/dicas") },
     ],
-    links: [{ rel: "canonical", href: "/dicas" }],
+    links: [canonicalLink("/dicas")],
+    scripts: [breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Dicas e Tutoriais", path: "/dicas" }])],
   }),
   component: DicasPage,
 });

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { FileText, ShieldCheck, IdCard, Landmark, AlertTriangle, ArrowLeft } from "lucide-react";
 import { docSections, countryRules, docsLastReview } from "@/data/guia/documentos";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { absoluteUrl, breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/guia/documentos")({
   head: () => ({
@@ -19,7 +20,10 @@ export const Route = createFileRoute("/guia/documentos")({
       },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: absoluteUrl("/guia/documentos") },
     ],
+    links: [canonicalLink("/guia/documentos")],
+    scripts: [breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Guia do Viajante", path: "/guia" }, { name: "Documentos", path: "/guia/documentos" }])],
   }),
   component: DocumentosPage,
 });

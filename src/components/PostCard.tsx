@@ -30,7 +30,7 @@ export function PostCard({ post }: { post: Post }) {
           <Icon className="h-5 w-5" />
         </div>
       </div>
-      <h3 className="mt-4 text-base font-bold text-foreground">{post.title}</h3>
+      <h2 className="mt-4 text-base font-bold text-foreground">{post.title}</h2>
       <p className="mt-2 line-clamp-3 flex-1 text-sm text-muted-foreground">{post.description}</p>
       <div className="mt-4 flex items-center justify-between text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1">

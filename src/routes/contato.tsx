@@ -7,17 +7,19 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { models } from "@/data/models";
+import { absoluteUrl, breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/contato")({
   head: () => ({
     meta: [
-      { title: "Contato — GPS Rotas" },
-      { name: "description", content: "Fale com a equipe GPS Rotas: suporte técnico, dúvidas sobre mapas e modelos." },
-      { property: "og:title", content: "Contato — GPS Rotas" },
+      { title: "Contato — GPS Rotas & Dicas" },
+      { name: "description", content: "Fale com a equipe GPS Rotas & Dicas: suporte técnico, dúvidas sobre mapas e modelos." },
+      { property: "og:title", content: "Contato — GPS Rotas & Dicas" },
       { property: "og:description", content: "Entre em contato com nossa equipe." },
-      { property: "og:url", content: "/contato" },
+      { property: "og:url", content: absoluteUrl("/contato") },
     ],
-    links: [{ rel: "canonical", href: "/contato" }],
+    links: [canonicalLink("/contato")],
+    scripts: [breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Contato", path: "/contato" }])],
   }),
   component: ContatoPage,
 });

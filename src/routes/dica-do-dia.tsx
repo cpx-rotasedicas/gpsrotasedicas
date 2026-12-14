@@ -2,18 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CalendarDays, Lightbulb, ArrowLeft } from "lucide-react";
 import { dicaDoDia } from "@/data/dicaDoDia";
 import { Button } from "@/components/ui/button";
+import { canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/dica-do-dia")({
   head: () => ({
     meta: [
-      { title: `Dica do Dia — ${dicaDoDia.title}` },
+      { title: `Dica do Dia — ${dicaDoDia.title} | GPS Rotas & Dicas` },
       { name: "description", content: dicaDoDia.excerpt },
       { property: "og:title", content: `Dica do Dia — ${dicaDoDia.title}` },
       { property: "og:description", content: dicaDoDia.excerpt },
       { property: "og:type", content: "article" },
       { property: "og:url", content: "https://gpsrotasedicas.com.br/dica-do-dia" },
     ],
-    links: [{ rel: "canonical", href: "https://gpsrotasedicas.com.br/dica-do-dia" }],
+    links: [canonicalLink("/dica-do-dia")],
   }),
   component: DicaDoDiaPage,
 });

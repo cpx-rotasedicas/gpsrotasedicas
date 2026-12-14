@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MessageSquare } from "lucide-react";
+import { breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 import {
   Accordion,
   AccordionContent,
@@ -10,7 +11,7 @@ import {
 export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
-      { title: "FAQ — Roteiros, GPS e Motociclismo | GPS Rotas" },
+      { title: "FAQ — Roteiros, GPS e Motociclismo | GPS Rotas & Dicas" },
       {
         name: "description",
         content:
@@ -23,7 +24,22 @@ export const Route = createFileRoute("/faq")({
       },
       { property: "og:url", content: "https://gpsrotasedicas.com.br/faq" },
     ],
-    links: [{ rel: "canonical", href: "https://gpsrotasedicas.com.br/faq" }],
+    links: [canonicalLink("/faq")],
+    scripts: [
+      breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "FAQ", path: "/faq" }]),
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ_LIST.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }),
+      },
+    ],
   }),
   component: FaqPage,
 });

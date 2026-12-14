@@ -11,7 +11,7 @@ const IMAGE_URL = `https://www.gpsrotasedicas.com.br${sosShareImg.url}`;
 export const Route = createFileRoute("/sos-motociclistas")({
   head: () => ({
     meta: [
-      { title: "SOS Motociclistas — Rede de apoio nacional" },
+      { title: "SOS Motociclistas — Rede de apoio nacional | GPS Rotas & Dicas" },
       {
         name: "description",
         content: "Participe do S.O.S Motociclista BR, grupo de apoio para pedidos de socorro a motociclistas em qualquer cidade do Brasil.",

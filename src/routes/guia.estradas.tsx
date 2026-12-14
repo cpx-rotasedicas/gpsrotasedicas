@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CloudSun, ArrowLeft, Mountain, Construction, ExternalLink, LifeBuoy, AlertTriangle } from "lucide-react";
 import { andeanPasses, brazilRoads, sosContacts, estradasLastReview } from "@/data/guia/estradas";
 import { Badge } from "@/components/ui/badge";
+import { absoluteUrl, breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/guia/estradas")({
   head: () => ({
@@ -19,7 +20,10 @@ export const Route = createFileRoute("/guia/estradas")({
       },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: absoluteUrl("/guia/estradas") },
     ],
+    links: [canonicalLink("/guia/estradas")],
+    scripts: [breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Guia do Viajante", path: "/guia" }, { name: "Estradas", path: "/guia/estradas" }])],
   }),
   component: EstradasPage,
 });

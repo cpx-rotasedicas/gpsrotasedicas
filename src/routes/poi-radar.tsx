@@ -26,7 +26,7 @@ import {
   POI_RADAR_WHATSAPP_SHARE_URL,
 } from "@/lib/poiRadarShare";
 
-const TITLE = "POI de Radares grátis para membros — GPS Rotas Dicas";
+const TITLE = "POI de Radares grátis para membros — GPS Rotas & Dicas";
 const DESCRIPTION =
   "Baixe gratuitamente o arquivo POI com radares de todo o Brasil, incluindo trechos de Velocidade Média com aviso de início e fim da medição. Exclusivo para membros da comunidade.";
 const SHARE_TITLE = "POI de Radares do Brasil grátis para membros";
@@ -244,7 +244,7 @@ function PoiRadarPage() {
 
           {!user && !loading && (
             <p className="mt-5 text-center text-sm text-muted-foreground">
-              Cadastre-se grátis e faça parte da comunidade GPS Rotas para liberar o download — além
+              Cadastre-se grátis e faça parte da comunidade GPS Rotas & Dicas para liberar o download — além
               de enviar suas rotas GPX e comentar nos roteiros.
             </p>
           )}

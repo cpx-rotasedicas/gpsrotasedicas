@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { canonicalLink } from "@/lib/seo";
 import { useAuth } from "@/lib/useAuth";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -32,9 +33,9 @@ import {
 import { DISCLAIMER, formatDateBR, tripDuration, tripImage } from "@/data/grupo";
 
 export const Route = createFileRoute("/guia/rota-em-grupo/$id")({
-  head: () => ({
+  head: ({ params }) => ({
     meta: [
-      { title: "Viagem em grupo — Rota em Grupo | GPS Rotas e Dicas" },
+      { title: "Viagem em grupo — Rota em Grupo | GPS Rotas & Dicas" },
       {
         name: "description",
         content:
@@ -49,6 +50,7 @@ export const Route = createFileRoute("/guia/rota-em-grupo/$id")({
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [canonicalLink(`/guia/rota-em-grupo/${params.id}`)],
   }),
   component: TripDetailPage,
   errorComponent: ({ error }) => (
@@ -361,7 +363,7 @@ function TripDetailPage() {
               <Avatar>
                 <AvatarFallback>{initials(trip.organizer_name)}</AvatarFallback>
               </Avatar>
-              <span className="font-medium">{trip.organizer_name ?? "Equipe GPS Rotas e Dicas"}</span>
+              <span className="font-medium">{trip.organizer_name ?? "Equipe GPS Rotas & Dicas"}</span>
             </div>
 
             <div className="mt-5 flex items-center justify-between text-sm">

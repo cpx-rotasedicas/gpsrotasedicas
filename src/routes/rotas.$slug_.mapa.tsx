@@ -10,6 +10,7 @@ import { formatDuration, parseRouteFile, type GpxStats } from "@/lib/gpx";
 import { fetchRoutePois, type Poi } from "@/lib/overpassPois";
 import { buildRouteShareText } from "@/lib/shareRouteText";
 import { toast } from "sonner";
+import { canonicalLink } from "@/lib/seo";
 
 const RouteLeafletMap = lazy(() => import("@/components/route-map/RouteLeafletMap"));
 
@@ -44,6 +45,7 @@ export const Route = createFileRoute("/rotas/$slug_/mapa")({
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [canonicalLink(`/rotas/${params.slug}/mapa`)],
   }),
   component: RouteMapPage,
 });

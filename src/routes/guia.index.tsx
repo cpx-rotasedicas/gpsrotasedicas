@@ -7,8 +7,9 @@ import poisImg from "@/assets/guia-pois.jpg.asset.json";
 import checklistsImg from "@/assets/guia-checklists.jpg.asset.json";
 import estradasImg from "@/assets/guia-estradas.jpg.asset.json";
 import rotaEmGrupoImg from "@/assets/guia-rota-em-grupo.jpg";
+import { absoluteUrl, breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
-const ogImage = `https://gpsrotasedicas.lovable.app${heroImg.url}`;
+const ogImage = absoluteUrl(heroImg.url);
 
 export const Route = createFileRoute("/guia/")({
   head: () => ({
@@ -28,7 +29,10 @@ export const Route = createFileRoute("/guia/")({
       { property: "og:image", content: ogImage },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: ogImage },
+      { property: "og:url", content: absoluteUrl("/guia") },
     ],
+    links: [canonicalLink("/guia")],
+    scripts: [breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Guia do Viajante", path: "/guia" }])],
   }),
   component: GuiaIndex,
 });
@@ -87,7 +91,7 @@ function GuiaIndex() {
             <Compass className="h-3.5 w-3.5" /> Guia do Viajante
           </span>
           <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-extrabold text-white md:text-6xl">
-            Prepare a viagem antes de girar o acelerador
+            Guia do Viajante: documentos, POIs e estradas para viajar de moto
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-white/85 md:text-xl">
             Reunimos o que mais trava viajante na estrada: documentação de fronteira, pontos de apoio para

@@ -15,6 +15,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
+import { getPublicMembers } from "@/lib/publicData.functions";
+import { breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 
 type MemberRoute = {
   id: string;
@@ -39,21 +41,33 @@ type Member = {
 export const Route = createFileRoute("/comunidade")({
   head: () => ({
     meta: [
-      { title: "Comunidade GPS Rotas — Motociclistas e viajantes" },
+      { title: "Comunidade GPS Rotas & Dicas — Motociclistas e viajantes" },
       {
         name: "description",
         content:
-          "Conheça os membros da comunidade GPS Rotas: motociclistas e viajantes compartilhando rotas, dicas e experiências.",
+          "Conheça os membros da comunidade GPS Rotas & Dicas: motociclistas e viajantes compartilhando rotas, dicas e experiências.",
       },
     ],
-    links: [{ rel: "canonical", href: "/comunidade" }],
+    links: [canonicalLink("/comunidade")],
+    scripts: [breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Comunidade", path: "/comunidade" }])],
   }),
+  // SSR: tenta entregar a lista no HTML inicial. Hoje a policy RLS de
+  // `profiles` só libera SELECT para usuários autenticados, então para
+  // visitantes (e buscadores) a lista vem vazia — ver getPublicMembers.
+  loader: async () => {
+    try {
+      return { initialMembers: await getPublicMembers() };
+    } catch {
+      return { initialMembers: [] };
+    }
+  },
   component: ComunidadePage,
 });
 
 function ComunidadePage() {
-  const [members, setMembers] = useState<Member[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { initialMembers } = Route.useLoaderData();
+  const [members, setMembers] = useState<Member[]>(initialMembers);
+  const [loading, setLoading] = useState(initialMembers.length === 0);
   const [selected, setSelected] = useState<Member | null>(null);
   const [memberRoutes, setMemberRoutes] = useState<MemberRoute[]>([]);
   const [routesLoading, setRoutesLoading] = useState(false);
@@ -130,7 +144,7 @@ function ComunidadePage() {
       <header className="mb-8 max-w-2xl">
         <p className="text-sm font-semibold uppercase tracking-wider text-accent">Comunidade</p>
         <h1 className="mt-2 text-3xl font-bold md:text-4xl">
-          <Users className="mr-2 inline h-7 w-7" /> Membros do GPS Rotas
+          <Users className="mr-2 inline h-7 w-7" /> Membros do GPS Rotas & Dicas
         </h1>
         <p className="mt-2 text-muted-foreground">
           Motociclistas e viajantes que compartilham rotas GPX, dicas e experiências de estrada.
@@ -141,7 +155,7 @@ function ComunidadePage() {
       <section className="mb-10 overflow-hidden rounded-2xl border border-[var(--logo-light-blue)]/30 bg-gradient-to-br from-[var(--logo-light-blue)]/10 via-[var(--logo-light-blue)]/5 to-transparent p-6 md:p-8">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
-            <h2 className="text-xl font-bold md:text-2xl">Como funciona a comunidade GPS Rotas</h2>
+            <h2 className="text-xl font-bold md:text-2xl">Como funciona a comunidade GPS Rotas & Dicas</h2>
             <p className="mt-2 text-sm text-muted-foreground md:text-base">
               Aqui motociclistas, ciclistas e viajantes trocam <strong>rotas GPX</strong>, dicas de estrada e experiências.
               Cada membro pode enviar seus próprios trajetos, comentar, avaliar e baixar rotas testadas por outros.

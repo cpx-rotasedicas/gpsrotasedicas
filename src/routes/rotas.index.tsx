@@ -1,4 +1,6 @@
 import { signRouteFile } from "@/lib/routeFiles.functions";
+import { getPublicRoutes } from "@/lib/publicData.functions";
+import { breadcrumbJsonLd, canonicalLink } from "@/lib/seo";
 import { PHOTO_MAX_MB, uploadRouteMedia, validateImage, validateVideo, validateYouTube } from "@/lib/routeMedia";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -137,31 +139,41 @@ type RouteWithImage = RouteRow & {
 export const Route = createFileRoute("/rotas/")({
   head: () => ({
     meta: [
-      { title: "Rotas GPX — Baixe, compartilhe e comente roteiros para GPS" },
+      { title: "Rotas GPX — Baixe, compartilhe e comente roteiros para GPS | GPS Rotas & Dicas" },
       {
         name: "description",
         content:
           "Comunidade de rotas GPX para motociclistas e viajantes. Baixe arquivos para o seu Garmin, envie suas próprias rotas e deixe comentários.",
       },
     ],
-    links: [{ rel: "canonical", href: "/rotas" }],
+    links: [canonicalLink("/rotas")],
+    scripts: [breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "Rotas GPX", path: "/rotas" }])],
   }),
+  // SSR: a lista já vem no HTML inicial (SEO, sem "Carregando…").
+  loader: async () => {
+    try {
+      return { initialRoutes: await getPublicRoutes() };
+    } catch {
+      return { initialRoutes: [] };
+    }
+  },
   component: RotasPage,
 });
 
 function RotasPage() {
+  const { initialRoutes } = Route.useLoaderData();
   const navigate = useNavigate();
   const { user, signInGoogle } = useAuth();
-  const [routes, setRoutes] = useState<RouteWithImage[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [routes, setRoutes] = useState<RouteWithImage[]>(initialRoutes);
+  const [loading, setLoading] = useState(initialRoutes.length === 0);
   const [query, setQuery] = useState("");
   const [openUpload, setOpenUpload] = useState(false);
   const [lightbox, setLightbox] = useState<{ url: string; title: string } | null>(null);
   const [level, setLevel] = useState<RouteLevel | "todos">("todos");
 
 
-  async function load() {
-    setLoading(true);
+  async function load(showLoading = true) {
+    if (showLoading) setLoading(true);
     const [routesRes, ratingsRes] = await Promise.all([
       supabase
         .from("routes")
@@ -211,7 +223,10 @@ function RotasPage() {
 
 
   useEffect(() => {
-    void load();
+    // Atualiza em segundo plano (URLs assinadas das imagens) sem esconder
+    // a lista que já veio do servidor.
+    void load(initialRoutes.length === 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const filtered = routes.filter((r) => {
@@ -343,8 +358,8 @@ function RotasPage() {
               <p className="text-sm font-semibold uppercase tracking-wider text-accent">Comunidade</p>
               <h1 className="mt-2 text-3xl font-bold md:text-5xl">Rotas GPX</h1>
               <p className="mt-3 text-muted-foreground md:text-lg">
-                <strong>Visualize ROTAS INCRÍVEIS.</strong> Baixe rotas no formato <strong>.gpx</strong>&nbsp;ou klm, envie seus próprios trajetos
-                e comente os roteiros na comunidade. Inclua os amigos que estiveram com vc no roteiro.
+                <strong>Visualize ROTAS INCRÍVEIS.</strong> Baixe rotas no formato <strong>.gpx</strong>&nbsp;ou .kml, envie seus próprios trajetos
+                e comente os roteiros na comunidade. Inclua os amigos que estiveram com você no roteiro.
               </p>
             </div>
             <Button

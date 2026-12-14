@@ -12,32 +12,48 @@ import ridingOnRoadImage from "@/assets/big-trail-rodovias.jpg";
 import { SOS_WHATSAPP_SHARE_URL } from "@/lib/sosShare";
 import { RIDING_GROUP_INVITE_URL } from "@/lib/ridingGroupShare";
 import { NewRouteBanner } from "@/components/NewRouteBanner";
+import { SITE_NAME, absoluteUrl, canonicalLink } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "GPS Rotas Dicas Atualizações — Mapas Garmin e tutoriais" },
+      { title: `${SITE_NAME} — Mapas Garmin e tutoriais` },
       {
         name: "description",
         content:
           "Mapas Garmin atualizados para América do Sul, Central, Norte e Europa, blog com dicas e suporte para Navigator V, VI, Zumo XT e mais.",
       },
-      { property: "og:title", content: "GPS Rotas Dicas Atualizações — Mapas Garmin e tutoriais" },
+      { property: "og:title", content: `${SITE_NAME} — Mapas Garmin e tutoriais` },
       {
         property: "og:description",
         content: "Mapas Garmin atualizados para América do Sul, Central, Norte e Europa, blog com dicas e suporte para Navigator V, VI, Zumo XT e mais.",
       },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: absoluteUrl("/") },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [canonicalLink("/")],
     scripts: [
       {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "GPS Rotas Dicas Atualizações",
-          description: "Mapas e suporte para GPS Garmin.",
+          "@graph": [
+            {
+              "@type": "Organization",
+              "@id": `${absoluteUrl("/")}#organization`,
+              name: SITE_NAME,
+              url: absoluteUrl("/"),
+              logo: absoluteUrl("/icon-512.png"),
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${absoluteUrl("/")}#website`,
+              name: SITE_NAME,
+              description: "Mapas e suporte para GPS Garmin.",
+              url: absoluteUrl("/"),
+              inLanguage: "pt-BR",
+              publisher: { "@id": `${absoluteUrl("/")}#organization` },
+            },
+          ],
         }),
       },
     ],
