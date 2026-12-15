@@ -14,7 +14,7 @@ export function PostCard({ post }: { post: Post }) {
       <div className="relative aspect-[16/9] overflow-hidden bg-muted">
         <img
           src={post.image}
-          alt={post.title}
+          alt={post.imageAlt ?? post.title}
           loading="lazy"
           width={1280}
           height={720}

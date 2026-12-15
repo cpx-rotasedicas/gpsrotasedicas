@@ -1,6 +1,7 @@
 import { Snowflake, Wrench, MapPlus, Settings2, Smartphone, Bike, Layers } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import ghostTouchImg from "@/assets/blog/ghost-touch.jpg";
+import ghostTouchImg from "@/assets/blog/ghost-touch-bmw-navigator.jpg";
+import ghostTouchVideoPoster from "@/assets/blog/ghost-touch-video-poster.jpg";
 import climaFrioImg from "@/assets/blog/clima-frio.jpg";
 import manutencaoImg from "@/assets/blog/manutencao.jpg";
 import mapasInstalarImg from "@/assets/blog/mapas-instalar.jpg";
@@ -15,6 +16,8 @@ export type Post = {
   description: string;
   icon: LucideIcon;
   image: string;
+  imageAlt?: string;
+  video?: { id: string; title: string; description: string; poster: string };
   category: string;
   date: string;
   readingTime: string;
@@ -56,6 +59,13 @@ export const posts: Post[] = [
   {
     slug: "ghost-touch-garmin",
     image: ghostTouchImg,
+    imageAlt: "GPS BMW Motorrad Navigator V com a tela de mapa ligada.",
+    video: {
+      id: "5LafC1-fOSQ",
+      title: "efeito fantasma nos GPS BMW Navigator",
+      description: "Sobre os modelos BMW Navigator 5 e 6.",
+      poster: ghostTouchVideoPoster,
+    },
     title: "Ghost Touch no Garmin: por que encaminhar para a Garmin",
     description:
       "O famoso 'toque fantasma' é falha de hardware da tela LCD. Veja por que a troca deve ser feita pela Garmin oficial.",

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { posts } from "@/data/posts";
+import { ArticleVideo } from "@/components/ArticleVideo";
 import { ArticleShareButton } from "@/components/ArticleShareButton";
 import { articleShareUrl } from "@/lib/articleShare";
 import { SITE_NAME, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
@@ -24,8 +25,8 @@ export const Route = createFileRoute("/dicas/$slug")({
     const post = posts.find((p) => p.slug === params.slug);
     if (!post) throw notFound();
     // The React icon in the catalog data is not serializable by SSR.
-    const { slug, title, description, image, category, date, readingTime, body } = post;
-    return { post: { slug, title, description, image, category, date, readingTime, body } };
+    const { slug, title, description, image, imageAlt, category, date, readingTime, body, video } = post;
+    return { post: { slug, title, description, image, imageAlt, category, date, readingTime, body, video } };
   },
   head: ({ params, loaderData }) => {
     const post = loaderData?.post;
@@ -131,11 +132,12 @@ function PostPage() {
       <article className="container mx-auto max-w-3xl px-4 py-12">
         <img
           src={post.image}
-          alt={post.title}
+          alt={post.imageAlt ?? post.title}
           width={1280}
           height={720}
           className="mb-8 aspect-[16/9] w-full rounded-xl object-cover shadow-[var(--shadow-card)]"
         />
+        {post.video && <ArticleVideo video={post.video} />}
         <div
           className="article-body"
           dangerouslySetInnerHTML={{ __html: post.body }}
