@@ -7,6 +7,7 @@ import mapasInstalarImg from "@/assets/blog/mapas-instalar.jpg";
 import viagemLongaImg from "@/assets/blog/viagem-longa.jpg";
 import mapasComparativoImg from "@/assets/blog/mapas-comparativo.jpg";
 import motoViagemImg from "@/assets/blog/moto-viagem.jpg";
+import gpsCarPlayImg from "@/assets/blog/gps-carplay-diagonal.jpg";
 
 export type Post = {
   slug: string;
@@ -24,7 +25,7 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: "gps-x-carplay-na-moto",
-    image: motoViagemImg,
+    image: gpsCarPlayImg,
     title: "GPS x CarPlay na moto: qual faz mais sentido para o seu rolê?",
     description:
       "Entenda o que funciona sem internet, como seguir um arquivo GPX e o que conferir antes de pegar a estrada.",
