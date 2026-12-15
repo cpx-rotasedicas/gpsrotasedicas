@@ -17,6 +17,7 @@ export type Post = {
   icon: LucideIcon;
   image: string;
   imageAlt?: string;
+  hideArticleImage?: boolean;
   video?: { id: string; title: string; description: string; poster: string };
   category: string;
   date: string;
@@ -58,6 +59,7 @@ export const posts: Post[] = [
   },
   {
     slug: "ghost-touch-garmin",
+    hideArticleImage: true,
     image: ghostTouchImg,
     imageAlt: "GPS BMW Motorrad Navigator V com a tela de mapa ligada.",
     video: {
