@@ -11,3 +11,5 @@
 - [x] Incluir box de longas viagens de big-trail por rodovias
 - [x] Corrigir o nome no cartaz da página do curso para Kssim
 - [x] Botão "Atualizar meu GPS" com fundo verde e texto branco
+- [x] Mover o botão do grupo do WhatsApp e conferir em computador e celular
+- [x] Aplicar a imagem enviada ao favicon e conferir as referências e legibilidade

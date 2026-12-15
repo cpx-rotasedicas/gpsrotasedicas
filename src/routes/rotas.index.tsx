@@ -408,6 +408,13 @@ function RotasPage() {
         </div>
       </section>
 
+      <div className="container mx-auto flex justify-center px-4 py-4">
+        <Button asChild size="sm" className="bg-success text-success-foreground hover:bg-success/90">
+          <a href={RIDING_GROUP_INVITE_URL} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon className="mr-2 h-4 w-4" /> Entrar no grupo do WhatsApp
+          </a>
+        </Button>
+      </div>
 
       {/* HERO */}
       <section className="border-b border-border bg-secondary/40">
@@ -428,11 +435,6 @@ function RotasPage() {
                 onClick={openUploadIfAuth}
               >
                 <Upload className="mr-2 h-4 w-4" /> Enviar rota
-              </Button>
-              <Button asChild size="lg" className="bg-[#40df91] text-[#08291d] hover:bg-[#7cf0b9]">
-                <a href={RIDING_GROUP_INVITE_URL} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon className="mr-2 h-4 w-4" /> Entrar no grupo
-                </a>
               </Button>
             </div>
           </div>
