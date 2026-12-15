@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { posts } from "@/data/posts";
-import { SITE_ORIGIN } from "@/lib/siteOrigin";
+import { ArticleShareButton } from "@/components/ArticleShareButton";
+import { articleShareUrl } from "@/lib/articleShare";
 import { SITE_NAME, absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 
 /** "10 de Maio, 2026" → "2026-05-10" (para o schema Article). */
@@ -30,7 +31,8 @@ export const Route = createFileRoute("/dicas/$slug")({
     const post = loaderData?.post;
     const title = post ? `${post.title} — ${SITE_NAME}` : `Artigo — ${SITE_NAME}`;
     const description = post?.description ?? "";
-    const articleUrl = `${SITE_ORIGIN}/dicas/${encodeURIComponent(params.slug)}`;
+    const articleUrl = articleShareUrl(params.slug);
+    const imageUrl = post ? absoluteUrl(post.image) : null;
     return {
       meta: [
         { title },
@@ -39,6 +41,10 @@ export const Route = createFileRoute("/dicas/$slug")({
         { property: "og:description", content: description },
         { property: "og:url", content: articleUrl },
         { property: "og:type", content: "article" },
+        ...(imageUrl ? [{ property: "og:image", content: imageUrl }] : []),
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        ...(imageUrl ? [{ name: "twitter:image", content: imageUrl }] : []),
       ],
       links: [{ rel: "canonical", href: articleUrl }],
       scripts: post
@@ -118,6 +124,7 @@ function PostPage() {
               <Clock className="h-4 w-4" /> {post.readingTime} de leitura
             </span>
           </div>
+          <ArticleShareButton slug={post.slug} title={post.title} />
         </div>
       </section>
 

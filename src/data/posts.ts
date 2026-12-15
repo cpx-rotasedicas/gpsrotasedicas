@@ -23,6 +23,36 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "gps-x-carplay-na-moto",
+    image: motoViagemImg,
+    title: "GPS x CarPlay na moto: qual faz mais sentido para o seu rolê?",
+    description:
+      "Entenda o que funciona sem internet, como seguir um arquivo GPX e o que conferir antes de pegar a estrada.",
+    icon: Smartphone,
+    category: "Viagem",
+    date: "15 de Dezembro, 2026",
+    readingTime: "3 min",
+    body: `
+      <p>Uma coisa é pedir o caminho até um posto. Outra é seguir aquele traçado de terra que o grupo mandou. Os dois podem aparecer numa tela no guidão, mas a escolha depende do caminho que você precisa fazer e de quanto quer depender do celular.</p>
+      <h2>GPS dedicado e CarPlay: qual é a diferença?</h2>
+      <p>O <strong>GPS dedicado</strong>, como o Garmin zūmo, tem receptor e mapas no próprio aparelho. Com os mapas da região instalados, você navega mesmo com o celular desligado. Se a ideia é seguir um arquivo GPX, confira se o modelo importa e exibe o traçado do jeito que você quer.</p>
+      <p>O <strong>Apple CarPlay</strong> leva apps compatíveis do iPhone para a tela da moto. A conexão pode ser por cabo ou sem fio, conforme o equipamento. CarPlay não significa que a tela tenha navegação própria: se o iPhone descarregar ou perder a conexão com a tela, o app deixa de aparecer nela. Alguns aparelhos têm navegação própria à parte; confira o modelo antes de comprar.</p>
+      <h2>Sem sinal, ainda dá para navegar?</h2>
+      <p>Sim, desde que você se prepare. No <strong>Mapas da Apple</strong> e no <strong>Google Maps</strong>, baixe antes a área que cobre o caminho inteiro, incluindo possíveis desvios. A disponibilidade varia conforme a região, e dados ao vivo, como trânsito, podem ficar indisponíveis. O melhor teste é desligar os dados móveis com a moto parada, manter a conexão da tela e conferir se o app ainda mostra o mapa e inicia a navegação.</p>
+      <h2>E para seguir uma rota GPX?</h2>
+      <p>Se um amigo mandou um GPX para o passeio, <strong>mandar o app direto ao destino não reproduz o traçado</strong>. Ele pode sugerir outro caminho. No GPS dedicado, importe o arquivo se o modelo for compatível. No CarPlay, importe no iPhone usando um app que abra GPX e <strong>mostre o traçado também na tela da moto</strong>. Confira o sentido do percurso, as entradas de terra e o que acontece se você sair da linha. Alguns apps e aparelhos podem recalcular o caminho, em vez de manter o traçado original.</p>
+      <h2>O que vale mais a pena em cada tipo de passeio?</h2>
+      <ul>
+      <li><strong>Cidade e estrada asfaltada:</strong> CarPlay é prático se você já usa os apps do iPhone e quer buscar destinos ou paradas pelo caminho.</li>
+      <li><strong>Estrada de terra, região remota ou viagem de vários dias:</strong> se sua prioridade é seguir um traçado sem depender do telefone, prefira um GPS dedicado com mapas da região e suporte a GPX. O CarPlay também pode atender, desde que você teste o app, o traçado offline e a alimentação do iPhone antes de sair.</li>
+      </ul>
+      <h2>Antes de sair</h2>
+      <p>Baixe os mapas, abra o GPX no aparelho que vai usar e confira a cobertura até o destino. Teste a leitura da tela ao sol, o toque com luvas e a alimentação. Salve os pontos de parada e tenha o roteiro em outro aparelho se estiver indo para um trecho isolado. Para mexer na tela ou mudar a rota, pare em segurança.</p>
+      <p>Quer testar? Escolha um roteiro em <a href="/rotas">Rotas GPX</a> e confira como ele aparece no seu equipamento antes do passeio.</p>
+      <p><strong>Para consultar:</strong> <a href="https://support.apple.com/pt-br/108415">Apple: configurar o CarPlay</a>, <a href="https://support.apple.com/pt-br/105084">Apple: mapas offline</a>, <a href="https://support.google.com/maps/answer/6291838?co=GENIE.Platform%3DiOS&amp;hl=pt-BR">Google Maps: baixar mapas</a>, <a href="https://www8.garmin.com/manuals/webhelp/GUID-7E13E879-D2C7-4B0C-9E63-CD693B2E7042/ES-XM/GUID-CACE2D6E-A614-4AB9-9924-35BAFDE21913.html">Garmin zūmo XT2: transferir arquivos GPX</a>.</p>
+    `,
+  },
+  {
     slug: "ghost-touch-garmin",
     image: ghostTouchImg,
     title: "Ghost Touch no Garmin: por que encaminhar para a Garmin",
