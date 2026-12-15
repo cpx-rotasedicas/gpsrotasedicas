@@ -25,8 +25,8 @@ export const Route = createFileRoute("/dicas/$slug")({
     const post = posts.find((p) => p.slug === params.slug);
     if (!post) throw notFound();
     // The React icon in the catalog data is not serializable by SSR.
-    const { slug, title, description, image, imageAlt, category, date, readingTime, body, video } = post;
-    return { post: { slug, title, description, image, imageAlt, category, date, readingTime, body, video } };
+    const { slug, title, description, image, imageAlt, hideArticleImage, category, date, readingTime, body, video } = post;
+    return { post: { slug, title, description, image, imageAlt, hideArticleImage, category, date, readingTime, body, video } };
   },
   head: ({ params, loaderData }) => {
     const post = loaderData?.post;
@@ -130,13 +130,15 @@ function PostPage() {
       </section>
 
       <article className="container mx-auto max-w-3xl px-4 py-12">
-        <img
-          src={post.image}
-          alt={post.imageAlt ?? post.title}
-          width={1280}
-          height={720}
-          className="mb-8 aspect-[16/9] w-full rounded-xl object-cover shadow-[var(--shadow-card)]"
-        />
+        {!post.hideArticleImage && (
+          <img
+            src={post.image}
+            alt={post.imageAlt ?? post.title}
+            width={1280}
+            height={720}
+            className="mb-8 aspect-[16/9] w-full rounded-xl object-cover shadow-[var(--shadow-card)]"
+          />
+        )}
         {post.video && <ArticleVideo video={post.video} />}
         <div
           className="article-body"
