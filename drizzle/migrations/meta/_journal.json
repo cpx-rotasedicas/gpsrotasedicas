@@ -43,6 +43,13 @@
       "when": 1796727792114,
       "tag": "0005_restrict_trips_select",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797768549547,
+      "tag": "0006_restrict_trip_stops_read",
+      "breakpoints": true
     }
   ]
 }
