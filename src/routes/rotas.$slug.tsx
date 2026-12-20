@@ -754,8 +754,8 @@ function CommentForm({ routeId, onSent }: { routeId: string; onSent: () => void 
           rows={3}
         />
       </div>
-      <Button type="submit" disabled={sending}>
-        {sending ? "Enviando..." : "Comentar"}
+      <Button type="submit" size="lg" disabled={sending} className="w-full text-base font-semibold sm:w-auto">
+        {sending ? "Enviando..." : "Enviar comentário"}
       </Button>
     </form>
   );

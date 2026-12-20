@@ -26,6 +26,7 @@ const navGroup2 = [
   { to: "/faq", label: "FAQ", icon: HelpCircle },
   { to: "/suporte", label: "Suporte", icon: Lightbulb },
   { to: "/contato", label: "Contato", icon: MessageSquare },
+  { to: "/curso-off-road", label: "Curso On/Off-Road", icon: Compass },
 ];
 
 function NavLink({ to, label, icon: Icon }: { to: string; label: string; icon: typeof Home }) {

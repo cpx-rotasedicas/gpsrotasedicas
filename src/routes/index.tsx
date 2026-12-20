@@ -155,6 +155,62 @@ function Index() {
           </div>
         </section>
 
+        <div className="bg-background">
+          <section
+            id="grupo-whatsapp"
+            aria-labelledby="grupo-whatsapp-titulo"
+            className="scroll-mt-28 bg-secondary/35 py-8 md:py-14"
+          >
+            <div className="container mx-auto px-4">
+              <div className="grid overflow-hidden rounded-3xl bg-[#10283a] text-white shadow-[var(--shadow-elegant)] lg:grid-cols-[1.02fr_1fr]">
+                <div className="grid grid-cols-2 gap-0.5 overflow-hidden bg-[#25455a] lg:order-last">
+                  {[
+                    { label: "ON ROAD", image: ridingOnRoadImage, alt: "Motociclista em rodovia asfaltada", position: "46% 54%" },
+                    { label: "OFF ROAD", image: ridingOffRoadImage, alt: "Motociclistas em uma estrada de terra na serra", position: "42% 53%" },
+                  ].map(({ label, image, alt, position }) => (
+                    <figure key={label} className="relative min-h-48 overflow-hidden sm:min-h-64 lg:min-h-full">
+                      <img
+                        src={image}
+                        alt={alt}
+                        width={1536}
+                        height={1024}
+                        loading="lazy"
+                        style={{ objectPosition: position }}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#10283a] to-transparent" />
+                      <figcaption className="absolute bottom-3 left-3 rounded-full bg-[#10283a] px-3 py-1 text-[11px] font-bold tracking-wider text-white sm:bottom-5 sm:left-5 sm:text-xs">
+                        {label}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+                <div className="px-5 py-7 sm:px-9 sm:py-9 lg:px-11 lg:py-12">
+                  <p className="inline-flex items-center gap-2 rounded-full border border-[#83edba]/35 bg-[#83edba]/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#a6f3ce]">
+                    <Users aria-hidden="true" className="h-3.5 w-3.5" /> Grupo GPS Rotas &amp; Dicas
+                  </p>
+                  <h2 id="grupo-whatsapp-titulo" className="mt-4 max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+                    Seu próximo rolê começa aqui
+                  </h2>
+                  <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">
+                    Encontre gente que curte viajar de moto, troque arquivos GPX e descubra novas estradas para o fim de semana. Você vai encontrar roteiros para o seu GPS e celular.
+                  </p>
+                  <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-100">
+                    <li className="flex items-center gap-1.5"><RouteIcon aria-hidden="true" className="h-4 w-4 text-[#a6f3ce]" /> Rotas em GPX</li>
+                    <li className="flex items-center gap-1.5"><Compass aria-hidden="true" className="h-4 w-4 text-[#a6f3ce]" /> Dicas de viagem</li>
+                    <li className="flex items-center gap-1.5"><Users aria-hidden="true" className="h-4 w-4 text-[#a6f3ce]" /> Companhia para rodar</li>
+                  </ul>
+                  <Button asChild size="lg" className="mt-7 h-auto min-h-12 w-full gap-2 whitespace-normal bg-[#40df91] px-3 py-3 text-[#08291d] hover:bg-[#7cf0b9] focus-visible:ring-white sm:w-fit sm:px-5">
+                    <a href={RIDING_GROUP_INVITE_URL} target="_blank" rel="noopener noreferrer">
+                      <MessageSquare aria-hidden="true" className="h-5 w-5 shrink-0" /> Entrar no grupo do WhatsApp <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
         {/* GUIA DO VIAJANTE DESTAQUE — dentro do parallax */}
         <section className="relative border-t border-white/15 py-20 md:py-28">
           <div className="container mx-auto px-4">
@@ -220,60 +276,6 @@ function Index() {
           </div>
         </section>
       </div>
-
-      <section
-        id="grupo-whatsapp"
-        aria-labelledby="grupo-whatsapp-titulo"
-        className="scroll-mt-28 bg-secondary/35 py-8 md:py-14"
-      >
-        <div className="container mx-auto px-4">
-          <div className="grid overflow-hidden rounded-3xl bg-[#10283a] text-white shadow-[var(--shadow-elegant)] lg:grid-cols-[1.02fr_1fr]">
-            <div className="grid grid-cols-2 gap-0.5 overflow-hidden bg-[#25455a] lg:order-last">
-              {[
-                { label: "ON ROAD", image: ridingOnRoadImage, alt: "Motociclista em rodovia asfaltada", position: "46% 54%" },
-                { label: "OFF ROAD", image: ridingOffRoadImage, alt: "Motociclistas em uma estrada de terra na serra", position: "42% 53%" },
-              ].map(({ label, image, alt, position }) => (
-                <figure key={label} className="relative min-h-48 overflow-hidden sm:min-h-64 lg:min-h-full">
-                  <img
-                    src={image}
-                    alt={alt}
-                    width={1536}
-                    height={1024}
-                    loading="lazy"
-                    style={{ objectPosition: position }}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                  <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#10283a] to-transparent" />
-                  <figcaption className="absolute bottom-3 left-3 rounded-full bg-[#10283a] px-3 py-1 text-[11px] font-bold tracking-wider text-white sm:bottom-5 sm:left-5 sm:text-xs">
-                    {label}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            <div className="px-5 py-7 sm:px-9 sm:py-9 lg:px-11 lg:py-12">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#83edba]/35 bg-[#83edba]/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-[#a6f3ce]">
-                <Users aria-hidden="true" className="h-3.5 w-3.5" /> Grupo GPS Rotas &amp; Dicas
-              </p>
-              <h2 id="grupo-whatsapp-titulo" className="mt-4 max-w-xl text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-                Seu próximo rolê começa aqui
-              </h2>
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">
-                Encontre gente que curte viajar de moto, troque arquivos GPX e descubra novas estradas para o fim de semana. Você vai encontrar roteiros para o seu GPS e celular.
-              </p>
-              <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-slate-100">
-                <li className="flex items-center gap-1.5"><RouteIcon aria-hidden="true" className="h-4 w-4 text-[#a6f3ce]" /> Rotas em GPX</li>
-                <li className="flex items-center gap-1.5"><Compass aria-hidden="true" className="h-4 w-4 text-[#a6f3ce]" /> Dicas de viagem</li>
-                <li className="flex items-center gap-1.5"><Users aria-hidden="true" className="h-4 w-4 text-[#a6f3ce]" /> Companhia para rodar</li>
-              </ul>
-              <Button asChild size="lg" className="mt-7 h-auto min-h-12 w-full gap-2 whitespace-normal bg-[#40df91] px-3 py-3 text-[#08291d] hover:bg-[#7cf0b9] focus-visible:ring-white sm:w-fit sm:px-5">
-                <a href={RIDING_GROUP_INVITE_URL} target="_blank" rel="noopener noreferrer">
-                  <MessageSquare aria-hidden="true" className="h-5 w-5 shrink-0" /> Entrar no grupo do WhatsApp <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-                </a>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* CHAMADA ROTAS GPS E CELULAR */}
       <section className="container mx-auto px-4 py-8 md:py-12">
