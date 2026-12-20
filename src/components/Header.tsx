@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Menu, LogOut, ChevronDown } from "lucide-react";
+import { LogOut, ChevronDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
@@ -37,7 +37,6 @@ const nav: NavItem[] = [
   },
   { to: "/comunidade", label: "Comunidade" },
   { to: "/sos-motociclistas", label: "SOS Motociclistas" },
-  { to: "/curso-off-road", label: "Curso On/Off-Road" },
   {
     to: "/poi-radar",
     label: "Radares",
@@ -98,6 +97,15 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeMobileMenu = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", closeMobileMenu);
+    return () => desktop.removeEventListener("change", closeMobileMenu);
+  }, []);
+
   const initials = (profile?.display_name || user?.email || "?")
     .split(" ")
     .map((s) => s[0])
@@ -113,7 +121,7 @@ export function Header() {
         } ${scrolled ? "bg-background/60 backdrop-blur-md" : "bg-background/85 backdrop-blur-lg"}`}
       >
       <div className="mx-auto grid h-24 w-full max-w-screen-2xl grid-cols-[auto_1fr_auto] items-center gap-2 px-4 md:h-28 2xl:gap-4">
-        <Link to="/" className="flex h-16 w-52 items-center 2xl:h-20 2xl:w-[260px]" resetScroll={true} activeOptions={{ exact: true }}>
+        <Link to="/" className="flex h-16 w-52 items-center lg:h-14 lg:w-40 xl:h-16 xl:w-52 2xl:h-20 2xl:w-[260px]" resetScroll={true} activeOptions={{ exact: true }}>
           <img
             src={logo}
             alt="GPS Rotas & Dicas"
@@ -121,7 +129,7 @@ export function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center justify-center gap-1 xl:flex">
+        <nav className="hidden items-center justify-center gap-1 lg:flex">
           {nav.map((item) =>
             item.children ? (
               <NavDropdown key={item.to} item={item} />
@@ -129,8 +137,8 @@ export function Header() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary 2xl:px-3 2xl:text-base"
-                activeProps={{ className: "whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold text-primary bg-secondary 2xl:px-3 2xl:text-base" }}
+                className="whitespace-nowrap rounded-md px-1.5 py-2 text-[13px] xl:px-2 font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary 2xl:px-3 2xl:text-base"
+                activeProps={{ className: "whitespace-nowrap rounded-md px-1.5 py-2 text-[13px] xl:px-2 font-semibold text-primary bg-secondary 2xl:px-3 2xl:text-base" }}
                 activeOptions={{ exact: item.to === "/" }}
               >
                 {item.label}
@@ -169,7 +177,7 @@ export function Header() {
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="xl:hidden" aria-label="Abrir menu">
+              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Abrir menu">
                 <svg xmlns="http://www.w3.org/2000/svg" width="32" height="28" viewBox="0 0 28 24" fill="none" stroke="currentColor" strokeWidth="0" className="text-[var(--logo-light-blue)]">
                   <rect y="2" width="28" height="4" rx="2" fill="currentColor"/>
                   <rect y="10" width="28" height="4" rx="2" fill="currentColor"/>
@@ -244,7 +252,7 @@ function NavDropdown({ item }: { item: NavItem }) {
           type="button"
           onMouseEnter={handleEnter}
           onMouseLeave={handleLeave}
-          className="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-sm font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary data-[state=open]:bg-secondary data-[state=open]:text-primary 2xl:px-3 2xl:text-base"
+          className="inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-2 text-[13px] xl:px-2 font-medium text-foreground/75 transition-colors hover:bg-secondary hover:text-primary data-[state=open]:bg-secondary data-[state=open]:text-primary 2xl:px-3 2xl:text-base"
         >
           {item.label}{" "}
           <ChevronDown
