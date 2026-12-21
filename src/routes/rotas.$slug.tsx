@@ -46,6 +46,7 @@ import { RIDING_GROUP_INVITE_URL } from "@/lib/ridingGroupShare";
 import { normalizeLevel } from "@/lib/routeLevel";
 import { uploadRouteShareCard } from "@/lib/routeShareCard";
 import { StarRating } from "@/components/StarRating";
+import { RouteVideo } from "@/components/RouteVideo";
 import {
   CompanionPicker,
   MAX_COMPANIONS,
@@ -393,21 +394,11 @@ function RouteDetail() {
                 ))}
             </div>
           )}
-          {(videoUrl || youTubeId(route.youtube_url)) && (
-            <div className="mb-6 overflow-hidden rounded-xl border border-border bg-black">
-              {videoUrl ? (
-                <video src={videoUrl} controls playsInline preload="metadata" className="aspect-video w-full" />
-              ) : (
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${youTubeId(route.youtube_url)}`}
-                  title={`Vídeo da rota ${route.title}`}
-                  className="aspect-video w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              )}
-            </div>
-          )}
+          <RouteVideo
+            videoUrl={videoUrl}
+            youtubeId={youTubeId(route.youtube_url)}
+            title={route.title}
+          />
 
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             {route.region && (
